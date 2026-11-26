@@ -103,6 +103,8 @@ public class Database {
                 );
             """);
 
+            runMigrations();
+
             // 2) Insert Songs into Database
             insertJsonIntoSongs("songs.json");
 
@@ -118,6 +120,34 @@ public class Database {
         catch (SQLException e) {
             Log.Error("Error while initialising database: " + e.getMessage());
             return false;
+        }
+    }
+
+    private void runMigrations() {
+        try (Connection conn = Database.connect();
+            Statement stmt = conn.createStatement()) {
+
+            boolean columnExists;
+            try (ResultSet rs = stmt.executeQuery("PRAGMA table_info(sets)")) {
+                columnExists = false;
+                while (rs.next()) {
+                    if ("version".equalsIgnoreCase(rs.getString("name"))) {
+                        columnExists = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!columnExists) {
+                stmt.executeUpdate(
+                    "ALTER TABLE sets ADD COLUMN version TEXT"
+                );
+                System.out.println("Migration: version column added.");
+            }
+
+        }
+        catch (SQLException e) {
+            Log.Error("Error while migrating database: " + e.getMessage());
         }
     }
 
@@ -442,8 +472,8 @@ public class Database {
                 String[] parts = line.split(";");
 
                 gameSetList.add(new GameSet(
-                    i, parts[0], parts[1],  parts[5],
-                    parts[2], parts[3], parts[4], (i == 1))
+                    i, parts[0], parts[1],  parts[6],
+                    parts[2], parts[3], parts[4], parts[5], (i == 1))
                 );
             }
 
@@ -571,8 +601,8 @@ public class Database {
             
             // 3) Insert set if doesn't already exist in Database
             PreparedStatement stmt = conn.prepareStatement("""
-                INSERT INTO sets (id, name, region, desc, img, icon, csv, is_active)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                INSERT INTO sets (id, name, region, desc, img, icon, csv, version, is_active)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """);
 
             stmt.setInt(1, set.id);
@@ -582,7 +612,8 @@ public class Database {
             stmt.setString(5, set.img);
             stmt.setString(6, set.icon);
             stmt.setString(7, set.csv);
-            stmt.setInt(8, set.isActive ? 1 : 0);
+            stmt.setString(8, set.version);
+            stmt.setInt(9, set.isActive ? 1 : 0);
 
             stmt.executeUpdate();
 
@@ -744,7 +775,8 @@ public class Database {
         set.desc = rs.getString("desc");
         set.img = rs.getString("img");
         set.icon = rs.getString("icon");
-        set.csv = rs.getString("csv"); 
+        set.csv = rs.getString("csv");
+        set.version = rs.getString("version");
         set.isActive = rs.getInt("is_active") == 1;
 
         return set;
