@@ -1,13 +1,16 @@
 # Changelog
 
-## [0.0.9] - 2026-11-15
+## [0.0.9] - 2026-11-26
 
 ### Added
-- Song Set 'Radio Heart (UK)'
+- Song Set 'Radio Heart (UK)'.
 
 ### Changed
 - Song sets now load with own csv "csv/.songSets.csv" - like this, Database.java doesn't have to be changed when a set gets added, edited or removed.
 - Database file now saved under "user.home" path.
+
+### Fixed
+- Checkbox in SetManagerView.java replaced with ToggleSwitch.
 
 ### Removed
 - Sets 'Deutschrock Expansion' and 'Punk Expansion' deactivated for now.

@@ -16,7 +16,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
@@ -380,23 +379,21 @@ public class SetManagerView {
         // Button darf NICHT schrumpfen
         viewSetBtn.setMinWidth(Region.USE_PREF_SIZE);
 
-        CheckBox switchToggle = new CheckBox();
-        switchToggle.getStyleClass().add("switch-toggle");
-        switchToggle.setSelected(set.isActive);
-
-        switchToggle.setOnAction(e -> {
-            boolean newState = switchToggle.isSelected();
+        ToggleSwitch toggleSwitch = new ToggleSwitch();
+        toggleSwitch.setSelected(set.isActive);
+        toggleSwitch.setOnAction(e -> {
+            boolean newState = toggleSwitch.isSelected();
             set.isActive = newState;
             Database.getInstance().updateSetStatus(set.id, newState);
         });
 
-        switchToggle.setMinWidth(Region.USE_PREF_SIZE);
+        toggleSwitch.setMinWidth(Region.USE_PREF_SIZE);
 
         HBox row = new HBox(
             10,
             infoLeft,
             viewSetBtn,
-            switchToggle
+            toggleSwitch
         );
 
         row.setAlignment(Pos.CENTER_LEFT);
