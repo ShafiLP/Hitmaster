@@ -279,7 +279,9 @@ public final class GameLogic {
 
         // Shuffle songs and reduce length to 'limit'
         Collections.shuffle(songs);
-        songs.subList(limit, songs.size()).clear();
+        if (songs.size() > limit) {
+            songs.subList(limit, songs.size()).clear();
+        } 
 
         return songs;
     }

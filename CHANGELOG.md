@@ -12,6 +12,7 @@
 
 ### Fixed
 - Checkbox in SetManagerView.java replaced with ToggleSwitch.
+- Games with less than 1000 songs selected no longer crash.
 
 ### Removed
 - Sets 'Deutschrock Expansion' and 'Punk Expansion' deactivated for now.
