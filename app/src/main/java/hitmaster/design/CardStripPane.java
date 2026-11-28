@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import hitmaster.GameLogic;
+import hitmaster.models.Song;
 import javafx.animation.TranslateTransition;
 import javafx.geometry.Point2D;
 import javafx.scene.layout.Pane;
@@ -110,7 +111,7 @@ public class CardStripPane extends Pane {
 
             layoutCards();
 
-            GAME.handleCardMove(cards);
+            GAME.handleCardMove(getSongs(), getCardColors());
         });
     }
 
@@ -297,5 +298,35 @@ public class CardStripPane extends Pane {
         }
 
         return songCards;
+    }
+
+    public List<Song> getSongs() {
+        List<Song> songs = new ArrayList<>();
+
+        for (Card card : cards) {
+            if (card instanceof SongCard songCard && songCard.isShowingFront) {
+                songs.add(songCard.song);
+            }
+            else {
+                songs.add(new Song());
+            }
+        }
+
+        return songs;
+    }
+
+    public List<Integer> getCardColors() {
+        List<Integer> cardColors = new ArrayList<>();
+
+        for (Card card : cards) {
+            if (card instanceof SongCard songCard) {
+                cardColors.add(songCard.color.getIdx());
+            }
+            else {
+                cardColors.add(-1);
+            }
+        }
+
+        return cardColors;
     }
 }

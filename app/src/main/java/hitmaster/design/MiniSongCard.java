@@ -1,8 +1,7 @@
 package hitmaster.design;
 
-import java.util.Random;
-
 import hitmaster.models.Song;
+import hitmaster.services.CardColor;
 import javafx.geometry.Insets;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
@@ -21,9 +20,9 @@ public class MiniSongCard extends StackPane {
     
     private String borderColor;
 
-    public MiniSongCard(Song song, double size, Image img, Paint fill, String letter) {
+    public MiniSongCard(Song song, int colorIdx, double size, Image img, Paint fill, String letter) {
         this.SONG = song;
-        this.COLOR = PastelColor.random();
+        this.COLOR = CardColor.getByIdx(colorIdx).getColor();
 
         this.setPrefSize(size, size);
 
@@ -124,15 +123,5 @@ public class MiniSongCard extends StackPane {
 
     public String getBorderColor() {
         return borderColor;
-    }
-
-    private static class PastelColor {
-        public static Color random() {
-            Random rand = new Random();
-            double r = (rand.nextInt(50) + 150) / 255.0;
-            double g = (rand.nextInt(50) + 150) / 255.0;
-            double b = (rand.nextInt(50) + 150) / 255.0;
-            return Color.color(r, g, b);
-        }
     }
 }

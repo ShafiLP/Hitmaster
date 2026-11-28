@@ -89,17 +89,20 @@ public final class PlayerPane extends HBox {
     /**
      * Replaces the whole list of SongCards and draws them.
      */
-    public void setSongs(List<Song> songs) {
+    public void setSongs(List<Song> songs, List<Integer> colorIdxs) {
+        if (songs.isEmpty() || colorIdxs.isEmpty()) return;
+        if (colorIdxs.size() < songs.size()) return;
+
         playerSongs.clear();
         playerSongs.addAll(songs);
 
         miniSongCards.clear();
         cardRowPane.getChildren().clear();
 
-        for (Song song : songs) {
-            MiniSongCard card = createMiniCard(song, CARD_SIZE);
-            miniSongCards.add(card);
-            cardRowPane.getChildren().add(card);
+        for (int i = 0; i < songs.size(); i++) {
+            MiniSongCard songCard = createMiniCard(songs.get(i), colorIdxs.get(i), CARD_SIZE);
+            miniSongCards.add(songCard);
+            cardRowPane.getChildren().add(songCard);
         }
 
         refreshCardLayout();
@@ -117,10 +120,10 @@ public final class PlayerPane extends HBox {
      * Adds a single card to list of SongCards.
      * Added at end of list if list is not empty.
      */
-    public void addSong(Song song) {
+    public void addSong(Song song, int colorIdx) {
         playerSongs.add(song);
 
-        MiniSongCard card = createMiniCard(song, CARD_SIZE);
+        MiniSongCard card = createMiniCard(song, colorIdx, CARD_SIZE);
         miniSongCards.add(card);
         
         cardRowPane.getChildren().add(card);
@@ -154,14 +157,12 @@ public final class PlayerPane extends HBox {
      * Creates a smaller preview version of SongCard.
      * Completely static without drag & drop handler.
      */
-    private MiniSongCard createMiniCard(Song song, double size) {
+    private MiniSongCard createMiniCard(Song song, int colorIdx, double size) {
         if (player == null) 
-            return new MiniSongCard(song, size, null, Color.GRAY, "?");
+            return new MiniSongCard(song, colorIdx, size, null, Color.GRAY, "?");
         
-
         return new MiniSongCard(
-            song, 
-            size, 
+            song, colorIdx, size, 
             player.img, 
             player.color != null ? player.color : Color.GRAY, 
             player.initial != null ? player.initial : "?"

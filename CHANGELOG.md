@@ -13,6 +13,7 @@
 ### Fixed
 - Checkbox in SetManagerView.java replaced with ToggleSwitch.
 - Games with less than 1000 songs selected no longer crash.
+- Cards in opponent's player pane don't change colors for every data transfer.
 
 ### Removed
 - Sets 'Deutschrock Expansion' and 'Punk Expansion' deactivated for now.
