@@ -927,8 +927,9 @@ public class GameView extends BorderPane {
 
         Platform.runLater(() -> {
             // 1) Clear area of current player
+            GAME.getPreviousPlayer().colorIdxs = STRIP.getCardColors();
             STRIP.clear();
-            this.removeAllHitmasterChips();
+            removeAllHitmasterChips();
 
             // 2) Set new player progress for current player
             for (Song song : GAME.getCurrentPlayer().songs) {
@@ -944,7 +945,7 @@ public class GameView extends BorderPane {
             // 3) Set new opponent progress
             PLAYER_PANE.updateAvatar(GAME.getPreviousPlayer());
             PLAYER_PANE.setName(GAME.getPreviousPlayer().username);
-            // TODO: PLAYER_PANE.setSongs(GAME.getPreviousPlayer().songs);
+            PLAYER_PANE.setSongs(GAME.getPreviousPlayer().songs, GAME.getPreviousPlayer().colorIdxs);
             PLAYER_PANE.setChipsCount(GAME.getPreviousPlayer().hitmasterPoints);
         });
     }

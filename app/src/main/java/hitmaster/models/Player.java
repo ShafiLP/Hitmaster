@@ -29,6 +29,7 @@ public class Player implements Serializable {
     public transient Image img;
     public byte[] imgData;
     public List<Song> songs = new ArrayList<>();
+    public List<Integer> colorIdxs = new ArrayList<>();
     public int hitmasterPoints = 0;
     public boolean turn = false;
     public Role role = Role.CLIENT;
