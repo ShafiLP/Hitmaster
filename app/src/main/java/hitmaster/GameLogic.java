@@ -20,6 +20,7 @@ import hitmaster.models.GameOptions;
 import hitmaster.models.Player;
 import hitmaster.models.Song;
 import hitmaster.models.SongDTO;
+import hitmaster.services.CardColor;
 import hitmaster.services.Database;
 import hitmaster.services.Log;
 import hitmaster.services.MusicPlayer;
@@ -41,6 +42,7 @@ public final class GameLogic {
     // Players
     private final Player[] PLAYERS;
     private Player OWN_PLAYER;
+    private List<Song> currentSongsInStrip = new ArrayList<>();
 
     // Game Options
     private final GameOptions OPTIONS;
@@ -157,19 +159,20 @@ public final class GameLogic {
             if (isHost) {
                 // ----- HOST LOGIC -----
                 Song clientStartSong = SONGS.removeFirst();
+                int clientStartColorIdx = CardColor.getRandom().getIdx();
                 PLAYERS[1].songs.add(clientStartSong);
-                VIEW.addOpponentCard(clientStartSong);
+                VIEW.addOpponentCard(clientStartSong, clientStartColorIdx);
                 remaining_cards--;
 
                 Song hostStartSong = SONGS.removeFirst();
                 PLAYERS[0].songs.add(hostStartSong);
-                VIEW.addToCardStrip(hostStartSong);
+                int hostStartColorIdx = VIEW.addToCardStrip(hostStartSong).getIdx();
                 remaining_cards--;
 
                 // Send Starting Cards to Client
                 if (networkManager != null) {
-                    this.sendObject(new SongDTO(clientStartSong, "CLIENT_STRIP"));
-                    this.sendObject(new SongDTO(hostStartSong, "OPPONENT_PANE"));
+                    this.sendObject(new SongDTO(clientStartSong, clientStartColorIdx, "CLIENT_STRIP"));
+                    this.sendObject(new SongDTO(hostStartSong, hostStartColorIdx, "OPPONENT_PANE"));
                 }
             } 
         }
@@ -279,7 +282,9 @@ public final class GameLogic {
 
         // Shuffle songs and reduce length to 'limit'
         Collections.shuffle(songs);
-        songs.subList(limit, songs.size()).clear();
+        if (songs.size() > limit) {
+            songs.subList(limit, songs.size()).clear();
+        } 
 
         return songs;
     }
@@ -442,7 +447,7 @@ public final class GameLogic {
      * @param titleInput Title user entered.
      * @return true if user can keep card; false if not.
      */
-    public boolean confirmInput(List<Song> songList, String artistInput, String titleInput) {
+    public boolean confirmInput(List<Song> songList, List<Integer> colorIdxs, String artistInput, String titleInput) {
         // Check artist input
         boolean artistCorrect = checkArtistInformation(artistInput);
         if (artistCorrect) {
@@ -485,7 +490,7 @@ public final class GameLogic {
                     addSongToPlayer(getCurrentPlayer());
                 }
 
-                sendObject(new SongDTO(songList, "OPPONENT:REVEAL:" + (orderCorrect ? "CORRECT" : "WRONG")));
+                sendObject(new SongDTO(songList, colorIdxs, "OPPONENT:REVEAL:" + (orderCorrect ? "CORRECT" : "WRONG")));
             }
 
             // Advanced: Add song if order, artist and title are correct; No chips added
@@ -495,7 +500,7 @@ public final class GameLogic {
                     addSongToPlayer(getCurrentPlayer());
                 }
 
-                sendObject(new SongDTO(songList, "OPPONENT:REVEAL:" + (playerCorrect ? "CORRECT" : "WRONG")));
+                sendObject(new SongDTO(songList, colorIdxs, "OPPONENT:REVEAL:" + (playerCorrect ? "CORRECT" : "WRONG")));
             }
 
             // Expert: Add song if order, artist, title and exact year input are correct; No chips added
@@ -507,13 +512,13 @@ public final class GameLogic {
                     addSongToPlayer(getCurrentPlayer());
                 }
 
-                sendObject(new SongDTO(songList, "OPPONENT:REVEAL:" + (playerCorrect ? "CORRECT" : "WRONG")));
+                sendObject(new SongDTO(songList, colorIdxs, "OPPONENT:REVEAL:" + (playerCorrect ? "CORRECT" : "WRONG")));
             }
 
             // Fallback: Game Mode is not implemented yet or not existant
             default -> {
                 Log.Error("Game Mode \"" + OPTIONS.gameMode.getName() + "\" is not implemented yet!");
-                sendObject(new SongDTO(songList, "OPPONENT:REVEAL:" + (playerCorrect ? "CORRECT" : "WRONG")));
+                sendObject(new SongDTO(songList, colorIdxs, "OPPONENT:REVEAL:" + (playerCorrect ? "CORRECT" : "WRONG")));
             }
         }
 
@@ -901,7 +906,7 @@ public final class GameLogic {
 
             // Shows the overlay pane to start a steal attempt on GameView
             case "OPPONENT_ASK_STEAL":
-                VIEW.addInfoMessage(this.getCurrentPlayer().username + " placed their guess - Other players can now attempt to steal!");
+                VIEW.addInfoMessage(getCurrentPlayer().username + " placed their guess - Other players can now attempt to steal!");
                 VIEW.showStealOverlay();
             break;
 
@@ -1079,7 +1084,7 @@ public final class GameLogic {
                                             PLAYERS[currentPlayerIdx].songs.add(dto.toSong());
                                         }
 
-                                        VIEW.updateOpponentCards(PLAYERS[currentPlayerIdx].songs);
+                                        VIEW.updateOpponentCards(PLAYERS[currentPlayerIdx].songs, receivedDTO.colorIdxs);
 
                                         VIEW.addSuccessMessage(this.getCurrentPlayer().username + " guessed right!");
                                         VIEW.paintOpponentCard(currentSong, "rgb(0, 255, 0)");
@@ -1093,7 +1098,7 @@ public final class GameLogic {
                                                 transferedSongs.add(dto.toSong());
                                             }
 
-                                            VIEW.updateOpponentCards(transferedSongs);
+                                            VIEW.updateOpponentCards(transferedSongs, receivedDTO.colorIdxs);
 
                                             VIEW.addErrorMessage(getCurrentPlayer().username + " guessed wrong!");
                                             VIEW.paintOpponentCard(currentSong, "rgb(255, 0, 0)");
@@ -1110,7 +1115,7 @@ public final class GameLogic {
                                             transferedSongs.add(dto.toSong());
                                         }
 
-                                        VIEW.updateOpponentCards(transferedSongs);
+                                        VIEW.updateOpponentCards(transferedSongs, receivedDTO.colorIdxs);
                                     });
                                 return;
                             }
@@ -1123,7 +1128,7 @@ public final class GameLogic {
                         switch (receivedDTO.purpose) {
                             case "CLIENT_STRIP":
                                 PLAYERS[1].songs.add(receivedSong); //TODO: Check if idx is correct
-                                VIEW.addToCardStrip(receivedSong);
+                                VIEW.addToCardStrip(receivedSong, receivedDTO.colorIdx);
 
                                 remaining_cards--;
                                 VIEW.setRemainingCards(remaining_cards);
@@ -1131,7 +1136,7 @@ public final class GameLogic {
                                 
                             case "OPPONENT_PANE":
                                 PLAYERS[0].songs.add(receivedSong);
-                                VIEW.addOpponentCard(receivedSong);
+                                VIEW.addOpponentCard(receivedSong, receivedDTO.colorIdx);
 
                                 remaining_cards--;
                                 VIEW.setRemainingCards(remaining_cards);
@@ -1158,25 +1163,24 @@ public final class GameLogic {
         }
     }
 
-    public void handleCardMove(List<Card> updatedSongCards) {
+    /**
+     * Handles changes in user's card strip.
+     * Skipped, if no changes in strip where made.
+     * 
+     * @param songs List of songs for each card inside user's card strip.
+     * @param colorIdxs List of color indexes for each card inside user's card strip.
+     */
+    public void handleCardMove(List<Song> songs, List<Integer> colorIdxs) {
+        if (songs.isEmpty() || colorIdxs.isEmpty()) return;
+        if (colorIdxs.size() < songs.size()) return;
+
+        if (currentSongsInStrip.equals(songs)) {
+            return;
+        }
+        currentSongsInStrip = songs;
+
         if (networkManager != null) {
-            List<Song> songsFromCards = new ArrayList<>();
-
-            for (Card card : updatedSongCards) {
-                if (card instanceof SongCard songCard) {
-                    if (!songCard.isShowingFront) {
-                        songsFromCards.add(new Song());
-                    }
-                    else {
-                        songsFromCards.add(songCard.song);
-                    }
-                }
-                else {
-                    songsFromCards.add(new Song());
-                }
-            }
-
-            this.sendObject(new SongDTO(songsFromCards, "OPPONENT:MOVE"));
+            sendObject(new SongDTO(songs, colorIdxs, "OPPONENT:MOVE"));
         }
     }
 
@@ -1231,7 +1235,7 @@ public final class GameLogic {
             return;
         }
 
-        this.handleCardMove(VIEW.getCardsFromStrip());
+        handleCardMove(VIEW.getSongsFromStrip(), VIEW.getColorIdxsFromStrip());
         boolean correctSteal;
 
         // 2) Check position of steal guess
@@ -1278,7 +1282,7 @@ public final class GameLogic {
         // ----- HOST & SINGLEPLAYER LOGIC -----
         if (isHost) {
             // 1) Update Card Strip
-            this.handleCardMove(VIEW.getCardsFromStrip());
+            this.handleCardMove(VIEW.getSongsFromStrip(), VIEW.getColorIdxsFromStrip());
 
             // 2) Change active player
             this.switchToNextPlayer();
@@ -1291,7 +1295,7 @@ public final class GameLogic {
         // ----- CLIENT LOGIC -----
         else {
             if (PLAYERS[currentPlayerIdx].role.equals(Player.Role.CLIENT)) {
-                this.handleCardMove(VIEW.getCardsFromStrip());
+                this.handleCardMove(VIEW.getSongsFromStrip(), VIEW.getColorIdxsFromStrip());
                 this.sendObject("CLIENT_FINISH_TURN");
             }
         }

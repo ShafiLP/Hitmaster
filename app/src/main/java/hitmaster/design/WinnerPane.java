@@ -1,6 +1,7 @@
 package hitmaster.design;
 
 import hitmaster.models.Player;
+import hitmaster.services.CardColor;
 import hitmaster.services.Navigation;
 import hitmaster.services.ThemeManager;
 import hitmaster.views.GameView;
@@ -64,7 +65,7 @@ public class WinnerPane {
                 initial = winner.username.substring(0, 1).toUpperCase();
 
             avatarLetterLabel.setText(initial);
-            avatarCircle.setFill(PastelColor.random());
+            avatarCircle.setFill(CardColor.getRandom().getColor());
 
             avatarContainer.getChildren().addAll(avatarCircle, avatarLetterLabel);
         }

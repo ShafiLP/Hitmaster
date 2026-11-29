@@ -11,7 +11,7 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 
-import hitmaster.design.PastelColor;
+import hitmaster.services.CardColor;
 import hitmaster.services.Log;
 import hitmaster.services.SessionManager;
 import javafx.geometry.Pos;
@@ -29,6 +29,7 @@ public class Player implements Serializable {
     public transient Image img;
     public byte[] imgData;
     public List<Song> songs = new ArrayList<>();
+    public List<Integer> colorIdxs = new ArrayList<>();
     public int hitmasterPoints = 0;
     public boolean turn = false;
     public Role role = Role.CLIENT;
@@ -86,7 +87,7 @@ public class Player implements Serializable {
             initial = this.username.isBlank() ? "?" : this.username.substring(0, 1).toUpperCase();
 
         if (this.color == null)
-            color = PastelColor.random();
+            color = CardColor.getRandom().getColor();
         
         Circle avatarCircle = new Circle(imgSize / 2);
         avatarCircle.setFill(this.color); 

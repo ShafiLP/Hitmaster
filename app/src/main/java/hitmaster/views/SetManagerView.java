@@ -8,6 +8,7 @@ import hitmaster.design.ToggleSwitch;
 import hitmaster.models.GameSet;
 import hitmaster.models.Song;
 import hitmaster.services.Database;
+import hitmaster.services.SessionManager;
 import hitmaster.services.ThemeManager;
 import javafx.application.Platform;
 import javafx.event.EventHandler;
@@ -16,7 +17,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableColumn;
@@ -32,6 +32,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -297,6 +298,20 @@ public class SetManagerView {
 
         ImageView setImageView = setupImageView(set.getImage(), 180, 120);
 
+        StackPane imageContainer = new StackPane(setImageView);
+        imageContainer.setPrefSize(180, 120);
+        imageContainer.setMinSize(180, 120);
+        imageContainer.setMaxSize(180, 120);
+
+        if (isNewSet(set)) {
+            Label newLabel = createNewLabel();
+
+            StackPane.setAlignment(newLabel, Pos.TOP_RIGHT);
+            StackPane.setMargin(newLabel, new Insets(0, -10, 0, 0));
+
+            imageContainer.getChildren().add(newLabel);
+        }
+
         Label setName = new Label(set.name);
         setName.getStyleClass().add("header");
         setName.setWrapText(true);
@@ -338,7 +353,13 @@ public class SetManagerView {
         HBox actionRow = new HBox(8, songCountLabel, hSpacing, toggleSwitch, viewSetBtn);
         actionRow.setAlignment(Pos.CENTER);
 
-        card.getChildren().addAll(setImageView, setName, descriptionLabel, spacer, actionRow);
+        card.getChildren().addAll(
+            imageContainer,
+            setName,
+            descriptionLabel,
+            spacer,
+            actionRow
+        );
         return card;
     }
 
@@ -348,6 +369,14 @@ public class SetManagerView {
 
         Label setName = new Label(set.name);
         setName.getStyleClass().add("subheader");
+
+        HBox nameContainer = new HBox(8);
+        nameContainer.setAlignment(Pos.CENTER_LEFT);
+        nameContainer.getChildren().add(setName);
+
+        if (isNewSet(set)) {
+            nameContainer.getChildren().add(createNewLabel());
+        }
 
         Label descriptionLabel = new Label(
             set.desc != null
@@ -359,7 +388,7 @@ public class SetManagerView {
         descriptionLabel.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(descriptionLabel, Priority.ALWAYS);
 
-        VBox textContainer = new VBox(2, setName, descriptionLabel);
+        VBox textContainer = new VBox(2, nameContainer, descriptionLabel);
         textContainer.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(textContainer, Priority.ALWAYS);
 
@@ -380,23 +409,21 @@ public class SetManagerView {
         // Button darf NICHT schrumpfen
         viewSetBtn.setMinWidth(Region.USE_PREF_SIZE);
 
-        CheckBox switchToggle = new CheckBox();
-        switchToggle.getStyleClass().add("switch-toggle");
-        switchToggle.setSelected(set.isActive);
-
-        switchToggle.setOnAction(e -> {
-            boolean newState = switchToggle.isSelected();
+        ToggleSwitch toggleSwitch = new ToggleSwitch();
+        toggleSwitch.setSelected(set.isActive);
+        toggleSwitch.setOnAction(e -> {
+            boolean newState = toggleSwitch.isSelected();
             set.isActive = newState;
             Database.getInstance().updateSetStatus(set.id, newState);
         });
 
-        switchToggle.setMinWidth(Region.USE_PREF_SIZE);
+        toggleSwitch.setMinWidth(Region.USE_PREF_SIZE);
 
         HBox row = new HBox(
             10,
             infoLeft,
             viewSetBtn,
-            switchToggle
+            toggleSwitch
         );
 
         row.setAlignment(Pos.CENTER_LEFT);
@@ -406,6 +433,18 @@ public class SetManagerView {
             row.setStyle("-fx-background-color: -fx-subtile-transparent");
 
         return row;
+    }
+
+    private Label createNewLabel() {
+        Label newLabel = new Label("NEW!");
+        newLabel.getStyleClass().add("new-label");
+        return newLabel;
+    }
+
+
+    private boolean isNewSet(GameSet set) {
+        return set.version != null
+            && set.version.equals(SessionManager.getInstance().getVersion());
     }
 
     private ImageView setupImageView(ImageView setImageView, double width, double height) {

@@ -44,11 +44,10 @@ public class StealView extends Stage {
         this.targetCard = new PlayerCard(stealingPlayer);
         this.targetCard.setDraggable(true);
 
-        this.setTitle("Steal Attempt!");
-        this.initModality(Modality.APPLICATION_MODAL);
-        this.setMinWidth(700);
-        this.setMinHeight(400);
-
+        setTitle("Steal Attempt!");
+        initModality(Modality.APPLICATION_MODAL);
+        setMinWidth(700);
+        setMinHeight(400);
         
         BorderPane root = new BorderPane();
 

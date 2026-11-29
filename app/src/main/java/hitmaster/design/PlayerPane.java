@@ -9,19 +9,18 @@ import hitmaster.services.Log;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
-public final class PlayerPane extends HBox {
+public final class PlayerPane extends VBox {
 
     private StackPane avatarContainer;
     private Label nameLabel;
     private ChipPane chipPane;
-    private Pane cardRowPane;
+    private FlowPane cardRowPane;
 
     private Player player;
 
@@ -36,7 +35,7 @@ public final class PlayerPane extends HBox {
      * Calls super method of HBox with 20px spacing.
      */
     public PlayerPane() {
-        super(20);
+        super(10);
     }
 
     /**
@@ -77,11 +76,14 @@ public final class PlayerPane extends HBox {
         profileSection.setAlignment(Pos.CENTER_LEFT);
 
         // ===== SONGCARDS =====
-        cardRowPane = new Pane();
-        cardRowPane.setPrefHeight(CARD_SIZE);
-        HBox.setHgrow(cardRowPane, Priority.ALWAYS);
+        cardRowPane = new FlowPane();
 
-        cardRowPane.widthProperty().addListener((obs, oldVal, newVal) -> refreshCardLayout());
+        cardRowPane.setHgap(CARD_GAP);
+        cardRowPane.setVgap(CARD_GAP);
+        cardRowPane.setAlignment(Pos.TOP_LEFT);
+
+        cardRowPane.setMinWidth(0);
+        cardRowPane.setMaxWidth(Double.MAX_VALUE);
 
         getChildren().addAll(profileSection, cardRowPane);
     }
@@ -89,20 +91,21 @@ public final class PlayerPane extends HBox {
     /**
      * Replaces the whole list of SongCards and draws them.
      */
-    public void setSongs(List<Song> songs) {
+    public void setSongs(List<Song> songs, List<Integer> colorIdxs) {
+        if (songs.isEmpty() || colorIdxs.isEmpty()) return;
+        if (colorIdxs.size() < songs.size()) return;
+
         playerSongs.clear();
         playerSongs.addAll(songs);
 
         miniSongCards.clear();
         cardRowPane.getChildren().clear();
 
-        for (Song song : songs) {
-            MiniSongCard card = createMiniCard(song, CARD_SIZE);
-            miniSongCards.add(card);
-            cardRowPane.getChildren().add(card);
+        for (int i = 0; i < songs.size(); i++) {
+            MiniSongCard songCard = createMiniCard(songs.get(i), colorIdxs.get(i), CARD_SIZE);
+            miniSongCards.add(songCard);
+            cardRowPane.getChildren().add(songCard);
         }
-
-        refreshCardLayout();
     }
 
     /**
@@ -117,15 +120,13 @@ public final class PlayerPane extends HBox {
      * Adds a single card to list of SongCards.
      * Added at end of list if list is not empty.
      */
-    public void addSong(Song song) {
+    public void addSong(Song song, int colorIdx) {
         playerSongs.add(song);
 
-        MiniSongCard card = createMiniCard(song, CARD_SIZE);
+        MiniSongCard card = createMiniCard(song, colorIdx, CARD_SIZE);
         miniSongCards.add(card);
         
         cardRowPane.getChildren().add(card);
-
-        refreshCardLayout();
     }
 
     public void addChip() { chipPane.addChip(); }
@@ -133,35 +134,15 @@ public final class PlayerPane extends HBox {
     public int getChipsCount() { return chipPane.getActiveChipsCount(); }
 
     /**
-     * Calculates positions of smaller preview SongCards.
-     */
-    private void refreshCardLayout() {
-        int totalCards = playerSongs.size();
-        if (totalCards == 0) return;
-        
-        double currentSize = CARD_SIZE;
-        double currentGap = CARD_GAP;
-
-        for (int i = 0; i < totalCards; i++) {
-            MiniSongCard card = miniSongCards.get(i);
-
-            card.setLayoutX(i * (currentSize + currentGap));
-            card.setLayoutY((cardRowPane.getHeight() - currentSize) / 2.0);
-        }
-    }
-
-    /**
      * Creates a smaller preview version of SongCard.
      * Completely static without drag & drop handler.
      */
-    private MiniSongCard createMiniCard(Song song, double size) {
+    private MiniSongCard createMiniCard(Song song, int colorIdx, double size) {
         if (player == null) 
-            return new MiniSongCard(song, size, null, Color.GRAY, "?");
+            return new MiniSongCard(song, colorIdx, size, null, Color.GRAY, "?");
         
-
         return new MiniSongCard(
-            song, 
-            size, 
+            song, colorIdx, size, 
             player.img, 
             player.color != null ? player.color : Color.GRAY, 
             player.initial != null ? player.initial : "?"

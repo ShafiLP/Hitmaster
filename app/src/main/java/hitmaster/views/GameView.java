@@ -1,5 +1,6 @@
 package hitmaster.views;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -18,6 +19,7 @@ import hitmaster.design.StyleDialog;
 import hitmaster.design.WinnerPane;
 import hitmaster.models.Player;
 import hitmaster.models.Song;
+import hitmaster.services.CardColor;
 import hitmaster.services.Navigation;
 import hitmaster.services.SvgParser;
 import hitmaster.services.Timer;
@@ -317,9 +319,10 @@ public class GameView extends BorderPane {
         leftSidebar.setAlignment(Pos.TOP_LEFT);
 
         PLAYER_PANE = new PlayerPane();
-        PLAYER_PANE.setPrefWidth(400);
-        PLAYER_PANE.setMinWidth(400);
-        PLAYER_PANE.setMaxWidth(400);
+        PLAYER_PANE.setMinWidth(0);
+        PLAYER_PANE.setMaxWidth(Double.MAX_VALUE);
+        PLAYER_PANE.setPrefWidth(Region.USE_COMPUTED_SIZE);
+
         PLAYER_PANE.setVisible(false);
         PLAYER_PANE.setManaged(false);
 
@@ -327,7 +330,12 @@ public class GameView extends BorderPane {
         leftElements.setAlignment(Pos.BOTTOM_LEFT);
         leftElements.getChildren().addAll(cardPile, DISCARD_PILE);
 
-        leftSidebar.getChildren().addAll(PLAYER_PANE, getVerticalSpacer(), leftElements);
+        leftSidebar.getChildren().addAll(
+            PLAYER_PANE,
+            getVerticalSpacer(),
+            leftElements
+        );
+
         setLeft(leftSidebar);
 
         VBox controlPanel = new VBox(15, inputs, mediaRow, audioRow);
@@ -338,6 +346,13 @@ public class GameView extends BorderPane {
         rightSidebar.setAlignment(Pos.TOP_CENTER);
         rightSidebar.getChildren().addAll(CHAT, CHIP_PANE, controlPanel);
         setRight(rightSidebar);
+
+        leftSidebar.setMinWidth(0);
+        leftSidebar.setMaxWidth(Double.MAX_VALUE);
+
+        leftSidebar.prefWidthProperty().bind(
+            widthProperty().subtract(rightSidebar.widthProperty())
+        );
 
         OVERLAY.toFront();
         
@@ -426,8 +441,16 @@ public class GameView extends BorderPane {
      * Used at the beginning of the game to give players their first card.
      * @param song Song to place in Card Strip as SongCard.
      */
-    public void addToCardStrip(Song song) {
+    public CardColor addToCardStrip(Song song) {
         SongCard card = new SongCard(this, song);
+        card.showFront();
+        STRIP.addCard(card);
+
+        return card.color;
+    }
+
+    public void addToCardStrip(Song song, int colorIdx) {
+        SongCard card = new SongCard(this, song, colorIdx);
         card.showFront();
         STRIP.addCard(card);
     }
@@ -443,7 +466,7 @@ public class GameView extends BorderPane {
 
             if (showFront) currentCard.showFront();
 
-            GAME.handleCardMove(STRIP.getCards());
+            GAME.handleCardMove(songCardsToSongs(STRIP.getCards()), STRIP.getCardColors());
         });
     }
 
@@ -678,12 +701,31 @@ public class GameView extends BorderPane {
     // Get Operations
     // ==============================
 
+    public List<Song> getSongsFromStrip() {
+        ArrayList<Song> songsFromStrip = new ArrayList<>();
+
+        for (Card card : STRIP.getCards()) {
+            if (card instanceof SongCard songCard && songCard.isShowingFront) {
+                songsFromStrip.add(songCard.song);
+            }
+            else {
+                songsFromStrip.add(new Song());
+            }
+        }
+
+        return songsFromStrip;
+    }
+
     /**
      * Gets and returns all SongCards from Card Strip.
      * @return All SongCard from Card Strip.
      */
     public List<Card> getCardsFromStrip() {
         return STRIP.getCards();
+    }
+
+    public List<Integer> getColorIdxsFromStrip() {
+        return STRIP.getCardColors();
     }
 
     //#endregion
@@ -769,7 +811,7 @@ public class GameView extends BorderPane {
             addPlayerMessage(GAME.getLocalPlayer(), "ARTIST: \"" + artistInput + "\"\nTITLE: \"" + titleInput + "\"");
 
             // 3) Send inputs to game logic
-            boolean isGuessCorrect = GAME.confirmInput(songCardsToSongs(STRIP.getSongCards()), artistInput, titleInput);
+            boolean isGuessCorrect = GAME.confirmInput(songCardsToSongs(STRIP.getSongCards()), STRIP.getCardColors(), artistInput, titleInput);
             
             // 4) Wait 3 seconds and continue
             if (timerUnit != null) timerUnit.stop();
@@ -833,7 +875,7 @@ public class GameView extends BorderPane {
                 });
             });
 
-            GAME.handleCardMove(STRIP.getCards());
+            GAME.handleCardMove(songCardsToSongs(STRIP.getCards()), STRIP.getCardColors());
             GAME.sendObject("OPPONENT:DISCARD");
         }
 
@@ -898,8 +940,9 @@ public class GameView extends BorderPane {
 
         Platform.runLater(() -> {
             // 1) Clear area of current player
+            GAME.getPreviousPlayer().colorIdxs = STRIP.getCardColors();
             STRIP.clear();
-            this.removeAllHitmasterChips();
+            removeAllHitmasterChips();
 
             // 2) Set new player progress for current player
             for (Song song : GAME.getCurrentPlayer().songs) {
@@ -915,7 +958,7 @@ public class GameView extends BorderPane {
             // 3) Set new opponent progress
             PLAYER_PANE.updateAvatar(GAME.getPreviousPlayer());
             PLAYER_PANE.setName(GAME.getPreviousPlayer().username);
-            PLAYER_PANE.setSongs(GAME.getPreviousPlayer().songs);
+            PLAYER_PANE.setSongs(GAME.getPreviousPlayer().songs, GAME.getPreviousPlayer().colorIdxs);
             PLAYER_PANE.setChipsCount(GAME.getPreviousPlayer().hitmasterPoints);
         });
     }
@@ -924,8 +967,8 @@ public class GameView extends BorderPane {
      * Replaces cards in Opponent Pane with a new set of songs.
      * @param songs New set of songs for Opponent Pane.
      */
-    public void updateOpponentCards(List<Song> songs) {
-        Platform.runLater(() -> PLAYER_PANE.setSongs(songs));
+    public void updateOpponentCards(List<Song> songs, List<Integer> colorIdxs) {
+        Platform.runLater(() -> PLAYER_PANE.setSongs(songs, colorIdxs));
     }
 
     /**
@@ -933,8 +976,8 @@ public class GameView extends BorderPane {
      * Called when initializing Opponent Pane with starting card.
      * @param song
      */
-    public void addOpponentCard(Song song) {
-        Platform.runLater(() -> PLAYER_PANE.addSong(song));
+    public void addOpponentCard(Song song, int colorIdx) {
+        Platform.runLater(() -> PLAYER_PANE.addSong(song, colorIdx));
     }
 
     /**
@@ -1006,10 +1049,14 @@ public class GameView extends BorderPane {
     public void showStealOverlay() {
         Platform.runLater(() -> {
             StealOverlayPane overlay = new StealOverlayPane(this, 5);
-            this.getChildren().add(overlay);
 
-            // Use opponent timer since timer is already handled in overlay
-            this.setTimerForOpponent(GAME.getGameOptions().stealTime);
+            getChildren().add(overlay);
+
+            overlay.resize(getWidth(), getHeight());
+            overlay.relocate(0, 0);
+            overlay.toFront();
+
+            setTimerForOpponent(GAME.getGameOptions().stealTime);
         });
     }
 
@@ -1094,8 +1141,19 @@ public class GameView extends BorderPane {
 
         timerUnit.stop();
         currentCard.setStealState(false);
+        
+        // 3) Add new Card to steal
+        stealCard = new PlayerCard(GAME.getPreviousPlayer());
+        stealCard.setVisible(true);
+        stealCard.setLayoutX(500); 
+        stealCard.setLayoutY(50);
+        stealCard.toFront();
 
-        // 3) Set timer (Load steal duration from Game Options)
+        STRIP.registerExternalCard(stealCard);
+        OVERLAY.getChildren().add(stealCard);
+        setInputsEnabled(true);
+
+        // 4) Set timer (Load steal duration from Game Options)
         timerUnit = new Timer(GAME.getGameOptions().stealTime);
         timerUnit.start(
             () -> Platform.runLater(() ->
@@ -1112,17 +1170,6 @@ public class GameView extends BorderPane {
                 }
             })
         );
-        
-        // 3) Add new SongCard to steal
-        stealCard = new PlayerCard(GAME.getPreviousPlayer());
-        stealCard.setVisible(true);
-        stealCard.setLayoutX(500); 
-        stealCard.setLayoutY(50);
-        stealCard.toFront();
-        STRIP.registerExternalCard(stealCard);
-        this.getChildren().add(stealCard);
-
-        this.setInputsEnabled(true);
     }
 
     /**
@@ -1236,11 +1283,16 @@ public class GameView extends BorderPane {
         }
     }
 
-    private List<Song> songCardsToSongs(List<SongCard> cards) {
+    private List<Song> songCardsToSongs(List<? extends Card> cards) {
         List<Song> songs = new LinkedList<>();
 
-        for (SongCard card : cards) {
-            songs.add(card.song);
+        for (Card card : cards) {
+            if (card instanceof SongCard songCard) {
+                songs.add(songCard.song);
+            }
+            else {
+                songs.add(new Song());
+            }
         }
 
         return songs;

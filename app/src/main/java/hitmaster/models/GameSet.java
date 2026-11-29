@@ -14,11 +14,12 @@ public class GameSet {
     public String img;
     public String icon;
     public String csv;
+    public String version;
     public boolean isActive;
 
     public GameSet() {}
 
-    public GameSet(int id, String name, String region, String desc, String image, String icon, String csv, boolean isActive) {
+    public GameSet(int id, String name, String region, String desc, String image, String icon, String csv, String version, boolean isActive) {
         this.id = id;
         this.name = name;
         this.region = region;
@@ -26,6 +27,7 @@ public class GameSet {
         this.img = image;
         this.icon = icon;
         this.csv = csv;
+        this.version = version;
         this.isActive = isActive;
     }
 

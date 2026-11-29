@@ -11,8 +11,8 @@ public abstract class Card extends StackPane {
 
     protected boolean isDraggable = true;
     
-    protected double mouseX;
-    protected double mouseY;
+    private double dragOffsetSceneX;
+    private double dragOffsetSceneY;
 
     protected Runnable dragStarted;
     protected DragListener dragListener;
@@ -47,47 +47,39 @@ public abstract class Card extends StackPane {
 
         // ----- Drag & Drop -----
         setOnMousePressed((MouseEvent e) -> {
-            if (!isDraggable)
-                return;
+            if (!isDraggable) return;
 
-            mouseX = e.getX();
-            mouseY = e.getY();
+            Point2D cardOrigin = localToScene(
+                getLayoutBounds().getMinX(),
+                getLayoutBounds().getMinY()
+            );
+
+            dragOffsetSceneX = e.getSceneX() - cardOrigin.getX();
+            dragOffsetSceneY = e.getSceneY() - cardOrigin.getY();
 
             toFront();
 
-            if (dragStarted != null)
+            if (dragStarted != null) {
                 dragStarted.run();
+            }
         });
 
         setOnMouseDragged((MouseEvent e) -> {
-            if (!isDraggable)
-                return;
+        if (!isDraggable) return;
 
-            if (getParent() != null) {
-                Point2D localParam = getParent().sceneToLocal(e.getSceneX(), e.getSceneY());
+        if (getParent() != null) {
+            double sceneX = e.getSceneX() - dragOffsetSceneX;
+            double sceneY = e.getSceneY() - dragOffsetSceneY;
 
-                double newX = localParam.getX() - mouseX;
-                double newY = localParam.getY() - mouseY;
-                
-                double parentWidth = getParent().getBoundsInLocal().getWidth();
-                double parentHeight = getParent().getBoundsInLocal().getHeight();
-                
-                double maxX = parentWidth - getWidth();
-                double maxY = parentHeight - getHeight();
-                
-                if (newX < 0) newX = 0;
-                if (newX > maxX) newX = maxX;
-                if (newY < 0) newY = 0;
-                if (newY > maxY) newY = maxY;
-                
-                setLayoutX(newX);
-                setLayoutY(newY);
-            }
+            Point2D parentPoint = getParent().sceneToLocal(sceneX, sceneY);
 
-            if (dragListener != null) {
-                dragListener.onDrag(e.getSceneX(), e.getSceneY());
-            }
-        });
+            relocate(parentPoint.getX(), parentPoint.getY());
+        }
+
+        if (dragListener != null) {
+            dragListener.onDrag(e.getSceneX(), e.getSceneY());
+        }
+    });
 
         setOnMouseReleased(e -> {
             if (!isDraggable)

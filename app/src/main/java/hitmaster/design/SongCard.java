@@ -4,6 +4,7 @@ import java.util.List;
 
 import hitmaster.models.GameSet;
 import hitmaster.models.Song;
+import hitmaster.services.CardColor;
 import hitmaster.services.Timer;
 import hitmaster.views.GameView;
 import javafx.application.Platform;
@@ -17,14 +18,13 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 
 public final class SongCard extends Card {
 
     private final GameView VIEW;
 
     public Song song;
-    public Color color;
+    public CardColor color;
     public boolean isPlaying = false;
     public boolean isShowingFront = false;
     
@@ -32,12 +32,16 @@ public final class SongCard extends Card {
     private Button stealButton;
 
     public SongCard(GameView view, Song song) {
+        this(view, song, CardColor.getRandom().getIdx());
+    }
+
+    public SongCard(GameView view, Song song, int colorIdx) {
         super();
 
         this.VIEW = view;
         this.song = song;
 
-        color = PastelColor.random();
+        color = CardColor.getByIdx(colorIdx);
 
         getStyleClass().add("song-card");
         showBack();
@@ -121,9 +125,9 @@ public final class SongCard extends Card {
             "-fx-background-radius: 12;" +
             "-fx-border-radius: 12;" +
             "-fx-padding: 5px;",
-            (int)(color.getRed() * 255),
-            (int)(color.getGreen() * 255),
-            (int)(color.getBlue() * 255)
+            (int)(color.getColor().getRed() * 255),
+            (int)(color.getColor().getGreen() * 255),
+            (int)(color.getColor().getBlue() * 255)
         ));
 
         VBox textBox = new VBox(2);

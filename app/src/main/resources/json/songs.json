@@ -37,7 +37,7 @@
   {
     "id": 6,
     "titles": ["Hangover"],
-    "artists": ["Taio Cruz (feat. Flo Rida)", "Taio Cruz", "Flo Rida", "Florida"],
+    "artists": ["Taio Cruz (feat. Flo Rida)", "Taio Cruz", "Flo Rida"],
     "year": 2011,
     "spotify_id": "23TrBtndcavtlYBQg5GoR8"
   },
@@ -456,7 +456,7 @@
   },
   {
     "id": 66,
-    "titles": ["Do You Know? (The Ping Pong Song)", "Do You Know?", "The Ping Pong Song"],
+    "titles": ["Do You Know? (The Ping Pong Song)", "Do You Know?", "The Ping Pong Song", "Ping Pong Song"],
     "artists": ["Enrique Iglesias"],
     "year": 2007,
     "spotify_id": "4MloswMM3eu7dHZ7MOzW3i"
@@ -590,7 +590,7 @@
   {
     "id": 85,
     "titles": ["Counting Stars"],
-    "artists": ["OneRepublic", "One Republic"],
+    "artists": ["OneRepublic", "1 Republic"],
     "year": 2013,
     "spotify_id": "2tpWsVSb9UEmDRxAl1zhX1"
   },
@@ -1408,7 +1408,7 @@
   },
   {
     "id": 202,
-    "titles": ["Sweet Dreams (Are Made of This)", "Sweet Dreams"],
+    "titles": ["Sweet Dreams (Are Made of This)", "Sweet Dreams", "Are Made of This"],
     "artists": ["Eurythmics"],
     "year": 1983,
     "spotify_id": "6zIfdCmmhPCX0cMquBsC37"
@@ -1451,7 +1451,7 @@
   {
     "id": 208,
     "titles": ["Love Is All Around"],
-    "artists": ["Wet Wet Wet", "Wet Wet", "Wet"],
+    "artists": ["Wet Wet Wet", "Wet Wet", "Wet", "WWW"],
     "year": 1992,
     "spotify_id": "0PCGfA36HrVPmsBZJ57zOU"
   },
@@ -1744,8 +1744,8 @@
   },
   {
     "id": 250,
-    "titles": ["Holding Back the Years"],
-    "artists": ["Simply Red"],
+    "titles": ["Holding Back The Years"],
+    "artists": ["Simply Red", "SR"],
     "year": 1985,
     "spotify_id": "1yg7fwwYmx9DQ2TdXUmfpJ"
   },
@@ -1842,7 +1842,7 @@
   },
   {
     "id": 264,
-    "titles": ["Could I Have This Kiss Foreve"],
+    "titles": ["Could I Have This Kiss Forever"],
     "artists": ["Whitney Houston & Enrique Iglesias", "Whitney Houston and Enrique Iglesias", "Whitney Houston", "Enrique Iglesias"],
     "year": 2000,
     "spotify_id": "01qCxvpyyIm0a0RG3uYxEm"
@@ -3055,7 +3055,7 @@
   {
     "id": 437,
     "titles": ["Don't Bring Me Down", "Do Not Bring Me Down"],
-    "artists": ["Electric Light Orchestra", "ELO"],
+    "artists": ["Electric Light Orchestra", "Electric Light", "ELO"],
     "year": 1979,
     "spotify_id": "72ahyckBJfTigJCFCviVN7"
   },
@@ -4296,7 +4296,7 @@
   {
     "id": 614,
     "titles": ["Human"],
-    "artists": ["Rag'n'Bone Man", "Rag n Bone Man", "Rag and Bone Man"],
+    "artists": ["Rag'n'Bone Man", "Rag and Bone Man", "Rag & Bone Man"],
     "year": 2016,
     "spotify_id": "58zsLZPvfflaiIbNWoA22O"
   },
@@ -4464,7 +4464,7 @@
   {
     "id": 638,
     "titles": ["Love Train"],
-    "artists": ["The O'Jays", "O'Jays","The O Jays", "O Jays"],
+    "artists": ["The O'Jays", "O'Jays"],
     "year": 1972,
     "spotify_id": "28285KFbyCq8sJofn58qlD"
   },
@@ -4582,8 +4582,8 @@
   },
   {
     "id": 655,
-    "titles": ["If You Don't Know Me by Now", "If You Don Not Know Me by Now"],
-    "artists": ["Simply Red"],
+    "titles": ["If You Don't Know Me By Now", "If You Do Not Know Me By Now"],
+    "artists": ["Simply Red", "SR"],
     "year": 1989,
     "spotify_id": "7DFawVSjI88xR9mjnWwURg"
   },
@@ -4877,7 +4877,7 @@
   {
     "id": 697,
     "titles": ["You Sexy Thing"],
-    "artists": ["Hot Chocolate"],
+    "artists": ["Hot Chocolate", "HC"],
     "year": 1975,
     "spotify_id": "3jAG0kb7gg0vGeFFZj6bBt"
   },
@@ -5058,7 +5058,7 @@
   },
   {
     "id": 723,
-    "titles": ["Someone like You"],
+    "titles": ["Someone Like You"],
     "artists": ["Adele"],
     "year": 2011,
     "spotify_id": "3bNv3VuUOKgrf5hu3YcuRo"
@@ -5206,7 +5206,7 @@
   {
     "id": 744,
     "titles": ["Star Girl"],
-    "artists": ["McFly", "Mc Fly", "MacFly", "Mac Fly"],
+    "artists": ["McFly", "MacFly"],
     "year": 2006,
     "spotify_id": "3k7pyCzQMKwaStsAbdHHWx"
   },
@@ -5283,7 +5283,7 @@
   },
   {
     "id": 755,
-    "titles": ["Take a Chance on Me"],
+    "titles": ["Take A Chance On Me"],
     "artists": ["ABBA"],
     "year": 1978,
     "spotify_id": "5BckPAYcKEJuYs1eV1BHHe"
@@ -6282,7 +6282,8 @@
   {
     "id": 896,
     "titles": ["Mull of Kintyre"],
-    "artists": ["Paul McCartney & Wings", "Paul McCartney and Wings", "Paul McCartney", "The Wings", "Wings"],
+    "artists": ["Paul McCartney & Wings", "Paul McCartney and Wings", "Paul McCartney & The Wings",
+                "Paul McCartney and The Wings", "Paul McCartney", "The Wings", "Wings"],
     "year": 1977,
     "spotify_id": "2eYjEQFSl43STOZZe86QgB"
   },
@@ -6989,7 +6990,7 @@
   {
     "id": 997,
     "titles": ["Apologize"],
-    "artists": ["Timbaland & OneRepublic", "Timbaland", "OneRepublic", "One Republic"],
+    "artists": ["Timbaland & OneRepublic", "Timbaland", "OneRepublic", "1 Republic"],
     "year": 2006,
     "spotify_id": "6ucR4KfvsBFWCMVFDvyKKl"
   },
@@ -8400,7 +8401,7 @@
   },
   {
     "id": 1198,
-    "titles": ["Wake Me Up Before You Go-Go", "Wake Me Up Before You Go "],
+    "titles": ["Wake Me Up Before You Go-Go", "Wake Me Up Before You Go"],
     "artists": ["Wham!"],
     "year": 1984,
     "spotify_id": "0ikz6tENMONtK6qGkOrU3c"
@@ -8737,10 +8738,10 @@
   },
   {
     "id": 1246,
-    "titles": ["Back for Good"],
-    "artists": ["Take That", "TT"],
-    "year": 1995,
-    "spotify_id": "6vcdzohhBSbNdsZBh5IRpQ"
+    "titles": ["Friends"],
+    "artists": ["Marshmello & Anne-Marie", "Marshmello", "Marshmallow", "Anne-Marie"],
+    "year": 2018,
+    "spotify_id": "1wIyr1y5wiWqo7nqbxHpWt"
   },
   {
     "id": 1247,
@@ -8962,7 +8963,7 @@
   },
   {
     "id": 1278,
-    "titles": ["Heaven Is a Place On Earth", "Heaven's a Place On Earth"],
+    "titles": ["Heaven Is A Place On Earth", "Heaven's A Place On Earth"],
     "artists": ["Belinda Carlisle"],
     "year": 1987,
     "spotify_id": "4V9BTST4BSkvOL4xIQNHuS"
@@ -8998,7 +8999,7 @@
   {
     "id": 1283,
     "titles": ["Perfect Strangers"],
-    "artists": ["Jonas Blue (feat. JP Cooper)", "Jonas Blue", "JP Cooper", "J P Cooper"],
+    "artists": ["Jonas Blue (feat. JP Cooper)", "Jonas Blue", "JP Cooper", "Cooper"],
     "year": 2016,
     "spotify_id": "3P3pw6C19j31Rnzgo3JG7o"
   },
@@ -9025,7 +9026,7 @@
   },
   {
     "id": 1287,
-    "titles": ["Livin' on a Prayer", "Living on a Prayer"],
+    "titles": ["Livin' On A Prayer", "Living On A Prayer"],
     "artists": ["Bon Jovi"],
     "year": 1986,
     "spotify_id": "37ZJ0p5Jm13JPevGcx4SkF"
@@ -9236,7 +9237,7 @@
   {
     "id": 1317,
     "titles": ["I Ain't Worried", "I'm Not Worried", "I Am Not Worried"],
-    "artists": ["OneRepublic", "One Republic"],
+    "artists": ["OneRepublic", "1 Republic"],
     "year": 2022,
     "spotify_id": "4h9wh7iOZ0GGn8QVp4RAOB"
   },
@@ -9447,7 +9448,7 @@
     "id": 1347,
     "titles": ["Xanadu"],
     "artists": ["Olivia Newton-John & Electric Light Orchestra", "Olivia Newton-John and Electric Light Orchestra",
-                "Olivia Newton-John", "Newton-John", "The Electric Light Orchestra", "Electric Light Orchestra", "ELO"],
+                "Olivia Newton-John", "Newton-John", "The Electric Light Orchestra", "Electric Light Orchestra", "Electric Light", "ELO"],
     "year": 1980,
     "spotify_id": "0cXFXgFns7sIMmTpqyGRmD"
   },
@@ -9664,9 +9665,9 @@
   },
   {
     "id": 1378,
-    "titles": ["Wannabe", "Want To Be"],
+    "titles": ["Spice Up Your Life"],
     "artists": ["Spice Girls", "The Spice Girls"],
-    "year": 1996,
+    "year": 1997,
     "spotify_id": "5qGwqO0lkbBXw4xNfzT7SF"
   },
   {
@@ -9685,7 +9686,7 @@
   },
   {
     "id": 1381,
-    "titles": ["Runaway Train", "Run Away Train"],
+    "titles": ["Runaway Train"],
     "artists": ["Soul Asylum"],
     "year": 1992,
     "spotify_id": "3Ib3SJV8ZXuLvDiDb2w1As"
@@ -9713,7 +9714,7 @@
   },
   {
     "id": 1385,
-    "titles": ["Like a Prayer"],
+    "titles": ["Like A Prayer"],
     "artists": ["Madonna"],
     "year": 1989,
     "spotify_id": "2v7ywbUzCgcVohHaKUcacV"
@@ -9937,7 +9938,7 @@
   },
   {
     "id": 1417,
-    "titles": ["Trustfall", "Trust Fall"],
+    "titles": ["Trustfall"],
     "artists": ["P!nk", "Pink"],
     "year": 2023,
     "spotify_id": "1gUwi1o1S9W9P0FQgJdY8s"
@@ -10022,7 +10023,7 @@
   {
     "id": 1429,
     "titles": ["You Are the Sunshine of My Life"],
-    "artists":["Stevie Wonder"],
+    "artists": ["Stevie Wonder"],
     "year": 1972,
     "spotify_id": "0n2pjCIMKwHSXoYfEbYMfX"
   },
@@ -10246,7 +10247,7 @@
   {
     "id": 1461,
     "titles": ["Whistle"],
-    "artists": ["Flo Rida", "Florida"],
+    "artists": ["Flo Rida"],
     "year": 2012,
     "spotify_id": "3bC1ahPIYt1btJzSSEyyrF"
   },
@@ -10854,7 +10855,7 @@
   },
   {
     "id": 1548,
-    "titles": ["California Gurls"],
+    "titles": ["California Gurls", "California Girls"],
     "artists": ["Katy Perry (feat. Snoop Dogg)", "Katy Perry", "Snoop Dogg", "Snoop Dog"],
     "year": 2010,
     "spotify_id": "6tS3XVuOyu10897O3ae7bi"
@@ -11293,7 +11294,7 @@
   },
   {
     "id": 1610,
-    "titles": ["Cover Me in Sunshine"],
+    "titles": ["Cover Me In Sunshine"],
     "artists": ["P!nk & Willow Sage Hart", "P!nk", "Pink", "Willow Sage Hart", "Willow Hart"],
     "year": 2021,
     "spotify_id": "6Tio0ZoDeSQnI7EBAqWer2"
@@ -11315,7 +11316,7 @@
   {
     "id": 1613,
     "titles": ["No Doubt About It"],
-    "artists": ["Hot Chocolate"],
+    "artists": ["Hot Chocolate", "HC"],
     "year": 1980,
     "spotify_id": "1XcyciZOU2UcFgvSlFazeW"
   },
@@ -11469,9 +11470,9 @@
   },
   {
     "id": 1635,
-    "titles": ["Prayer in C (Remix)", "Prayer in C"],
+    "titles": ["Prayer in C", "Prayer in C (Remix)"],
     "artists": ["Lilly Wood & The Prick", "Lilly Wood", "The Prick", "Prick", "Robin Schulz"],
-    "year": 2014,
+    "year": 2010,
     "spotify_id": "5fnA9mkIfScSqHIpeDyvck"
   },
   {
@@ -11789,7 +11790,7 @@
   {
     "id": 1680,
     "titles": ["Party Rock Anthem"],
-    "artists": ["LMFAO (feat. Lauren Bennett and GoonRock)", "LMFAO", "Lauren Bennett", "GoonRock"],
+    "artists": ["LMFAO (feat. Lauren Bennett and GoonRock)", "LMFAO", "Laughing My Fucking Ass Off", "Lauren Bennett", "GoonRock"],
     "year": 2011,
     "spotify_id": "7mitXLIMCflkhZiD34uEQI"
   },
@@ -11810,7 +11811,7 @@
   {
     "id": 1683,
     "titles": ["Love Runs Out"],
-    "artists": ["OneRepublic", "One Republic"],
+    "artists": ["OneRepublic", "1 Republic"],
     "year": 2014,
     "spotify_id": "3cOO5IQtOYs7huq4Z6lYfr"
   },
@@ -19308,5 +19309,1635 @@
     "artists": ["Kanonenfieber"],
     "year": 2025,
     "spotify_id": "7J6NvmIvN6FJPMH2qVxYNg"
+  },
+  {
+    "id": 2725,
+    "titles": ["Sign Your Name"],
+    "artists": ["Sananda Maitreya", "Terence Trent D'Arby"],
+    "year": 1987,
+    "spotify_id": "3lIpkjFnRxJ6Uvm8DgtgfV"
+  },
+  {
+    "id": 2726,
+    "titles": ["Love At First Sight"],
+    "artists": ["Kylie Minogue"],
+    "year": 2002,
+    "spotify_id": "0NMUFQdEFjftg0BQnyZCsh"
+  },
+  {
+    "id": 2727,
+    "titles": ["Kiss From A Rose"],
+    "artists": ["Seal"],
+    "year": 1994,
+    "spotify_id": "3YKptz29AsOlm7WAVnztBh"
+  },
+  {
+    "id": 2728,
+    "titles": ["Lady Marmalade", "Lady Marmelade", "Lady Mermelada"],
+    "artists": ["Labelle"],
+    "year": 1974,
+    "spotify_id": "17VWTx7LD7liGlpnlGhUbn"
+  },
+  {
+    "id": 2729,
+    "titles": ["Midnight Sky"],
+    "artists": ["Miley Cyrus"],
+    "year": 2020,
+    "spotify_id": "4i2qxFEVVUi8yOYoxB8TCX"
+  },
+  {
+    "id": 2730,
+    "titles": ["Where Are You Now"],
+    "artists": ["Lost Frequencies & Calum Scott", "Lost Frequencies", "The Lost Frequencies", "LF", "Calum Scott"],
+    "year": 2021,
+    "spotify_id": "3uUuGVFu1V7jTQL60S1r8z"
+  },
+  {
+    "id": 2731,
+    "titles": ["Steal My Girl"],
+    "artists": ["One Direction", "1 Direction"],
+    "year": 2014,
+    "spotify_id": "2Bs4jQEGMycglOfWPBqrVG"
+  },
+  {
+    "id": 2732,
+    "titles": ["Thank You", "Thanks"],
+    "artists": ["Jamelia"],
+    "year": 2003,
+    "spotify_id": "4eYydzAsncNQszBtrx84cN"
+  },
+  {
+    "id": 2733,
+    "titles": ["Move Ya Body", "Move Your Body"],
+    "artists": ["Nina Sky (feat. Jabba)", "Nina Sky", "Jabba"],
+    "year": 2004,
+    "spotify_id": "5hWqzvli5G9puxbZSAfi7y"
+  },
+  {
+    "id": 2734,
+    "titles": ["Domino Dancing"],
+    "artists": ["Pet Shop Boys", "PSB"],
+    "year": 1988,
+    "spotify_id": "4mVLzFbc3gaCoWCEENLouc"
+  },
+  {
+    "id": 2735,
+    "titles": ["Crashed The Wedding"],
+    "artists": ["Busted"],
+    "year": 2003,
+    "spotify_id": "0lPvOtxMOvPdr8ICzGfVSQ"
+  },
+  {
+    "id": 2736,
+    "titles": ["Canned Heat"],
+    "artists": ["Jamiroquai"],
+    "year": 1999,
+    "spotify_id": "47oS7xB31QQUyPCgHpM3VZ"
+  },
+  {
+    "id": 2737,
+    "titles": ["Since U Been Gone", "Since You Been Gone", "Since U've Been Gone", "Since You've Been Gone",
+               "Since U Have Been Gone", "Since You Have Been Gone"],
+    "artists": ["Kelly Clarkson"],
+    "year": 2004,
+    "spotify_id": "6JY1IdkZGeIcPegKxjSKeb"
+  },
+  {
+    "id": 2738,
+    "titles": ["Sugar"],
+    "artists": ["Maroon 5", "Maroon Five"],
+    "year": 2014,
+    "spotify_id": "78Yxsdi1JiwLDsU7TWHezw"
+  },
+  {
+    "id": 2739,
+    "titles": ["Kiss Me"],
+    "artists": ["Sixpence None The Richer", "Sixpence None", "Sixpence",
+                "The Richer", "Richer", "SPNT"],
+    "year": 1997,
+    "spotify_id": "754kgU5rWscRTfvlsuEwFp"
+  },
+  {
+    "id": 2740,
+    "titles": ["Golden"],
+    "artists": ["Huntrix", "HUNTR/X", "KPop Demon Hunters"],
+    "year": 2025,
+    "spotify_id": "1CPZ5BxNNd0n0nF4Orb9JS"
+  },
+  {
+    "id": 2741,
+    "titles": ["Money, Money, Money", "Money", "Money Money"],
+    "artists": ["ABBA"],
+    "year": 1976,
+    "spotify_id": "29FNeqjOV2kPWGS55qhtGB"
+  },
+  {
+    "id": 2742,
+    "titles": ["Afraid To Feel"],
+    "artists": ["LF System"],
+    "year": 2022,
+    "spotify_id": "40SBS57su9xLiE1WqkXOVr"
+  },
+  {
+    "id": 2743,
+    "titles": ["Heartbreak Anthem"],
+    "artists": ["Galantis, David Guetta & Little Mix", "Galantis", "David Guetta", "Little Mix"],
+    "year": 2021,
+    "spotify_id": "4WKOsXGqZiG5ihoL5z2Ioa"
+  },
+  {
+    "id": 2744,
+    "titles": ["Play That Funky Music"],
+    "artists": ["Wild Cherry", "WC"],
+    "year": 1976,
+    "spotify_id": "5uuJruktM9fMdN9Va0DUMl"
+  },
+  {
+    "id": 2745,
+    "titles": ["thank u, next", "thank you, next", "thanks, next"],
+    "artists": ["Ariana Grande"],
+    "year": 2018,
+    "spotify_id": "3e9HZxeyfWwjeyPAMmWSSQ"
+  },
+  {
+    "id": 2746,
+    "titles": ["What Goes Around... Comes Around", "What Goes Around...", "Comes Around"],
+    "artists": ["Justin Timberlake"],
+    "year": 2006,
+    "spotify_id": "0R03f3Axt495bkgGhivLEe"
+  },
+  {
+    "id": 2747,
+    "titles": ["Miracle"],
+    "artists": ["Calvin Harris & Ellie Goulding", "Calvin Harris", "Ellie Goulding"],
+    "year": 2023,
+    "spotify_id": "5eTaQYBE1yrActixMAeLcZ"
+  },
+  {
+    "id": 2748,
+    "titles": ["I Want You Back", "Want You Back"],
+    "artists": ["NSYNC"],
+    "year": 1996,
+    "spotify_id": "221LRlPHPuevgE1tuUlof9"
+  },
+  {
+    "id": 2749,
+    "titles": ["Love Changes (Everything)", "Everything"],
+    "artists": ["Climie Fisher"],
+    "year": 1987,
+    "spotify_id": "1y748kOQshZECWk5MddfOv"
+  },
+  {
+    "id": 2750,
+    "titles": ["I Feel It Coming", "Feel It Coming"],
+    "artists": ["The Weeknd & Daft Punk", "The Weeknd", "The Weekend", "Weeknd", "Weekend", "Daft Punk", "DP"],
+    "year": 2016,
+    "spotify_id": "3dhjNA0jGA8vHBQ1VdD6vV"
+  },
+  {
+    "id": 2751,
+    "titles": ["When You're In Love With A Beautiful Woman", "When You Are In Love With A Beautiful Woman"],
+    "artists": ["Dr. Hook", "Doctor Hook"],
+    "year": 1978,
+    "spotify_id": "1UiKUFbCfgbVjwY8W657Pv"
+  },
+  {
+    "id": 2752,
+    "titles": ["Run To You"],
+    "artists": ["Whitney Houston"],
+    "year": 1992,
+    "spotify_id": "6M1M6cRtVkm5d0qTzkSEuK"
+  },
+  {
+    "id": 2753,
+    "titles": ["Stop To Love"],
+    "artists": ["Luther Vandross"],
+    "year": 1986,
+    "spotify_id": "0M78T1W2eL8DsLgCufoGzM"
+  },
+  {
+    "id": 2754,
+    "titles": ["Change Of Heart"],
+    "artists": ["Change"],
+    "year": 1984,
+    "spotify_id": "4etYvEjFm1FGIuWRo2PWrp"
+  },
+  {
+    "id": 2755,
+    "titles": ["Sleeping With The Light On", "Sleeping With The Lights On"],
+    "artists": ["Busted"],
+    "year": 2002,
+    "spotify_id": "28eHRMfiiQZqmU0dt6p9Xl"
+  },
+  {
+    "id": 2756,
+    "titles": ["You Make Me Wanna...", "You Make Me Want To..."],
+    "artists": ["Usher"],
+    "year": 1997,
+    "spotify_id": "47TqCCnEliDp8NRDyIQoQq"
+  },
+  {
+    "id": 2757,
+    "titles": ["Pink Pony Club"],
+    "artists": ["Chappell Roan"],
+    "year": 2020,
+    "spotify_id": "1k2pQc5i348DCHwbn5KTdc"
+  },
+  {
+    "id": 2758,
+    "titles": ["All About You"],
+    "artists": ["McFly", "MacFly"],
+    "year": 2005,
+    "spotify_id": "0ElmwRAsaxaUZXnMbaSllH"
+  },
+  {
+    "id": 2759,
+    "titles": ["Fly By II", "Fly By Two", "Fly By 2"],
+    "artists": ["Blue"],
+    "year": 2001,
+    "spotify_id": "1H2X48dZg3N1EL6IaaACAA"
+  },
+  {
+    "id": 2760,
+    "titles": ["Ridin' Solo", "Riding Solo"],
+    "artists": ["Jason Derulo"],
+    "year": 2010,
+    "spotify_id": "6OEolOOk9Gh9bqkdpfIOl0"
+  },
+  {
+    "id": 2761,
+    "titles": ["My Girl"],
+    "artists": ["Madness"],
+    "year": 1979,
+    "spotify_id": "1jyFMq4QdJ9AGK5bJahSsS"
+  },
+  {
+    "id": 2762,
+    "titles": ["Adventure Of A Lifetime"],
+    "artists": ["Coldplay"],
+    "year": 2015,
+    "spotify_id": "69uxyAqqPIsUyTO8txoP2M"
+  },
+  {
+    "id": 2763,
+    "titles": ["Into The Groove"],
+    "artists": ["Madonna"],
+    "year": 1985,
+    "spotify_id": "3y2Y3Bc6GDxAWAMIpbW7RU"
+  },
+  {
+    "id": 2764,
+    "titles": ["Halo"],
+    "artists": ["Beyoncé"],
+    "year": 2008,
+    "spotify_id": "2CvOqDpQIMw69cCzWqr5yr"
+  },
+  {
+    "id": 2765,
+    "titles": ["At Night"],
+    "artists": ["Shakedown"],
+    "year": 2002,
+    "spotify_id": "7bvyn8QyVbuJ9GIjUG4z7M"
+  },
+  {
+    "id": 2766,
+    "titles": ["Fast Car"],
+    "artists": ["Jonas Blue (feat. Dakota)", "Jonas Blue", "Dakota"],
+    "year": 2015,
+    "spotify_id": "2mCF8L0brIs88eH6Kf2h9p"
+  },
+  {
+    "id": 2767,
+    "titles": ["Suspicious Minds"],
+    "artists": ["Elvis Presley"],
+    "year": 1969,
+    "spotify_id": "1H5IfYyIIAlgDX8zguUzns"
+  },
+  {
+    "id": 2768,
+    "titles": ["Vampire"],
+    "artists": ["Olivia Rodrigo"],
+    "year": 2023,
+    "spotify_id": "5VJETUjJ7y46bAz4min5IB"
+  },
+  {
+    "id": 2769,
+    "titles": ["This Is Me"],
+    "artists": ["Keala Settle & The Greatest Showman Ensemble", "Keala Settle",
+                "The Greatest Showman Ensemble", "The Greatest Showman",
+                "Greatest Showman Ensemble", "Greatest Showman"],
+    "year": 2017,
+    "spotify_id": "45aBsnKRWUzhwbcqOJLwfe"
+  },
+  {
+    "id": 2770,
+    "titles": ["Listen To Your Heart"],
+    "artists": ["Roxette"],
+    "year": 1988,
+    "spotify_id": "1WrwmNLeltkG6BuXv2DEWS"
+  },
+  {
+    "id": 2771,
+    "titles": ["Only Love Can Hurt Like This"],
+    "artists": ["Paloma Faith", "PF"],
+    "year": 2014,
+    "spotify_id": "62ke5zFUJN6RvtXZgVH0F8"
+  },
+  {
+    "id": 2772,
+    "titles": ["Physical"],
+    "artists": ["Dua Lipa"],
+    "year": 2020,
+    "spotify_id": "3AzjcOeAmA57TIOr9zF1ZW"
+  },
+  {
+    "id": 2773,
+    "titles": ["Meet Me Halfway"],
+    "artists": ["The Black Eyed Peas", "Black Eyed Peas", "BEP"],
+    "year": 2009,
+    "spotify_id": "3F9ByoUqu31xU0I3G5xfVg"
+  },
+  {
+    "id": 2774,
+    "titles": ["Ghostbusters"],
+    "artists": ["Ray Parker Jr.", "Ray Parker Junior", "Ray Parker"],
+    "year": 1984,
+    "spotify_id": "3m0y8qLoznUYi73SUBP8GI"
+  },
+  {
+    "id": 2775,
+    "titles": ["Dance Away"],
+    "artists": ["Roxy Music", "RM"],
+    "year": 1979,
+    "spotify_id": "6BKVev5kACyEaolcJkaUbz"
+  },
+  {
+    "id": 2776,
+    "titles": ["Better The Devil You Know"],
+    "artists": ["Kylie Minogue"],
+    "year": 1990,
+    "spotify_id": "1uiQNFERY6n5FxIEPGxzwA"
+  },
+  {
+    "id": 2777,
+    "titles": ["Remember"],
+    "artists": ["Becky Hill & David Guetta", "Becky Hill", "David Guetta"],
+    "year": 2021,
+    "spotify_id": "4laAKIq9ZxBCwf99rauPYb"
+  },
+  {
+    "id": 2778,
+    "titles": ["Lullaby"],
+    "artists": ["Sigala & Paloma Faith", "Sigala", "Paloma Faith", "PF"],
+    "year": 2018,
+    "spotify_id": "5xzCzOAOfRi4DOttSzvznR"
+  },
+  {
+    "id": 2779,
+    "titles": ["Skyfall"],
+    "artists": ["Adele"],
+    "year": 2012,
+    "spotify_id": "6VObnIkLVruX4UVyxWhlqm"
+  },
+  {
+    "id": 2780,
+    "titles": ["Sound Of The Underground"],
+    "artists": ["Girls Aloud", "GA"],
+    "year": 2002,
+    "spotify_id": "0SKjqIViHaXWhmaKuJbMrq"
+  },
+  {
+    "id": 2781,
+    "titles": ["Right Round"],
+    "artists": ["Flo Rida (feat. Kesha)", "Flo Rida", "Kesha"],
+    "year": 2009,
+    "spotify_id": "3GpbwCm3YxiWDvy29Uo3vP"
+  },
+  {
+    "id": 2782,
+    "titles": ["Don't Walk Away", "Do Not Walk Away"],
+    "artists": ["Jade"],
+    "year": 1992,
+    "spotify_id": "7tsRp7QKUBp6hc9bth0h7x"
+  },
+  {
+    "id": 2783,
+    "titles": ["All I Have To Give"],
+    "artists": ["Backstreet Boys", "BB"],
+    "year": 1997,
+    "spotify_id": "2aNG1zFgAuHqYWhNbiIOF8"
+  },
+  {
+    "id": 2784,
+    "titles": ["Hey Jude", "Jude"],
+    "artists": ["The Beatles", "Beatles"],
+    "year": 1968,
+    "spotify_id": "1eT2CjXwFXNx6oY5ydvzKU"
+  },
+  {
+    "id": 2785,
+    "titles": ["A Bar Song (Tipsy)", "A Bar Song", "Tipsy"],
+    "artists": ["Shaboozey"],
+    "year": 2024,
+    "spotify_id": "7wd9kz7UXhJr8pgdqpzKu5"
+  },
+  {
+    "id": 2786,
+    "titles": ["Unwritten"],
+    "artists": ["Natasha Bedingfield"],
+    "year": 2004,
+    "spotify_id": "3U5JVgI2x4rDyHGObzJfNf"
+  },
+  {
+    "id": 2787,
+    "titles": ["Just Another Day"],
+    "artists": ["Jon Secada"],
+    "year": 1992,
+    "spotify_id": "5AoBNJQDXXEnIJGjJjZu3y"
+  },
+  {
+    "id": 2788,
+    "titles": ["Footloose"],
+    "artists": ["Kenny Loggins", "KL"],
+    "year": 1984,
+    "spotify_id": "6W2VbtvMrDXm5vYeB7amkO"
+  },
+  {
+    "id": 2789,
+    "titles": ["I Will Never Let You Down", "Will Never Let You Down"],
+    "artists": ["Rita Ora"],
+    "year": 2014,
+    "spotify_id": "03rhu2vIylSFLUagt7wi5D"
+  },
+  {
+    "id": 2790,
+    "titles": ["Life Is A Rollercoaster"],
+    "artists": ["Ronan Keating"],
+    "year": 2000,
+    "spotify_id": "5lQfI9cYzezWGvqwrWkzqh"
+  },
+  {
+    "id": 2791,
+    "titles": ["Dancing Is Healing"],
+    "artists": ["Rudimental, Charlotte Plank & Vibe Chemistry", "Rudimental",
+                "Charlotte Plank", "Vibe Chemistry"],
+    "year": 2023,
+    "spotify_id": "5gqu7rZE6fTFwbN2metxv4"
+  },
+  {
+    "id": 2792,
+    "titles": ["Just My Imagination (Running Away With Me)", "Just My Imagination",
+               "Running Away With Me"],
+    "artists": ["The Temptations", "Temptations"],
+    "year": 1971,
+    "spotify_id": "39Bd345OWEhRNyfayhp9gv"
+  },
+  {
+    "id": 2793,
+    "titles": ["Hello"],
+    "artists": ["Lionel Richie"],
+    "year": 1983,
+    "spotify_id": "6HMvJcdw6qLsyV1b5x29sa"
+  },
+  {
+    "id": 2794,
+    "titles": ["If I Ain't Got You", "If I Haven't Got You", "If I Have Not Got You"],
+    "artists": ["Alicia Keys"],
+    "year": 2003,
+    "spotify_id": "3XVBdLihbNbxUwZosxcGuJ"
+  },
+  {
+    "id": 2795,
+    "titles": ["Re-Rewind (The Crowd Say Bo Selecta)", "Rewind (The Crowd Say Bo Selecta)",
+               "Re-Rewind", "Rewind", "The Crowd Say Bo Selecta", "The Crowd Says Bo Selecta",
+               "Crowd Say Bo Selecta", "Crowd Says Bo Selecta"],
+    "artists": ["Artful Dodger (feat. Craig David)", "Artful Dodger", "AD", "Craig David"],
+    "year": 1999,
+    "spotify_id": "4xXRTJXGxt7UBAVVOTV6ZN"
+  },
+  {
+    "id": 2796,
+    "titles": ["Make Luv", "Make Love"],
+    "artists": ["Room 5 (feat. Oliver Cheatham)", "Room 5", "Room Five", "Oliver Cheatham"],
+    "year": 2001,
+    "spotify_id": "5PJP9cyTVMY3Dwf28bEscp"
+  },
+  {
+    "id": 2797,
+    "titles": ["Fight For This Love"],
+    "artists": ["Cheryl Cole"],
+    "year": 2009,
+    "spotify_id": "33IQnmtJYjCcrvUUMQgi80"
+  },
+  {
+    "id": 2798,
+    "titles": ["Girlfriend"],
+    "artists": ["Avril Lavigne", "Avril"],
+    "year": 2007,
+    "spotify_id": "5xv4ggemGPNpowZAMwEYHH"
+  },
+  {
+    "id": 2799,
+    "titles": ["Crazy What Love Can Do"],
+    "artists": ["David Guetta, Becky Hill & Ella Henderson", "David Guetta",
+                "Becky Hill", "Ella Henderson"],
+    "year": 2022,
+    "spotify_id": "1WCEAGGRD066z2Q89ObXTq"
+  },
+  {
+    "id": 2800,
+    "titles": ["Mr. Blue Sky", "Mister Blue Sky"],
+    "artists": ["Electric Light Orchestra", "Electric Light", "ELO"],
+    "year": 1977,
+    "spotify_id": "2RlgNHKcydI9sayD2Df2xp"
+  },
+  {
+    "id": 2801,
+    "titles": ["Iris"],
+    "artists": ["The Goo Goo Dolls", "Goo Goo Dolls", "The Go Go Dolls", "Go Go Dolls"],
+    "year": 1998,
+    "spotify_id": "6Qyc6fS4DsZjB2mRW9DsQs"
+  },
+  {
+    "id": 2802,
+    "titles": ["Trumpets", "Trumpet"],
+    "artists": ["Jason Derulo"],
+    "year": 2013,
+    "spotify_id": "0C6BYlsXKgAQPnMfbYOnV4"
+  },
+  {
+    "id": 2803,
+    "titles": ["If There's Any Justice", "If There Is Any Justice"],
+    "artists": ["Lemar"],
+    "year": 2004,
+    "spotify_id": "3vZfy3cXEYojq7BvSt87Of"
+  },
+  {
+    "id": 2804,
+    "titles": ["Bennie And The Jets", "Benny And The Jets", "Bennie & The Jets", "Benny & The Jets"],
+    "artists": ["Elton John"],
+    "year": 1973,
+    "spotify_id": "6Ulcs1ZFV3yMQmQrSfixiM"
+  },
+  {
+    "id": 2805,
+    "titles": ["You"],
+    "artists": ["Ten Sharp", "TS"],
+    "year": 1991,
+    "spotify_id": "61w3X6Wnta0IQ3QE3nPYyl"
+  },
+  {
+    "id": 2806,
+    "titles": ["Love In This Club", "Love Is In This Club", "Love In The Club", "Love Is In The Club"],
+    "artists": ["Usher (feat. Young Jeezy)", "Usher", "Young Jeezy", "Jeezy"],
+    "year": 2008,
+    "spotify_id": "5j0McHPthKpOXRr3fBq8M0"
+  },
+  {
+    "id": 2807,
+    "titles": ["Let's Get Ready To Rhumble", "Let Us Get Ready To Rhumble", "Let's Get Ready To Rumble", "Let Us Get Ready To Rumble"],
+    "artists": ["PJ & Duncan", "PJ and Duncan", "PJ", "Duncan", "Ant & Dec", "Ant and Dec", "Ant", "Dec"],
+    "year": 1994,
+    "spotify_id": "5yIDhiIA3rjYBaApHcwlDV"
+  },
+  {
+    "id": 2808,
+    "titles": ["Everybody Dance"],
+    "artists": ["CHIC"],
+    "year": 1977,
+    "spotify_id": "2tSzHVPE05bV6mFwm2Tndd"
+  },
+  {
+    "id": 2809,
+    "titles": ["Daisies"],
+    "artists": ["Justin Bieber"],
+    "year": 2025,
+    "spotify_id": "7rcbwjIaZ5jEgyFk35Bqfj"
+  },
+  {
+    "id": 2810,
+    "titles": ["2 Be Loved (Am I Ready)", "To Be Loved (Am I Ready)",
+               "2 Be Loved", "To Be Loved", "Am I Ready"],
+    "artists": ["Lizzo"],
+    "year": 2022,
+    "spotify_id": "2rmwqU7yzTvzkiaRV53DpT"
+  },
+  {
+    "id": 2811,
+    "titles": ["Let's Get It On", "Let Us Get It On"],
+    "artists": ["Marvin Gaye"],
+    "year": 1973,
+    "spotify_id": "5yr8pi3uCjTYOnTqstBBdm"
+  },
+  {
+    "id": 2812,
+    "titles": ["Living For The City", "Living For City"],
+    "artists": ["Stevie Wonder"],
+    "year": 1973,
+    "spotify_id": "1O1mCVN5hue4lOOqd5EysZ"
+  },
+  {
+    "id": 2813,
+    "titles": ["Get Down On It"],
+    "artists": ["Kool & The Gang", "Kool and The Gang", "Kool", "The Gang", "Gang"],
+    "year": 1981,
+    "spotify_id": "4Cv6ongCvJy9JfSkWVnb5D"
+  },
+  {
+    "id": 2814,
+    "titles": ["Hanging On The Telephone"],
+    "artists": ["Blondie"],
+    "year": 1978,
+    "spotify_id": "62H036AjK703qvKZBLopzV"
+  },
+  {
+    "id": 2815,
+    "titles": ["Stay"],
+    "artists": ["Zedd & Alessia Cara", "Zedd", "Alessia Cara"],
+    "year": 2017,
+    "spotify_id": "6uBhi9gBXWjanegOb2Phh0"
+  },
+  {
+    "id": 2816,
+    "titles": ["Gold"],
+    "artists": ["Spandau Ballet", "SB"],
+    "year": 1983,
+    "spotify_id": "2X9fsxb6O6bYEopJYmUbNC"
+  },
+  {
+    "id": 2817,
+    "titles": ["Pure Shores"],
+    "artists": ["All Saints", "The Saints", "Saints", "All Saints 1.9.7.5", "All Saints One-Nine-Seven-Five"],
+    "year": 2000,
+    "spotify_id": "4mjLAbsWBCuqSOqMvaPkXd"
+  },
+  {
+    "id": 2818,
+    "titles": ["Changed The Way You Kiss Me"],
+    "artists": ["Example"],
+    "year": 2011,
+    "spotify_id": "5on3XiVxvqu4Jtgq3TtaQX"
+  },
+  {
+    "id": 2819,
+    "titles": ["Wild Ones"],
+    "artists": ["Flo Rida (feat. Sia)", "Flo Rida", "Sia"],
+    "year": 2011,
+    "spotify_id": "1NpW5kyvO4XrNJ3rnfcNy3"
+  },
+  {
+    "id": 2820,
+    "titles": ["Jumpin', Jumpin'", "Jumpin'", "Jumping, Jumping", "Jumping"],
+    "artists": ["Destiny's Child", "Destiny Its Child", "DC"],
+    "year": 1999,
+    "spotify_id": "4pmc2AxSEq6g7hPVlJCPyP"
+  },
+  {
+    "id": 2821,
+    "titles": ["Remember Me"],
+    "artists": ["Blue Boy", "BB"],
+    "year": 1996,
+    "spotify_id": "6N0vC9ogNCPH7vpMDFMGzy"
+  },
+  {
+    "id": 2822,
+    "titles": ["Stay With Me"],
+    "artists": ["Sam Smith"],
+    "year": 2014,
+    "spotify_id": "5Nm9ERjJZ5oyfXZTECKmRt"
+  },
+  {
+    "id": 2823,
+    "titles": ["Uptown Funk"],
+    "artists": ["Mark Ronson (feat. Bruno Mars)", "Mark Ronson", "Bruno Mars"],
+    "year": 2014,
+    "spotify_id": "32OlwWuMpZ6b0aN2RZOeMS"
+  },
+  {
+    "id": 2824,
+    "titles": ["Scandalous"],
+    "artists": ["Mis-Teeq", "Miss-Teeq", "Mistake"],
+    "year": 2003,
+    "spotify_id": "2Y6omz4UUb1fHDSRDd0g4n"
+  },
+  {
+    "id": 2825,
+    "titles": ["Call The Shots"],
+    "artists": ["Girls Aloud", "GA"],
+    "year": 2007,
+    "spotify_id": "5uCVGDHnoBBlsVkTlXIWZ9"
+  },
+  {
+    "id": 2826,
+    "titles": ["The Boy Does Nothing", "Boy Does Nothing"],
+    "artists": ["Alesha Dixon"],
+    "year": 2008,
+    "spotify_id": "522GGnq0ZikjsxbiKFLy3D"
+  },
+  {
+    "id": 2827,
+    "titles": ["No Scrubs"],
+    "artists": ["TLC"],
+    "year": 1999,
+    "spotify_id": "1KGi9sZVMeszgZOWivFpxs"
+  },
+  {
+    "id": 2828,
+    "titles": ["Azizam"],
+    "artists": ["Ed Sheeran"],
+    "year": 2025,
+    "spotify_id": "0sCvjs8IVBhxXVhg7jQemt"
+  },
+  {
+    "id": 2829,
+    "titles": ["Breathe"],
+    "artists": ["Blu Cantrell (feat. Sean Paul)", "Blu Cantrell", "Sean Paul"],
+    "year": 2002,
+    "spotify_id": "3kudd4h6D7D4dnU8hVMT2r"
+  },
+  {
+    "id": 2830,
+    "titles": ["Rude Boy"],
+    "artists": ["Rihanna"],
+    "year": 2009,
+    "spotify_id": "60jzFy6Nn4M0iD1d94oteF"
+  },
+  {
+    "id": 2831,
+    "titles": ["Jar Of Hearts"],
+    "artists": ["Christina Perri"],
+    "year": 2010,
+    "spotify_id": "7p8wAUDFBSWPMh2KxfUDQk"
+  },
+  {
+    "id": 2832,
+    "titles": ["Pass Out"],
+    "artists": ["Tinie Tempah", "Tempah"],
+    "year": 2010,
+    "spotify_id": "2cY7WSxFIsZQaoDNJe7Fz3"
+  },
+  {
+    "id": 2833,
+    "titles": ["(They Long To Be) Close To You", "Close To You", "They Long To Be"],
+    "artists": ["The Carpenters", "Carpenters"],
+    "year": 1970,
+    "spotify_id": "2kyVQg00pphEufGT59M2XH"
+  },
+  {
+    "id": 2834,
+    "titles": ["All Time Low"],
+    "artists": ["The Wanted", "Wanted"],
+    "year": 2010,
+    "spotify_id": "4kPf4MbDp81GfVHLISdByL"
+  },
+  {
+    "id": 2835,
+    "titles": ["You Should Be Dancing"],
+    "artists": ["Bee Gees"],
+    "year": 1976,
+    "spotify_id": "4T5Y25pWs2pVZVcFIqFuf8"
+  },
+  {
+    "id": 2836,
+    "titles": ["Live And Let Die", "To Live And Let Die"],
+    "artists": ["Paul McCartney & Wings", "Paul McCartney and Wings", "Paul McCartney & The Wings",
+                "Paul McCartney and The Wings", "Paul McCartney", "The Wings", "Wings"],
+    "year": 1973,
+    "spotify_id": "2cHbN7OosXb4pA20G9Jcyg"
+  },
+  {
+    "id": 2837,
+    "titles": ["Where Is My Husband!"],
+    "artists": ["Raye"],
+    "year": 2025,
+    "spotify_id": "55lijDD6OAjLFFUHU9tcDm"
+  },
+  {
+    "id": 2838,
+    "titles": ["Fever Dream"],
+    "artists": ["Alex Warren"],
+    "year": 2026,
+    "spotify_id": "7ogpGbKc4Io6NCU6ydxXwZ"
+  },
+  {
+    "id": 2839,
+    "titles": ["Hold Me While You Wait"],
+    "artists": ["Lewis Capaldi"],
+    "year": 2019,
+    "spotify_id": "60iSKGrGazRzICtMjADNSM"
+  },
+  {
+    "id": 2840,
+    "titles": ["Break My Soul"],
+    "artists": ["Beyoncé"],
+    "year": 2022,
+    "spotify_id": "5pyoxDZ1PX0KxBxiRVxA4U"
+  },
+  {
+    "id": 2841,
+    "titles": ["Sexy And I Know It", "Sexy & I Know It",
+               "I'm Sexy And I Know It", "I'm Sexy & I Know It",
+               "I Am Sexy And I Know It", "I Am Sexy & I Know It"],
+    "artists": ["LMFAO", "Laughing My Fucking Ass Off"],
+    "year": 2011,
+    "spotify_id": "2EZ2KXLqs9zdRVVMMz1IsH"
+  },
+  {
+    "id": 2842,
+    "titles": ["Hall Of Fame"],
+    "artists": ["The Script", "Script"],
+    "year": 2012,
+    "spotify_id": "0FB5ILDICqwK6xj7W1RP9u"
+  },
+  {
+    "id": 2843,
+    "titles": ["A New Flame", "New Flame"],
+    "artists": ["Simply Red", "SR"],
+    "year": 1989,
+    "spotify_id": "3fH2Mn3Pfvjc64NYoHOgBL"
+  },
+  {
+    "id": 2844,
+    "titles": ["Strangers"],
+    "artists": ["Kenya Grace"],
+    "year": 2023,
+    "spotify_id": "5mjYQaktjmjcMKcUIcqz4s"
+  },
+  {
+    "id": 2845,
+    "titles": ["Party In The U.S.A.", "Party In The United States of America",
+               "Party In The United States"],
+    "artists": ["Miley Cyrus"],
+    "year": 2009,
+    "spotify_id": "3E7dfMvvCLUddWissuqMwr"
+  },
+  {
+    "id": 2846,
+    "titles": ["Feel So Real"],
+    "artists": ["Steve Arrington"],
+    "year": 1985,
+    "spotify_id": "61KFI5mNUAhVecYSajbYnc"
+  },
+  {
+    "id": 2847,
+    "titles": ["Never Too Much"],
+    "artists": ["Luther Vandross"],
+    "year": 1981,
+    "spotify_id": "3nFJbZCHP4d9vduKjJLdBL"
+  },
+  {
+    "id": 2848,
+    "titles": ["Breakout"],
+    "artists": ["Swing Out Sister", "Swing Out Sisters", "SOS"],
+    "year": 1986,
+    "spotify_id": "5JsIknb4lyIKQCytjv0Uw5"
+  },
+  {
+    "id": 2849,
+    "titles": ["Change"],
+    "artists": ["Lisa Stansfield"],
+    "year": 1991,
+    "spotify_id": "1GrCYvkH2DeuXTptRKUFw6"
+  },
+  {
+    "id": 2850,
+    "titles": ["I Don't Want To Miss A Thing", "I Do Not Want To Miss A Thing",
+               "Don't Want To Miss A Thing", "Do Not Want To Miss A Thing"],
+    "artists": ["Aerosmith"],
+    "year": 1998,
+    "spotify_id": "1xEEN1FMnnrJmdhbCWXCQj"
+  },
+  {
+    "id": 2851,
+    "titles": ["Hole In The Head", "A Hole In The Head"],
+    "artists": ["Sugababes", "Sugarbabes"],
+    "year": 2003,
+    "spotify_id": "0UODoSWbhBQyUhzL10D03d"
+  },
+  {
+    "id": 2852,
+    "titles": ["Perfect (Exceeder)", "Perfect", "Exceeder"],
+    "artists": ["Mason & Princess Superstar", "Mason", "Princess Superstar", "PS"],
+    "year": 2006,
+    "spotify_id": "0whmIaItqkT8e5PVuPyhvT"
+  },
+  {
+    "id": 2853,
+    "titles": ["Beautiful Trauma"],
+    "artists": ["P!nk", "Pink"],
+    "year": 2017,
+    "spotify_id": "2DlIwu1iDTILEMXA7MUotn"
+  },
+  {
+    "id": 2854,
+    "titles": ["Never Forget"],
+    "artists": ["Take That", "TT"],
+    "year": 1995,
+    "spotify_id": "33HJHGsDWZ8XcXaN6POuRI"
+  },
+  {
+    "id": 2855,
+    "titles": ["True"],
+    "artists": ["Spandau Ballet", "SB"],
+    "year": 1983,
+    "spotify_id": "6FiX1Q2xBwtzbQMycHX1CD"
+  },
+  {
+    "id": 2856,
+    "titles": ["Bad Dreams"],
+    "artists": ["Teddy Swims"],
+    "year": 2024,
+    "spotify_id": "3nHuKdFJZm78CoeBnDcFKe"
+  },
+  {
+    "id": 2857,
+    "titles": ["Hallelujah"],
+    "artists": ["Alexandra Burke"],
+    "year": 2008,
+    "spotify_id": "5IaR621NoOM6i5KTcuNRHM"
+  },
+  {
+    "id": 2858,
+    "titles": ["Break Up Song"],
+    "artists": ["Little Mix"],
+    "year": 2020,
+    "spotify_id": "5HArmECc1y0lCHKVKDKXa4"
+  },
+  {
+    "id": 2859,
+    "titles": ["If I Can't Have You", "If I Cannot Have You"],
+    "artists": ["Shawn Mendes"],
+    "year": 2019,
+    "spotify_id": "2bT1PH7Cw3J9p3t7nlXCdh"
+  },
+  {
+    "id": 2860,
+    "titles": ["You've Got The Love", "You Have Got The Love", "Got The Love"],
+    "artists": ["Florence + The Machine", "Florence and The Machine", "Florence & The Machine",
+                "Florence", "The Machine", "Machine"],
+    "year": 2008,
+    "spotify_id": "244AvzGQ4Ksa5637JQu5Gy"
+  },
+  {
+    "id": 2861,
+    "titles": ["Ghost"],
+    "artists": ["Justin Bieber"],
+    "year": 2021,
+    "spotify_id": "5dPz35akJjPqb17yeqNwqH"
+  },
+  {
+    "id": 2862,
+    "titles": ["Amazing"],
+    "artists": ["George Michael"],
+    "year": 2004,
+    "spotify_id": "0hsrqeudoR9Kymm7RNiVoq"
+  },
+  {
+    "id": 2863,
+    "titles": ["Forever And For Always", "Forever & For Always"],
+    "artists": ["Shania Twain"],
+    "year": 2002,
+    "spotify_id": "5eQtR62IZ8P8qZM2pSD9Ip"
+  },
+  {
+    "id": 2864,
+    "titles": ["Sweet Lovin'", "Sweet Loving"],
+    "artists": ["Sigala (feat. Bryn Christopher)", "Sigala", "Bryn Christopher"],
+    "year": 2015,
+    "spotify_id": "1qp0ptMXNg9hqLH8sk7cc2"
+  },
+  {
+    "id": 2865,
+    "titles": ["Take Care"],
+    "artists": ["Drake (feat. Rihanna)", "Drake", "Rihanna"],
+    "year": 2011,
+    "spotify_id": "5lzkZ4SfaAhAHTZArLdX2K"
+  },
+  {
+    "id": 2866,
+    "titles": ["A Night to Remember", "Night to Remember"],
+    "artists": ["Shalamar"],
+    "year": 1982,
+    "spotify_id": "3zLKIwcBSnh2i4TN65iPgB"
+  },
+  {
+    "id": 2867,
+    "titles": ["Love's Unkind", "Love Its Unkind", "Love Is Unkind", "Love Unkind"],
+    "artists": ["Donna Summer"],
+    "year": 1977,
+    "spotify_id": "5YB4uKCA5DR01nVeWXCOfv"
+  },
+  {
+    "id": 2868,
+    "titles": ["Let's Groove", "Let Us Groove"],
+    "artists": ["Earth, Wind & Fire", "Earth, Wind and Fire"],
+    "year": 1981,
+    "spotify_id": "3koCCeSaVUyrRo3N2gHrd8"
+  },
+  {
+    "id": 2869,
+    "titles": ["Too Lost In You"],
+    "artists": ["Sugababes", "Sugarbabes"],
+    "year": 2003,
+    "spotify_id": "0tRQ7UZtDQtKUkFFRtyTyM"
+  },
+  {
+    "id": 2870,
+    "titles": ["Aperture"],
+    "artists": ["Harry Styles"],
+    "year": 2026,
+    "spotify_id": "1sA1DhT0bLyeICf8NalPS7"
+  },
+  {
+    "id": 2871,
+    "titles": ["Mystical Magical"],
+    "artists": ["Benson Boone"],
+    "year": 2025,
+    "spotify_id": "221eHga9f9Ne4f8D7WVgPT"
+  },
+  {
+    "id": 2872,
+    "titles": ["Lonely"],
+    "artists": ["Joel Corry"],
+    "year": 2020,
+    "spotify_id": "2ZEq4HT450Ye9IFGPTl9qV"
+  },
+  {
+    "id": 2873,
+    "titles": ["Bed"],
+    "artists": ["Joel Corry, Raye & David Guetta", "Joel Corry", "Raye", "David Guetta"],
+    "year": 2021,
+    "spotify_id": "0siYMEsGrzzzlWLXK5zJfS"
+  },
+  {
+    "id": 2874,
+    "titles": ["2 Times", "Two Times"],
+    "artists": ["Ann Lee", "An Lee", "Ann Le", "An Le"],
+    "year": 1998,
+    "spotify_id": "4IiKITgHYaHrF1zUlcTyVH"
+  },
+  {
+    "id": 2875,
+    "titles": ["Pointless"],
+    "artists": ["Lewis Capaldi"],
+    "year": 2022,
+    "spotify_id": "44G9fSM6qI8zRoG6Qwn3eq"
+  },
+  {
+    "id": 2876,
+    "titles": ["Hero"],
+    "artists": ["Enrique Iglesias"],
+    "year": 2001,
+    "spotify_id": "1PAgmT6YqGhd6zT9kN9gIo"
+  },
+  {
+    "id": 2877,
+    "titles": ["Rock DJ"],
+    "artists": ["Robbie Williams"],
+    "year": 2000,
+    "spotify_id": "4pbyDPjFgfPqFTcIMC8xpK"
+  },
+  {
+    "id": 2878,
+    "titles": ["Where Did You Go?"],
+    "artists": ["Jax Jones (feat. MNEK)", "Jax Jones", "MNEK"],
+    "year": 2022,
+    "spotify_id": "3sa06xVNmLLYIxdNNmVQN8"
+  },
+  {
+    "id": 2879,
+    "titles": ["Dreams"],
+    "artists": ["Fleetwood Mac"],
+    "year": 1977,
+    "spotify_id": "1lbXEepatjRVjoG8pZMtdp"
+  },
+  {
+    "id": 2880,
+    "titles": ["Black and Gold", "Black & Gold"],
+    "artists": ["Sam Sparro"],
+    "year": 2008,
+    "spotify_id": "3V45D1XTTyVZFN3liYuik6"
+  },
+  {
+    "id": 2881,
+    "titles": ["Let's Stay Together", "Let Us Stay Together"],
+    "artists": ["Al Green"],
+    "year": 1972,
+    "spotify_id": "63xdwScd1Ai1GigAwQxE8y"
+  },
+  {
+    "id": 2882,
+    "titles": ["Tears Dry On Their Own"],
+    "artists": ["Amy Winehouse"],
+    "year": 2006,
+    "spotify_id": "6yLX8QnxlnEqZfs3YKCfjF"
+  },
+  {
+    "id": 2883,
+    "titles": ["Don't Lie", "Do Not Lie"],
+    "artists": ["The Black Eyed Peas", "Black Eyed Peas", "BEP"],
+    "year": 2005,
+    "spotify_id": "6tp27J7xy18DQiQXut3GsF"
+  },
+  {
+    "id": 2884,
+    "titles": ["The Club Is Alive", "Club Is Alive"],
+    "artists": ["JLS", "Jack the Lad Swing", "Jack Lad Swing"],
+    "year": 2010,
+    "spotify_id": "2nhMJ4cTB3gSMznQvoDyD3"
+  },
+  {
+    "id": 2885,
+    "titles": ["Don't Wanna Know", "Do Not Wanna Know"],
+    "artists": ["Maroon 5 (feat. Kendrick Lamar)", "Maroon 5", "Maroon Five", "Kendrick Lamar"],
+    "year": 2016,
+    "spotify_id": "5o3GnrcFtvkdf3zFznuSbA"
+  },
+  {
+    "id": 2886,
+    "titles": ["Dear Darlin'", "Dear Darling"],
+    "artists": ["Olly Murs"],
+    "year": 2012,
+    "spotify_id": "0s0JMUkb2WCxIJsRB3G7Hd"
+  },
+  {
+    "id": 2887,
+    "titles": ["Always Come Back to Your Love", "I Always Come Back to Your Love"],
+    "artists": ["Samantha Mumba"],
+    "year": 2000,
+    "spotify_id": "5EVXjGtSm65oYpRQpwPjm0"
+  },
+  {
+    "id": 2888,
+    "titles": ["Whenever, Wherever", "Wherever, Whenever"],
+    "artists": ["Shakira"],
+    "year": 2001,
+    "spotify_id": "2lnzGkdtDj5mtlcOW2yRtG"
+  },
+  {
+    "id": 2889,
+    "titles": ["Big Girls Don't Cry (Personal)", "Big Girls Do Not Cry (Personal)",
+               "Big Girls Don't Cry", "Big Girls Do Not Cry", "Personal"],
+    "artists": ["Fergie"],
+    "year": 2006,
+    "spotify_id": "0lupJBVy4UQrvI4Oy3PvI7"
+  },
+  {
+    "id": 2890,
+    "titles": ["Use Somebody"],
+    "artists": ["Kings of Leon", "KoL"],
+    "year": 2008,
+    "spotify_id": "2TYC9SaRhYypUQzB1ZVTG2"
+  },
+  {
+    "id": 2891,
+    "titles": ["The Way You Make Me Feel", "Way You Make Me Feel"],
+    "artists": ["Michael Jackson", "MJ"],
+    "year": 1987,
+    "spotify_id": "541jTq3SOEELKvcfA0jHI0"
+  },
+  {
+    "id": 2892,
+    "titles": ["That's What I Like", "That Is What I Like"],
+    "artists": ["Bruno Mars"],
+    "year": 2016,
+    "spotify_id": "0KKkJNfGyhkQ5aFogxQAPU"
+  },
+  {
+    "id": 2893,
+    "titles": ["So You Win Again"],
+    "artists": ["Hot Chocolate", "HC"],
+    "year": 1977,
+    "spotify_id": "1tMi57U5Nkk6qRZSNwbzQr"
+  },
+  {
+    "id": 2894,
+    "titles": ["Oh My Gosh", "Ohh My Gosh", "My Gosh", "Oh My God", "Ohh My God", "My God"],
+    "artists": ["Basement Jaxx", "Basement Jax", "BJ"],
+    "year": 2005,
+    "spotify_id": "2mCdUU4boaUV4zWBSgEJgi"
+  },
+  {
+    "id": 2895,
+    "titles": ["Last Friday Night (T.G.I.F.)", "Last Friday Night", "T.G.I.F.", "Thank God It's Friday", "Thank God It Is Friday"],
+    "artists": ["Katy Perry"],
+    "year": 2010,
+    "spotify_id": "455AfCsOhhLPRc68sE01D8"
+  },
+  {
+    "id": 2896,
+    "titles": ["Sweet Talkin' Woman", "Sweet Talking Woman"],
+    "artists": ["Electric Light Orchestra", "Electric Light", "ELO"],
+    "year": 1977,
+    "spotify_id": "0xAhbD6lCf5re1RXl5yiTm"
+  },
+  {
+    "id": 2897,
+    "titles": ["Here Comes the Rain Again"],
+    "artists": ["Eurythmics"],
+    "year": 1983,
+    "spotify_id": "78RIER8V6EhrqVPOBi2GYa"
+  },
+  {
+    "id": 2898,
+    "titles": ["Voulez-Vous"],
+    "artists": ["ABBA"],
+    "year": 1979,
+    "spotify_id": "17OqI90oTFZ3J8PVu6j07V"
+  },
+  {
+    "id": 2899,
+    "titles": ["Believer"],
+    "artists": ["Imagine Dragons", "ID"],
+    "year": 2017,
+    "spotify_id": "0pqnGHJpmpxLKifKRmU6WP"
+  },
+  {
+    "id": 2900,
+    "titles": ["Only Wanna Be With You", "Only Want To Be With You",
+               "I Only Wanna Be With You", "I Only Want To Be With You"],
+    "artists": ["Hootie & The Blowfish", "Hootie and The Blowfish", "Hootie", "The Blowfish", "Blowfish"],
+    "year": 1993,
+    "spotify_id": "1OFKUn2VLafrHj7ybnap0Q"
+  },
+  {
+    "id": 2901,
+    "titles": ["Paradise"],
+    "artists": ["Coldplay"],
+    "year": 2011,
+    "spotify_id": "6nek1Nin9q48AVZcWs9e9D"
+  },
+  {
+    "id": 2902,
+    "titles": ["Linger"],
+    "artists": ["The Cranberries", "Cranberries"],
+    "year": 1993,
+    "spotify_id": "0gEyKnHvgkrkBM6fbeHdwK"
+  },
+  {
+    "id": 2903,
+    "titles": ["Wish You Well"],
+    "artists": ["Sigala & Becky Hill", "Sigala", "Becky Hill"],
+    "year": 2019,
+    "spotify_id": "68P6gZls9CZDc5LMnjIj1A"
+  },
+  {
+    "id": 2904,
+    "titles": ["Fantasy"],
+    "artists": ["Mariah Carey", "Maria Carey"],
+    "year": 1995,
+    "spotify_id": "6xkryXuiZU360Lngd4sx13"
+  },
+  {
+    "id": 2905,
+    "titles": ["Easy Lover"],
+    "artists": ["Philip Bailey & Phil Collins", "Philip Bailey", "Phil Collins"],
+    "year": 1984,
+    "spotify_id": "7INi4pMPG4IE0Smx5y4KVf"
+  },
+  {
+    "id": 2906,
+    "titles": ["Work"],
+    "artists": ["The Saturdays", "Saturdays"],
+    "year": 2008,
+    "spotify_id": "7kcnUMLOWr7o5R1XRQY4QH"
+  },
+  {
+    "id": 2907,
+    "titles": ["More Than A Woman"],
+    "artists": ["Bee Gees"],
+    "year": 1977,
+    "spotify_id": "2cX2coZS1PYBfPs8wgbdWE"
+  },
+  {
+    "id": 2908,
+    "titles": ["The Greatest", "Greatest"],
+    "artists": ["Sia"],
+    "year": 2016,
+    "spotify_id": "6bLopGnirdrilrpdVB6Um1"
+  },
+  {
+    "id": 2909,
+    "titles": ["Men In Black"],
+    "artists": ["Will Smith"],
+    "year": 1997,
+    "spotify_id": "3Dq2FHZ73hBUG815MoapQu"
+  },
+  {
+    "id": 2910,
+    "titles": ["Live While We're Young", "Live While We Are Young"],
+    "artists": ["One Direction", "1 Direction"],
+    "year": 2012,
+    "spotify_id": "6Vh03bkEfXqekWp7Y1UBRb"
+  },
+  {
+    "id": 2911,
+    "titles": ["Tiny Dancer"],
+    "artists": ["Elton John"],
+    "year": 1971,
+    "spotify_id": "2TVxnKdb3tqe1nhQWwwZCO"
+  },
+  {
+    "id": 2912,
+    "titles": ["Take Me To Church"],
+    "artists": ["Hozier"],
+    "year": 2013,
+    "spotify_id": "3dYD57lRAUcMHufyqn9GcI"
+  },
+  {
+    "id": 2913,
+    "titles": ["Messy"],
+    "artists": ["Lola Young"],
+    "year": 2024,
+    "spotify_id": "2YuUy4hBCVm4L5IRHu0iVl"
+  },
+  {
+    "id": 2914,
+    "titles": ["Fuckin' Perfect", "Fucking Perfect", "F**kin' Perfect", "F**king Perfect"],
+    "artists": ["P!nk", "Pink"],
+    "year": 2010,
+    "spotify_id": "3ueoTboomKEQpI3r9z47Kg"
+  },
+  {
+    "id": 2915,
+    "titles": ["22", "Twenty-Two"],
+    "artists": ["Taylor Swift"],
+    "year": 2012,
+    "spotify_id": "3WC5CVAahvn98hiseoIvbw"
+  },
+  {
+    "id": 2916,
+    "titles": ["Rise"],
+    "artists": ["Gabrielle"],
+    "year": 1999,
+    "spotify_id": "63nkNgHkmfgjElTEnCzKYU"
+  },
+  {
+    "id": 2917,
+    "titles": ["Opalite"],
+    "artists": ["Taylor Swift"],
+    "year": 2025,
+    "spotify_id": "3yWuTOYDztXjZxdE2cIRUa"
+  },
+  {
+    "id": 2918,
+    "titles": ["Beautiful Things"],
+    "artists": ["Benson Boone"],
+    "year": 2024,
+    "spotify_id": "6tNQ70jh4OwmPGpYy6R2o9"
+  },
+  {
+    "id": 2919,
+    "titles": ["Jump To The Beat"],
+    "artists": ["Stacy Lattisaw"],
+    "year": 1980,
+    "spotify_id": "2MKsIrTocRAHcYnl6SKD4r"
+  },
+  {
+    "id": 2920,
+    "titles": ["Irreplaceable"],
+    "artists": ["Beyoncé"],
+    "year": 2006,
+    "spotify_id": "6RX5iL93VZ5fKmyvNXvF1r"
+  },
+  {
+    "id": 2921,
+    "titles": ["React"],
+    "artists": ["Switch Disco & Ella Henderson", "Switch Disco", "SD", "Ella Henderson"],
+    "year": 2023,
+    "spotify_id": "1UPHCP5YeVfele4DMbdGyi"
+  },
+  {
+    "id": 2922,
+    "titles": ["Ooh Aah... Just a Little Bit", "Oh Ah... Just a Little Bit",
+               "Ooh... Just a Little Bit", "Oh... Just a Little Bit",
+               "Aah... Just a Little Bit", "Ah... Just a Little Bit", "Just a Little Bit"],
+    "artists": ["Gina G."],
+    "year": 1996,
+    "spotify_id": "1pLPmB2kxIHqOmkThL7AK2"
+  },
+  {
+    "id": 2923,
+    "titles": ["Starving"],
+    "artists": ["Hailee Steinfeld & Grey (feat. Zedd)", "Hailee Steinfeld", "Grey", "Gray", "Zedd", "Zed"],
+    "year": 2016,
+    "spotify_id": "4Ce37cRWvM1vIGGynKcs22"
+  },
+  {
+    "id": 2924,
+    "titles": ["Forget Me Nots", "Forget Me Not"],
+    "artists": ["Patrice Rushen"],
+    "year": 1982,
+    "spotify_id": "5ERZGchTi6sysVmA913Ryx"
+  },
+  {
+    "id": 2925,
+    "titles": ["Tired Of Being Alone"],
+    "artists": ["Al Green"],
+    "year": 1971,
+    "spotify_id": "10vkYRKw6Jjr7try1ir50G"
+  },
+  {
+    "id": 2926,
+    "titles": ["So Sick", "Sick"],
+    "artists": ["Ne-Yo"],
+    "year": 2005,
+    "spotify_id": "5203pcq3cNteJuOVhIEnt6"
+  },
+  {
+    "id": 2927,
+    "titles": ["Super Bass"],
+    "artists": ["Nicki Minaj"],
+    "year": 2011,
+    "spotify_id": "0tUVnDB0pM7xYGGgIKnyVf"
+  },
+  {
+    "id": 2928,
+    "titles": ["What Can I Do"],
+    "artists": ["The Corrs", "Corrs"],
+    "year": 1997,
+    "spotify_id": "4rvT5iZVOCJeXZrDvy6JFK"
+  },
+  {
+    "id": 2929,
+    "titles": ["Shout Out To My Ex"],
+    "artists": ["Little Mix"],
+    "year": 2016,
+    "spotify_id": "0ErK6K0kYr0Ow2RkPMhmMs"
+  },
+  {
+    "id": 2930,
+    "titles": ["The Monster", "Monster"],
+    "artists": ["Eminem (feat. Rihanna)", "Eminem", "Rihanna"],
+    "year": 2013,
+    "spotify_id": "6kJy8JeLBHgoI9Id9CgpoA"
+  },
+  {
+    "id": 2931,
+    "titles": ["Ordinary"],
+    "artists": ["Alex Warren"],
+    "year": 2025,
+    "spotify_id": "6qqrTXSdwiJaq8SO0X2lSe"
+  },
+  {
+    "id": 2932,
+    "titles": ["Master Blaster (Jammin')", "Master Blaster (Jamming)", "Master Blaster", "Jammin'", "Jamming"],
+    "artists": ["Stevie Wonder"],
+    "year": 1980,
+    "spotify_id": "3X2DWkLXNVGCMxB23Zeg7I"
+  },
+  {
+    "id": 2933,
+    "titles": ["Solo Dance"],
+    "artists": ["Martin Jensen"],
+    "year": 2016,
+    "spotify_id": "1H3OGagCLSPueat8Hfg6ua"
+  },
+  {
+    "id": 2934,
+    "titles": ["Rhythm Of The Night"],
+    "artists": ["DeBarge"],
+    "year": 1985,
+    "spotify_id": "5yGTQzYbEdY6B9RFZJypgt"
+  },
+  {
+    "id": 2935,
+    "titles": ["Cry For Help"],
+    "artists": ["Rick Astley"],
+    "year": 1991,
+    "spotify_id": "0WDBs60pTRESRkt7FsMmoQ"
+  },
+  {
+    "id": 2936,
+    "titles": ["Ghost"],
+    "artists": ["Ella Henderson"],
+    "year": 2014,
+    "spotify_id": "4XPWKmy05Rcff6TLHNoNF8"
+  },
+  {
+    "id": 2937,
+    "titles": ["Move On Up"],
+    "artists": ["Curtis Mayfield"],
+    "year": 1971,
+    "spotify_id": "2cK7SJ2O3CqDRHeixvFKgh"
+  },
+  {
+    "id": 2938,
+    "titles": ["The Edge Of Heaven", "Edge Of Heaven"],
+    "artists": ["Wham!"],
+    "year": 1986,
+    "spotify_id": "5AhRNIjYPBleR1lfHphcrE"
+  },
+  {
+    "id": 2939,
+    "titles": ["Sweet Little Mystery"],
+    "artists": ["Wet Wet Wet", "Wet Wet", "Wet", "WWW"],
+    "year": 1987,
+    "spotify_id": "58qBa4R0T7u0ZiuRvMJRUN"
+  },
+  {
+    "id": 2940,
+    "titles": ["Dior"],
+    "artists": ["MK (feat. Chrystal)", "MK", "Chrystal"],
+    "year": 2025,
+    "spotify_id": "6PTgSuFz9JqQ1o0jTYOuvX"
+  },
+  {
+    "id": 2941,
+    "titles": ["Prada", "Ferrari Horses"],
+    "artists": ["Cassö, Raye & D-Block Europe", "Cassö", "Cassoe", "Raye", "D-Block Europe", "D-Block"],
+    "year": 2023,
+    "spotify_id": "5vR56XmFwKehzvCl0XHdRw"
+  },
+  {
+    "id": 2942,
+    "titles": ["Just A Little"],
+    "artists": ["Liberty X", "Liberty"],
+    "year": 2002,
+    "spotify_id": "1IMbmQCnl3h4m8NXqKee0g"
+  },
+  {
+    "id": 2943,
+    "titles": ["Things Can Only Get Better"],
+    "artists": ["D:Ream"],
+    "year": 1993,
+    "spotify_id": "6S2mcxGzIsvKdw8LBHTe0a"
+  },
+  {
+    "id": 2944,
+    "titles": ["Nice To Meet You"],
+    "artists": ["Myles Smith"],
+    "year": 2024,
+    "spotify_id": "726SEjbF3ToEbYbn43gnxl"
+  },
+  {
+    "id": 2945,
+    "titles": ["I Had Some Help", "Had Some Help"],
+    "artists": ["Post Malone (feat. Morgan Wallen)", "Post Malone", "Morgan Wallen"],
+    "year": 2024,
+    "spotify_id": "6N26C3tVDH3PKG0IrCIMSk"
+  },
+  {
+    "id": 2946,
+    "titles": ["Can't Get By Without You", "Cannot Get By Without You"],
+    "artists": ["The Real Thing", "Real Thing", "RT"],
+    "year": 1976,
+    "spotify_id": "2NFqgX1W2AW4Nlg0N9ypJw"
+  },
+  {
+    "id": 2947,
+    "titles": ["Shine"],
+    "artists": ["Years & Years", "Years and Years", "Olly Alexander"],
+    "year": 2015,
+    "spotify_id": "4Qrxdjj3nFhjrqcnUU5r6a"
+  },
+  {
+    "id": 2948,
+    "titles": ["Bad Boys"],
+    "artists": ["Wham!"],
+    "year": 1983,
+    "spotify_id": "4ubrU47OYnqRauUoCzckcg"
+  },
+  {
+    "id": 2949,
+    "titles": ["This Time I Know It's For Real", "This Time I Know It Is For Real"],
+    "artists": ["Donna Summer"],
+    "year": 1989,
+    "spotify_id": "6ez4yXpLini3DSbaLR10qZ"
+  },
+  {
+    "id": 2950,
+    "titles": ["You Gotta Be", "You Got To Be", "You Have Got To Be"],
+    "artists": ["Des'ree"],
+    "year": 1994,
+    "spotify_id": "6CU0zWIWVTEnmWpSjVHM93"
+  },
+  {
+    "id": 2951,
+    "titles": ["Austin (Boots Stop Workin')", "Austin (Boots Stop Working)", "Austin", "Boots Stop Workin'", "Boots Stop Working"],
+    "artists": ["Dasha"],
+    "year": 2023,
+    "spotify_id": "69wVo2cAAD7O9XSpSpTBAu"
+  },
+  {
+    "id": 2952,
+    "titles": ["Ring My Bell"],
+    "artists": ["Anita Ward"],
+    "year": 1979,
+    "spotify_id": "7GK2KVYH8FrTC9zehmjVMd"
+  },
+  {
+    "id": 2953,
+    "titles": ["Feel The Need In Me"],
+    "artists": ["Detroit Emeralds", "The Detroit Emeralds", "DE"],
+    "year": 1972,
+    "spotify_id": "2LxC9n70KJ8wmOlFJncVFP"
+  },
+  {
+    "id": 2954,
+    "titles": ["Never Give Up On A Good Thing"],
+    "artists": ["George Benson"],
+    "year": 1981,
+    "spotify_id": "59RQZQe78q9Fl6Ja8df2g6"
   }
 ]

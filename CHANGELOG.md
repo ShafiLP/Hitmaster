@@ -1,6 +1,31 @@
 # Changelog
 
-## [0.0.8] - 2026-11-07
+## [0.0.9] - 2026-11-29
+
+### Added
+- Song Set 'Radio Heart (UK)'.
+- Sets that got added in the most recent version get marked with a "NEW!" label inside SetManagerView.
+- Circle to display time thats left until steal countdown finishes.
+
+### Changed
+- Song sets now load with own csv "csv/.songSets.csv" - like this, Database.java doesn't have to be changed when a set gets added, edited or removed.
+- Database file now saved under "user.home" path.
+- Instead of decreasing card width, card strip pane now gets scrollable if no space for new card is left.
+
+### Fixed
+- Checkbox in SetManagerView.java replaced with ToggleSwitch.
+- Games with less than 1000 songs selected no longer crash.
+- Cards in opponent's player pane don't change colors for every data transfer.
+- Network command for card strip update only sends when changes where made for better performance.
+- Cards in opponent's player pane now get placed in a new row if there's not enough space horizontally.
+- Steal countdown visible again.
+- Steal card in local multiplayer visible again.
+
+### Removed
+- Sets 'Deutschrock Expansion' and 'Punk Expansion' deactivated for now.
+
+
+## [0.0.8] - 2026-11-15
 
 ### Added
 - Different game modes, feauturing different difficulties
