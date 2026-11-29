@@ -906,7 +906,7 @@ public final class GameLogic {
 
             // Shows the overlay pane to start a steal attempt on GameView
             case "OPPONENT_ASK_STEAL":
-                VIEW.addInfoMessage(this.getCurrentPlayer().username + " placed their guess - Other players can now attempt to steal!");
+                VIEW.addInfoMessage(getCurrentPlayer().username + " placed their guess - Other players can now attempt to steal!");
                 VIEW.showStealOverlay();
             break;
 

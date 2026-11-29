@@ -10,7 +10,6 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
@@ -33,30 +32,27 @@ public class StealOverlayPane extends StackPane {
         this.remainingSeconds = initialSeconds;
 
         // 1) Darken background
-        this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.75);");
+        setStyle("-fx-background-color: rgba(0, 0, 0, 0.5);");
 
-        this.prefWidthProperty().bind(parentContainer.widthProperty());
-        this.prefHeightProperty().bind(parentContainer.heightProperty());
-        
-        this.setFocusTraversable(true); 
+        setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        setFocusTraversable(true); 
 
         // 2) Create UI elements
         timerLabel = new Label(String.valueOf(remainingSeconds));
+        timerLabel.setStyle("-fx-text-fill: #fff");
         timerLabel.setFont(Font.font("System", FontWeight.BOLD, 48));
-        timerLabel.setTextFill(Color.WHITE);
 
         actionButton = new Button("Attempt Steal");
-        actionButton.setFont(Font.font("System", FontWeight.NORMAL, 18));
         actionButton.getStyleClass().add("primary-button");
+        actionButton.setFont(Font.font("System", FontWeight.NORMAL, 18));
         
-        // Set action for button
         actionButton.setOnAction(e -> {
-            this.closeOverlay();
+            closeOverlay();
             parentContainer.stealButtonPressed();
         });
 
         // 3) Bind Enter Key to Button
-        this.setOnKeyPressed(event -> {
+        setOnKeyPressed(event -> {
             if (event.getCode() == KeyCode.ENTER) {
                 actionButton.fire();
                 event.consume();
@@ -66,10 +62,10 @@ public class StealOverlayPane extends StackPane {
         // 4) Layout
         VBox contentBox = new VBox(25, timerLabel, actionButton);
         contentBox.setAlignment(Pos.CENTER);
-        this.getChildren().add(contentBox);
+        getChildren().add(contentBox);
 
         // 5) Timer
-        this.startTimer();
+        startTimer();
 
         Platform.runLater(this::requestFocus);
     }
@@ -80,10 +76,11 @@ public class StealOverlayPane extends StackPane {
             timerLabel.setText(String.valueOf(remainingSeconds));
 
             if (remainingSeconds <= 0) {
-                this.closeOverlay();
+                closeOverlay();
                 parentContainer.stealSkip();
             }
         }));
+
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }

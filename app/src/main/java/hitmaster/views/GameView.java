@@ -1049,10 +1049,14 @@ public class GameView extends BorderPane {
     public void showStealOverlay() {
         Platform.runLater(() -> {
             StealOverlayPane overlay = new StealOverlayPane(this, 5);
-            this.getChildren().add(overlay);
 
-            // Use opponent timer since timer is already handled in overlay
-            this.setTimerForOpponent(GAME.getGameOptions().stealTime);
+            getChildren().add(overlay);
+
+            overlay.resize(getWidth(), getHeight());
+            overlay.relocate(0, 0);
+            overlay.toFront();
+
+            setTimerForOpponent(GAME.getGameOptions().stealTime);
         });
     }
 
