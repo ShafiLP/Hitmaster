@@ -319,9 +319,10 @@ public class GameView extends BorderPane {
         leftSidebar.setAlignment(Pos.TOP_LEFT);
 
         PLAYER_PANE = new PlayerPane();
-        PLAYER_PANE.setPrefWidth(400);
-        PLAYER_PANE.setMinWidth(400);
-        PLAYER_PANE.setMaxWidth(400);
+        PLAYER_PANE.setMinWidth(0);
+        PLAYER_PANE.setMaxWidth(Double.MAX_VALUE);
+        PLAYER_PANE.setPrefWidth(Region.USE_COMPUTED_SIZE);
+
         PLAYER_PANE.setVisible(false);
         PLAYER_PANE.setManaged(false);
 
@@ -329,7 +330,12 @@ public class GameView extends BorderPane {
         leftElements.setAlignment(Pos.BOTTOM_LEFT);
         leftElements.getChildren().addAll(cardPile, DISCARD_PILE);
 
-        leftSidebar.getChildren().addAll(PLAYER_PANE, getVerticalSpacer(), leftElements);
+        leftSidebar.getChildren().addAll(
+            PLAYER_PANE,
+            getVerticalSpacer(),
+            leftElements
+        );
+
         setLeft(leftSidebar);
 
         VBox controlPanel = new VBox(15, inputs, mediaRow, audioRow);
@@ -340,6 +346,13 @@ public class GameView extends BorderPane {
         rightSidebar.setAlignment(Pos.TOP_CENTER);
         rightSidebar.getChildren().addAll(CHAT, CHIP_PANE, controlPanel);
         setRight(rightSidebar);
+
+        leftSidebar.setMinWidth(0);
+        leftSidebar.setMaxWidth(Double.MAX_VALUE);
+
+        leftSidebar.prefWidthProperty().bind(
+            widthProperty().subtract(rightSidebar.widthProperty())
+        );
 
         OVERLAY.toFront();
         

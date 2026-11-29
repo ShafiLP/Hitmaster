@@ -15,6 +15,7 @@
 - Games with less than 1000 songs selected no longer crash.
 - Cards in opponent's player pane don't change colors for every data transfer.
 - Network command for card strip update only sends when changes where made for better performance.
+- Cards in opponent's player pane now get placed in a new row if there's not enough space horizontally.
 
 ### Removed
 - Sets 'Deutschrock Expansion' and 'Punk Expansion' deactivated for now.

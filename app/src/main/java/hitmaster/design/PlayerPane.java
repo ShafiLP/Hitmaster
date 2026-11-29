@@ -9,19 +9,18 @@ import hitmaster.services.Log;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
-public final class PlayerPane extends HBox {
+public final class PlayerPane extends VBox {
 
     private StackPane avatarContainer;
     private Label nameLabel;
     private ChipPane chipPane;
-    private Pane cardRowPane;
+    private FlowPane cardRowPane;
 
     private Player player;
 
@@ -36,7 +35,7 @@ public final class PlayerPane extends HBox {
      * Calls super method of HBox with 20px spacing.
      */
     public PlayerPane() {
-        super(20);
+        super(10);
     }
 
     /**
@@ -77,11 +76,14 @@ public final class PlayerPane extends HBox {
         profileSection.setAlignment(Pos.CENTER_LEFT);
 
         // ===== SONGCARDS =====
-        cardRowPane = new Pane();
-        cardRowPane.setPrefHeight(CARD_SIZE);
-        HBox.setHgrow(cardRowPane, Priority.ALWAYS);
+        cardRowPane = new FlowPane();
 
-        cardRowPane.widthProperty().addListener((obs, oldVal, newVal) -> refreshCardLayout());
+        cardRowPane.setHgap(CARD_GAP);
+        cardRowPane.setVgap(CARD_GAP);
+        cardRowPane.setAlignment(Pos.TOP_LEFT);
+
+        cardRowPane.setMinWidth(0);
+        cardRowPane.setMaxWidth(Double.MAX_VALUE);
 
         getChildren().addAll(profileSection, cardRowPane);
     }
@@ -104,8 +106,6 @@ public final class PlayerPane extends HBox {
             miniSongCards.add(songCard);
             cardRowPane.getChildren().add(songCard);
         }
-
-        refreshCardLayout();
     }
 
     /**
@@ -127,31 +127,11 @@ public final class PlayerPane extends HBox {
         miniSongCards.add(card);
         
         cardRowPane.getChildren().add(card);
-
-        refreshCardLayout();
     }
 
     public void addChip() { chipPane.addChip(); }
     public void removeChip() { chipPane.removeChip(); }
     public int getChipsCount() { return chipPane.getActiveChipsCount(); }
-
-    /**
-     * Calculates positions of smaller preview SongCards.
-     */
-    private void refreshCardLayout() {
-        int totalCards = playerSongs.size();
-        if (totalCards == 0) return;
-        
-        double currentSize = CARD_SIZE;
-        double currentGap = CARD_GAP;
-
-        for (int i = 0; i < totalCards; i++) {
-            MiniSongCard card = miniSongCards.get(i);
-
-            card.setLayoutX(i * (currentSize + currentGap));
-            card.setLayoutY((cardRowPane.getHeight() - currentSize) / 2.0);
-        }
-    }
 
     /**
      * Creates a smaller preview version of SongCard.

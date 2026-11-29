@@ -25,6 +25,8 @@ public class MiniSongCard extends StackPane {
         this.COLOR = CardColor.getByIdx(colorIdx).getColor();
 
         this.setPrefSize(size, size);
+        this.setMinSize(size, size);
+        this.setMaxSize(size, size);
 
         Rectangle clip = new Rectangle(size, size);
         clip.setArcWidth(16);
