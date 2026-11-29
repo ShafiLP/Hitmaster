@@ -10,6 +10,9 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.util.Duration;
@@ -20,6 +23,8 @@ public class StealOverlayPane extends StackPane {
     private final Button actionButton;
     private Timeline timeline;
     private int remainingSeconds;
+    private Circle progressCircle;
+    private final int initialSeconds;
     private final GameView parentContainer;
 
     /**
@@ -29,6 +34,7 @@ public class StealOverlayPane extends StackPane {
      */
     public StealOverlayPane(GameView parentContainer, int initialSeconds) {
         this.parentContainer = parentContainer;
+        this.initialSeconds = initialSeconds;
         this.remainingSeconds = initialSeconds;
 
         // 1) Darken background
@@ -60,7 +66,9 @@ public class StealOverlayPane extends StackPane {
         });
 
         // 4) Layout
-        VBox contentBox = new VBox(25, timerLabel, actionButton);
+        StackPane timerCircle = createTimerCircle();
+
+        VBox contentBox = new VBox(30, timerCircle, actionButton);
         contentBox.setAlignment(Pos.CENTER);
         getChildren().add(contentBox);
 
@@ -72,8 +80,19 @@ public class StealOverlayPane extends StackPane {
 
     private void startTimer() {
         timeline = new Timeline(new KeyFrame(Duration.seconds(1), event -> {
+
             remainingSeconds--;
+
             timerLabel.setText(String.valueOf(remainingSeconds));
+
+            double progress = Math.max(0,
+                (double) remainingSeconds / initialSeconds);
+
+            double circumference = 2 * Math.PI * 55;
+
+            progressCircle.setStrokeDashOffset(
+                circumference * (1 - progress)
+            );
 
             if (remainingSeconds <= 0) {
                 closeOverlay();
@@ -81,8 +100,42 @@ public class StealOverlayPane extends StackPane {
             }
         }));
 
-        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.setCycleCount(initialSeconds);
         timeline.play();
+    }
+
+    private StackPane createTimerCircle() {
+        Circle backgroundCircle = new Circle(55);
+        backgroundCircle.setFill(Color.TRANSPARENT);
+        backgroundCircle.setStroke(Color.rgb(255, 255, 255, 0.2));
+        backgroundCircle.setStrokeWidth(8);
+
+        progressCircle = new Circle(55);
+        progressCircle.setFill(Color.TRANSPARENT);
+        progressCircle.setStroke(Color.CYAN);
+        progressCircle.setStrokeWidth(8);
+        progressCircle.setStrokeLineCap(StrokeLineCap.BUTT);
+
+        double circumference = 2 * Math.PI * 55;
+
+        progressCircle.getStrokeDashArray().setAll(
+            circumference
+        );
+
+        progressCircle.setStrokeDashOffset(0);
+        progressCircle.setRotate(-90);
+
+        StackPane circlePane = new StackPane(
+            backgroundCircle,
+            progressCircle,
+            timerLabel
+        );
+
+        circlePane.setMinSize(120, 120);
+        circlePane.setPrefSize(120, 120);
+        circlePane.setMaxSize(120, 120);
+
+        return circlePane;
     }
 
     public void closeOverlay() {

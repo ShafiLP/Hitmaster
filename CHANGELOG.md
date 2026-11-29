@@ -5,6 +5,7 @@
 ### Added
 - Song Set 'Radio Heart (UK)'.
 - Sets that got added in the most recent version get marked with a "NEW!" label inside SetManagerView.
+- Circle to display time thats left until steal countdown finishes.
 
 ### Changed
 - Song sets now load with own csv "csv/.songSets.csv" - like this, Database.java doesn't have to be changed when a set gets added, edited or removed.
