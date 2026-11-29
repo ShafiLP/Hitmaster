@@ -6,7 +6,9 @@ import java.util.List;
 import hitmaster.GameLogic;
 import hitmaster.models.Song;
 import javafx.animation.TranslateTransition;
+import javafx.geometry.Insets;
 import javafx.geometry.Point2D;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
@@ -23,26 +25,50 @@ public class CardStripPane extends Pane {
     private final double BASE_CARDWIDTH = 150;
     private final double CARDHEIGHT = 150;
     private final double BASE_HGAP = 20;
-    
-    private double currentCardWidth = BASE_CARDWIDTH;
-    private double currentHGap = BASE_HGAP;
+
+    private final ScrollPane scrollPane = new ScrollPane();
+    private final Pane contentPane = new Pane();
 
     private final Line marker = new Line();
+
 
     public CardStripPane(GameLogic game, Pane cardOverlay) {
         this.GAME = game;
         this.cardOverlay = cardOverlay;
 
-        widthProperty().addListener((obs, oldVal, newVal) -> layoutCards());
-        heightProperty().addListener((obs, oldVal, newVal) -> layoutCards());
+        scrollPane.setContent(contentPane);
+        scrollPane.setFitToWidth(false);
+        scrollPane.setFitToHeight(false);
+
+        scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+
+        scrollPane.setPannable(true);
+        scrollPane.setPadding(Insets.EMPTY);
+
+        scrollPane.setMinViewportHeight(0);
+        scrollPane.setMinViewportWidth(0);
+
+        scrollPane.prefWidthProperty().bind(widthProperty());
+        scrollPane.prefHeightProperty().bind(heightProperty());
+
+        scrollPane.viewportBoundsProperty().addListener(
+            (obs, oldBounds, newBounds) -> layoutCards()
+        );
+
+        getChildren().add(scrollPane);
 
         marker.setStroke(Color.WHITE);
         marker.setStrokeWidth(5);
         marker.getStrokeDashArray().addAll(6.0, 4.0);
         marker.setVisible(false);
-        getChildren().add(marker);
+
+        contentPane.getChildren().add(marker);
 
         getStyleClass().add("card-strip");
+
+        widthProperty().addListener((obs, oldVal, newVal) -> layoutCards());
+        heightProperty().addListener((obs, oldVal, newVal) -> layoutCards());
     }
 
     public void addCard(Card card) {
@@ -52,11 +78,13 @@ public class CardStripPane extends Pane {
         
         layoutCards();
     }
-
     
     public void registerExternalCard(Card card) {
         card.setOnDragStarted(() -> {
             if (card.getParent() == cardOverlay) return;
+
+            insertIndex = -1;
+            marker.setVisible(false);
 
             originalIndex = cards.indexOf(card);
 
@@ -81,15 +109,25 @@ public class CardStripPane extends Pane {
         });
 
         card.setOnDragged((sceneX, sceneY) -> {
-            Point2D localPoint = sceneToLocal(sceneX, sceneY);
+            Point2D stripPoint = CardStripPane.this.sceneToLocal(sceneX, sceneY);
 
-            if (isWithinStripBounds(localPoint.getX(), localPoint.getY())) {
-                insertIndex = calculateInsertionIndex(localPoint.getX());
-                updateMarkerPosition(insertIndex);
-            } else {
+            boolean inside =
+                    stripPoint.getX() >= 0
+                    && stripPoint.getX() <= getWidth()
+                    && stripPoint.getY() >= 0
+                    && stripPoint.getY() <= getHeight();
+
+            if (!inside || cards.isEmpty()) {
                 insertIndex = -1;
                 marker.setVisible(false);
+                return;
             }
+
+            Point2D contentPoint = contentPane.sceneToLocal(sceneX, sceneY);
+
+            insertIndex = calculateInsertionIndex(contentPoint.getX());
+
+            updateMarkerPosition(insertIndex);
         });
 
         card.setOnDragFinished(() -> {
@@ -103,7 +141,7 @@ public class CardStripPane extends Pane {
                 int safeIndex = Math.max(0, Math.min(insertIndex, cards.size()));
 
                 cards.add(safeIndex, card);
-                getChildren().add(card);
+                contentPane.getChildren().add(card);
             }
 
             insertIndex = -1;
@@ -121,7 +159,7 @@ public class CardStripPane extends Pane {
 
         cards.remove(card);
 
-        getChildren().remove(card);
+        contentPane.getChildren().remove(card);
         
         if (removeFromParent && getParent() != null && getParent() instanceof Pane) {
             ((Pane) getParent()).getChildren().remove(card);
@@ -135,22 +173,18 @@ public class CardStripPane extends Pane {
         layoutCards();
     }
 
-    private boolean isWithinStripBounds(double localX, double localY) {
-        return localX >= 0 && localX <= getWidth() && localY >= 0 && localY <= getHeight();
-    }
-
     private int calculateInsertionIndex(double localX) {
-        int totalCards = cards.size();
-        if (totalCards == 0) return 0;
+        for (int i = 0; i < cards.size(); i++) {
+            var bounds = cards.get(i).getBoundsInParent();
 
-        double totalWidth = totalCards * currentCardWidth + (totalCards - 1) * currentHGap;
-        double startX = (getWidth() - totalWidth) / 2.0;
+            double centerX = (bounds.getMinX() + bounds.getMaxX()) / 2.0;
 
-        for (int i = 0; i < totalCards; i++) {
-            double cardCenterX = startX + i * (currentCardWidth + currentHGap) + (currentCardWidth / 2.0);
-            if (localX < cardCenterX) return i;
+            if (localX < centerX) {
+                return i;
+            }
         }
-        return totalCards;
+
+        return cards.size();
     }
 
     /**
@@ -212,65 +246,92 @@ public class CardStripPane extends Pane {
     }
 
     private void updateMarkerPosition(int index) {
-        int totalCards = cards.size();
-        double totalWidth = totalCards * currentCardWidth + (totalCards - 1) * currentHGap;
-        double startX = (getWidth() - totalWidth) / 2.0;
-        double stripY = (getHeight() - CARDHEIGHT) / 2.0;
-
-        double markerX;
-        if (totalCards == 0) {
-            markerX = getWidth() / 2.0;
-        } else if (index < totalCards) {
-            markerX = startX + index * (currentCardWidth + currentHGap) - (currentHGap / 2.0);
-        } else {
-            markerX = startX + totalCards * (currentCardWidth + currentHGap) - (currentHGap / 2.0) + (currentHGap / 2.0);
+        if (cards.isEmpty()) {
+            marker.setVisible(false);
+            return;
         }
 
+        index = Math.max(0, Math.min(index, cards.size()));
+
+        double markerX;
+
+        if (index == 0) {
+            var bounds = cards.get(0).getBoundsInParent();
+
+            markerX = bounds.getMinX() - BASE_HGAP / 2.0;
+
+        } else if (index == cards.size()) {
+            var bounds = cards.get(cards.size() - 1).getBoundsInParent();
+
+            markerX = bounds.getMaxX() + BASE_HGAP / 2.0;
+
+        } else {
+            var leftBounds = cards.get(index - 1).getBoundsInParent();
+            var rightBounds = cards.get(index).getBoundsInParent();
+
+            markerX = (leftBounds.getMaxX() + rightBounds.getMinX()) / 2.0;
+        }
+
+        var cardBounds = cards.get(0).getBoundsInParent();
+
         marker.setStartX(markerX);
-        marker.setStartY(stripY - 10);
         marker.setEndX(markerX);
-        marker.setEndY(stripY + CARDHEIGHT + 10);
+
+        marker.setStartY(cardBounds.getMinY());
+        marker.setEndY(cardBounds.getMaxY());
+
         marker.toFront();
         marker.setVisible(true);
     }
 
     private void layoutCards() {
         int totalCards = cards.size();
-        if (totalCards == 0) return;
 
-        double availableWidth = getWidth();
-        double neededWidthIfNormal = totalCards * BASE_CARDWIDTH + (totalCards - 1) * BASE_HGAP;
+        double neededWidth =
+            totalCards * BASE_CARDWIDTH
+            + Math.max(0, totalCards - 1) * BASE_HGAP;
 
-        if (neededWidthIfNormal > availableWidth && availableWidth > 0) {
-            double scaleFactor = availableWidth / (neededWidthIfNormal + 20);
-            currentCardWidth = BASE_CARDWIDTH * scaleFactor;
-            currentHGap = BASE_HGAP * scaleFactor;
-        } else {
-            currentCardWidth = BASE_CARDWIDTH;
-            currentHGap = BASE_HGAP;
+        double viewportWidth = scrollPane.getViewportBounds().getWidth();
+        double viewportHeight = scrollPane.getViewportBounds().getHeight();
+
+        if (viewportWidth <= 0) viewportWidth = getWidth();
+        if (viewportHeight <= 0) viewportHeight = getHeight();
+
+        double contentWidth = Math.max(viewportWidth, neededWidth);
+        double contentHeight = viewportHeight;
+
+        contentPane.setMinSize(contentWidth, contentHeight);
+        contentPane.setPrefSize(contentWidth, contentHeight);
+
+        if (totalCards == 0) {
+            marker.setVisible(false);
+            return;
         }
 
-        double totalWidth = totalCards * currentCardWidth + (totalCards - 1) * currentHGap;
-        double startX = (availableWidth - totalWidth) / 2.0;
-        double stripY = (getHeight() - CARDHEIGHT) / 2.0;
+        double startX = (contentWidth - neededWidth) / 2.0;
+        double startY = (contentHeight - CARDHEIGHT) / 2.0;
 
         for (int i = 0; i < totalCards; i++) {
             Card card = cards.get(i);
 
-            if (card.getParent() == null) getChildren().add(card);
-            if (card.getParent() != this) continue;
+            if (card.getParent() == null) {
+                contentPane.getChildren().add(card);
+            }
 
-            card.setPrefSize(currentCardWidth, CARDHEIGHT);
-            
-            double x = startX + i * (currentCardWidth + currentHGap);
-            card.relocate(x, stripY);
+            if (card.getParent() != contentPane) continue;
+
+            card.resize(BASE_CARDWIDTH, CARDHEIGHT);
+
+            double x = startX + i * (BASE_CARDWIDTH + BASE_HGAP);
+
+            card.relocate(x, startY);
         }
 
         marker.toFront();
     }
 
     public void clear() {
-        getChildren().removeAll(cards);
+        contentPane.getChildren().removeAll(cards);
         
         cards.clear();
         
@@ -278,9 +339,6 @@ public class CardStripPane extends Pane {
         insertIndex = -1;
         
         marker.setVisible(false);
-        
-        currentCardWidth = BASE_CARDWIDTH;
-        currentHGap = BASE_HGAP;
 
         requestLayout();
     }

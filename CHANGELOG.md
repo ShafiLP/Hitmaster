@@ -9,6 +9,7 @@
 ### Changed
 - Song sets now load with own csv "csv/.songSets.csv" - like this, Database.java doesn't have to be changed when a set gets added, edited or removed.
 - Database file now saved under "user.home" path.
+- Instead of decreasing card width, card strip pane now gets scrollable if no space for new card is left.
 
 ### Fixed
 - Checkbox in SetManagerView.java replaced with ToggleSwitch.
