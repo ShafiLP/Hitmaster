@@ -1141,8 +1141,19 @@ public class GameView extends BorderPane {
 
         timerUnit.stop();
         currentCard.setStealState(false);
+        
+        // 3) Add new Card to steal
+        stealCard = new PlayerCard(GAME.getPreviousPlayer());
+        stealCard.setVisible(true);
+        stealCard.setLayoutX(500); 
+        stealCard.setLayoutY(50);
+        stealCard.toFront();
 
-        // 3) Set timer (Load steal duration from Game Options)
+        STRIP.registerExternalCard(stealCard);
+        OVERLAY.getChildren().add(stealCard);
+        setInputsEnabled(true);
+
+        // 4) Set timer (Load steal duration from Game Options)
         timerUnit = new Timer(GAME.getGameOptions().stealTime);
         timerUnit.start(
             () -> Platform.runLater(() ->
@@ -1159,17 +1170,6 @@ public class GameView extends BorderPane {
                 }
             })
         );
-        
-        // 3) Add new SongCard to steal
-        stealCard = new PlayerCard(GAME.getPreviousPlayer());
-        stealCard.setVisible(true);
-        stealCard.setLayoutX(500); 
-        stealCard.setLayoutY(50);
-        stealCard.toFront();
-        STRIP.registerExternalCard(stealCard);
-        this.getChildren().add(stealCard);
-
-        this.setInputsEnabled(true);
     }
 
     /**
