@@ -692,7 +692,7 @@ public class GameView extends BorderPane {
         ArrayList<Song> songsFromStrip = new ArrayList<>();
 
         for (Card card : STRIP.getCards()) {
-            if (card != currentCard && card instanceof SongCard songCard) {
+            if (card instanceof SongCard songCard && songCard.isShowingFront) {
                 songsFromStrip.add(songCard.song);
             }
             else {

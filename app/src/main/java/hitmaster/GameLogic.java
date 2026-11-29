@@ -42,6 +42,7 @@ public final class GameLogic {
     // Players
     private final Player[] PLAYERS;
     private Player OWN_PLAYER;
+    private List<Song> currentSongsInStrip = new ArrayList<>();
 
     // Game Options
     private final GameOptions OPTIONS;
@@ -1162,9 +1163,21 @@ public final class GameLogic {
         }
     }
 
+    /**
+     * Handles changes in user's card strip.
+     * Skipped, if no changes in strip where made.
+     * 
+     * @param songs List of songs for each card inside user's card strip.
+     * @param colorIdxs List of color indexes for each card inside user's card strip.
+     */
     public void handleCardMove(List<Song> songs, List<Integer> colorIdxs) {
         if (songs.isEmpty() || colorIdxs.isEmpty()) return;
         if (colorIdxs.size() < songs.size()) return;
+
+        if (currentSongsInStrip.equals(songs)) {
+            return;
+        }
+        currentSongsInStrip = songs;
 
         if (networkManager != null) {
             sendObject(new SongDTO(songs, colorIdxs, "OPPONENT:MOVE"));

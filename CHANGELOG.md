@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.0.9] - 2026-11-26
+## [0.0.9] - 2026-11-29
 
 ### Added
 - Song Set 'Radio Heart (UK)'.
@@ -14,6 +14,7 @@
 - Checkbox in SetManagerView.java replaced with ToggleSwitch.
 - Games with less than 1000 songs selected no longer crash.
 - Cards in opponent's player pane don't change colors for every data transfer.
+- Network command for card strip update only sends when changes where made for better performance.
 
 ### Removed
 - Sets 'Deutschrock Expansion' and 'Punk Expansion' deactivated for now.
