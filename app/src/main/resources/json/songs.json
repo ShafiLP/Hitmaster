@@ -1954,7 +1954,7 @@
   },
   {
     "id": 280,
-    "titles": ["Er Hat ein Knallrotes Gummiboot"],
+    "titles": ["Er Hat Ein Knallrotes Gummiboot"],
     "artists": ["Wencke Myhre"],
     "year": 1970,
     "spotify_id": "1ewNSEjaSpjLQTgfk1JaZG"
@@ -4555,7 +4555,7 @@
   {
     "id": 651,
     "titles": ["Mona Lisa"],
-    "artists": ["Nat King Cole", "NKC"],
+    "artists": ["Nat King Cole", "The Nat King Cole Trio", "Nat King Cole Trio", "NKC"],
     "year": 1950,
     "spotify_id": "5dae01pKNjRQtgOeAkFzPY"
   },
@@ -6401,8 +6401,8 @@
   },
   {
     "id": 913,
-    "titles": ["Beautiful Madness", "Paddy Kelly", "The Kelly Family", "Kelly Family"],
-    "artists": ["Michael Patrick Kelly"],
+    "titles": ["Beautiful Madness"],
+    "artists": ["Michael Patrick Kelly", "Paddy Kelly", "The Kelly Family", "Kelly Family", "KF"],
     "year": 2020,
     "spotify_id": "4tfLFDGypUWad5AT6772If"
   },
@@ -6549,7 +6549,7 @@
   {
     "id": 934,
     "titles": ["Ma Baker", "My Baker"],
-    "artists": ["Boney M.", "BoneyM", "Boney"],
+    "artists": ["Boney M.", "Boney"],
     "year": 1977,
     "spotify_id": "1BqnZOkYJbvYLOhN0qPJDm"
   },
@@ -6716,7 +6716,7 @@
   },
   {
     "id": 958,
-    "titles": ["I Want to Hold Your Hand"],
+    "titles": ["I Want To Hold Your Hand"],
     "artists": ["The Beatles", "Beatles"],
     "year": 1963,
     "spotify_id": "5J3Mf6dyqeGy67yuQ7ql9B"
@@ -8724,7 +8724,8 @@
   },
   {
     "id": 1244,
-    "titles": ["Marie, Der Letzte Tanz Ist Nur Für Dich"],
+    "titles": ["Marie, Der Letzte Tanz Ist Nur Für Dich", "Marie, Der Letzte Tanz Ist Nur Fuer Dich",
+               "Der Letzte Tanz Ist Nur Für Dich", "Der Letzte Tanz Ist Nur Fuer Dich"],
     "artists": ["Rex Gildo"],
     "year": 1973,
     "spotify_id": "1HoxtqhNHNx2mO6LNQchSV"
@@ -9370,7 +9371,7 @@
   {
     "id": 1336,
     "titles": ["Rivers of Babylon"],
-    "artists": ["Boney M.", "BoneyM", "Boney"],
+    "artists": ["Boney M.", "Boney"],
     "year": 1978,
     "spotify_id": "78His8pbKjbDQF7aX5asgv"
   },
@@ -9806,7 +9807,7 @@
   {
     "id": 1398,
     "titles": ["An Angel"],
-    "artists": ["The Kelly Family", "Kelly Family"],
+    "artists": ["The Kelly Family", "Kelly Family", "KF"],
     "year": 1994,
     "spotify_id": "39tA7koBZwRzaes3ffpGz7"
   },
@@ -11513,7 +11514,7 @@
   {
     "id": 1641,
     "titles": ["Daddy Cool"],
-    "artists": ["Boney M.", "BoneyM", "Boney"],
+    "artists": ["Boney M.", "Boney"],
     "year": 1976,
     "spotify_id": "3WMbD1OyfKuwWDWMNbPQ4g"
   },
@@ -12488,7 +12489,7 @@
   {
     "id": 1778,
     "titles": ["Zeit Zu Gehen", "Zeit Zu Geh'n"],
-    "artists":["Unheilig"],
+    "artists": ["Unheilig"],
     "year": 2014,
     "spotify_id": "0sKIlIyuCtb59r8MYmB2cb"
   },
@@ -13183,7 +13184,7 @@
   },
   {
     "id": 1874,
-    "titles": ["Die Schwarze Barbara"],
+    "titles": ["Die Schwarze Barbara", "Schwarze Barbara"],
     "artists": ["Heino"],
     "year": 1975,
     "spotify_id": "0Wrak3l8C5HzpGnrK98a1G"
@@ -20939,5 +20940,1111 @@
     "artists": ["George Benson"],
     "year": 1981,
     "spotify_id": "59RQZQe78q9Fl6Ja8df2g6"
+  },
+  {
+    "id": 2955,
+    "titles": ["Grown-Up Christmas List", "Growing-Up Christmas List",
+               "Grown-Up Wish List", "Growing-Up Wish List"],
+    "artists": ["Amy Grant"],
+    "year": 1992,
+    "spotify_id": "24lCPIiEWKg9K7k1Gh1h8q"
+  },
+  {
+    "id": 2956,
+    "titles": ["Where Are You Christmas?", "Where Is Christmas?"],
+    "artists": ["Faith Hill", "FH"],
+    "year": 2000,
+    "spotify_id": "1msuiw6pnXYfxZ7Edyit9U"
+  },
+  {
+    "id": 2957,
+    "titles": ["White Christmas"],
+    "artists": ["Bing Crosby"],
+    "year": 1942,
+    "spotify_id": "3hScEmuagcQ0TvoJa5oFyI"
+  },
+  {
+    "id": 2958,
+    "titles": ["Baby, It's Cold Outside", "Baby, It Is Cold Outside",
+               "It's Cold Outside", "It Is Cold Outside"],
+    "artists": ["Margaret Whiting & Johnny Mercer", "Margaret Whiting", "Johnny Mercer"],
+    "year": 1944,
+    "spotify_id": "2jMp2Gd6ASs6GYA5NVZQrH"
+  },
+  {
+    "id": 2959,
+    "titles": ["Fröhliche Weihnacht Überall", "Fröhliche Weihnachten Überall",
+               "Froehliche Weihnacht Ueberall", "Froehliche Weihnachten Ueberall"],
+    "artists": ["Helene Fischer"],
+    "year": 2015,
+    "spotify_id": "5LssLZIagFBWRJJpxia7dU"
+  },
+  {
+    "id": 2960,
+    "titles": ["Someday At Christmas"],
+    "artists": ["Stevie Wonder"],
+    "year": 1966,
+    "spotify_id": "0OdTRhhGt8aq4UXh67CKQg"
+  },
+  {
+    "id": 2961,
+    "titles": ["Winter Wunderland"],
+    "artists": ["Yvonne Catterfeld & Giraffenaffen", "Yvonne Catterfeld", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "1WWWWMY9W4nWnEInjUXKkv"
+  },
+  {
+    "id": 2962,
+    "titles": ["Schneemann"],
+    "artists": ["Peter Alexander"],
+    "year": 1978,
+    "spotify_id": "0JryNTrMh0v3vfmPfbheXV"
+  },
+  {
+    "id": 2963,
+    "titles": ["Es Ist Weihnachtstag", "Weihnachtstag"],
+    "artists": ["Reinhard Mey"],
+    "year": 1986,
+    "spotify_id": "4NdraYtigTKjWszH68I1eX"
+  },
+  {
+    "id": 2964,
+    "titles": ["Early Christmas Morning", "Christmas Morning"],
+    "artists": ["Cyndi Lauper"],
+    "year": 1998,
+    "spotify_id": "615AG06dFtktRXxsT4VTrK"
+  },
+  {
+    "id": 2965,
+    "titles": ["Brief An Den Weihnachtsmann"],
+    "artists": ["Peter Maffay", "Tabaluga"],
+    "year": 2007,
+    "spotify_id": "3JNGMZYWEWYdUncOdKSSMT"
+  },
+  {
+    "id": 2966,
+    "titles": ["Merry Christmas, Happy Holidays", "Happy Holidays, Merry Christmas", "Happy Holidays", "Merry Christmas"],
+    "artists": ["NSYNC"],
+    "year": 1998,
+    "spotify_id": "55k81Sv1beBPBdfU1c4F2g"
+  },
+  {
+    "id": 2967,
+    "titles": ["Oh Du Fröhliche", "O Du Fröhliche", "Du Fröhliche", "Oh Du Froehliche", "O Du Froehliche", "Du Froehliche"],
+    "artists": ["Vicky Leandros"],
+    "year": 1976,
+    "spotify_id": "64tAkrbSZL8QHJb0UxBv8c"
+  },
+  {
+    "id": 2968,
+    "titles": ["Merry Christmas"],
+    "artists": ["Ed Sheeran & Elton John", "Ed Sheeran", "Elton John"],
+    "year": 2021,
+    "spotify_id": "3bH2Eu9A9ymI4UnGHRmoXg"
+  },
+  {
+    "id": 2969,
+    "titles": ["Und Frieden Für Die Welt", "Frieden Für Die Welt", "Und Frieden Fuer Die Welt", "Frieden Fuer Die Welt"],
+    "artists": ["Marquess & Giraffenaffen", "Marquess", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "6ikgPye03LXmhbKrr4sjJc"
+  },
+  {
+    "id": 2970,
+    "titles": ["You Make It Feel Like Christmas", "Make It Feel Like Christmas"],
+    "artists": ["Gwen Stefani (feat. Blake Shelton)", "Gwen Stefani", "Blake Shelton"],
+    "year": 2017,
+    "spotify_id": "2OQ6a4CfUeYskpTTgyawyJ"
+  },
+  {
+    "id": 2971,
+    "titles": ["Aba Heidschi Bumbeidschi", "Heidschi Bumbeidschi"],
+    "artists": ["Marianne Rosenberg", "Mariane Rosenberg"],
+    "year": 1977,
+    "spotify_id": "7wHLTcn7lMFoIo8KZYyZN7"
+  },
+  {
+    "id": 2972,
+    "titles": ["The Message Is Love", "Message Is Love"],
+    "artists": ["Arthur Baker & The Backbeat Disciples (feat. Al Green)", "Arthur Baker & The Backbeat Disciples",
+                "Arthur Baker and The Backbeat Disciples", "Arthur Baker", "The Backbeat Disciples",
+                "Backbeat Disciples", "Al Green"],
+    "year": 1989,
+    "spotify_id": "2X52KrYNzuCRhzXoW4u8QU"
+  },
+  {
+    "id": 2973,
+    "titles": ["Wonderful Dream (Holidays Are Coming)", "Wonderful Dream", "Holidays Are Coming"],
+    "artists": ["Melanie Thornton"],
+    "year": 2001,
+    "spotify_id": "0SvD6EdetxVtXei2JhkV4B"
+  },
+  {
+    "id": 2974,
+    "titles": ["In Der Weihnachtsbäckerei", "Die Weihnachtsbäckerei", "Weihnachtsbäckerei",
+               "In Der Weihnachtsbaeckerei", "Die Weihnachtsbaeckerei", "Weihnachtsbaeckerei"],
+    "artists": ["Rolf Zuckowski", "Rolf Zuckowski und Seine Freunde", "Rolf Zuckowski & Seine Freunde"],
+    "year": 1987,
+    "spotify_id": "7gcKoI9KokClK9ZUjNFgZa"
+  },
+  {
+    "id": 2975,
+    "titles": ["That's Christmas To Me", "That Is Christmas To Me", "That's Christmas For Me", "That Is Christmas For Me"],
+    "artists": ["Pentatonix"],
+    "year": 2014,
+    "spotify_id": "6ptuydzFXlq7WDsYveeDcT"
+  },
+  {
+    "id": 2976,
+    "titles": ["Happy Xmas (War Is Over)", "Happy Christmas (War Is Over)", "Happy Xmas", "Happy Christmas", "War Is Over"],
+    "artists": ["John Lennon & Yoko Ono", "John Lennon", "Yoko Ono", "Plastic Ono Band", "POB"],
+    "year": 1971,
+    "spotify_id": "27RYrbL6S02LNVhDWVl38b"
+  },
+  {
+    "id": 2977,
+    "titles": ["A Winter's Tale", "A Winter Its Tale", "Winter's Tale", "Winter Its Tale"],
+    "artists": ["Queen"],
+    "year": 1995,
+    "spotify_id": "12HWTqP3GWqzyyKrpkhojF"
+  },
+  {
+    "id": 2978,
+    "titles": ["Cozy Little Christmas"],
+    "artists": ["Katy Perry"],
+    "year": 2018,
+    "spotify_id": "02FaKXXL7KUtRc7K0k54tL"
+  },
+  {
+    "id": 2979,
+    "titles": ["Feliz Navidad"],
+    "artists": ["José Feliciano"],
+    "year": 1970,
+    "spotify_id": "7xQmVmSfCt4LD9H2uFoWOO"
+  },
+  {
+    "id": 2980,
+    "titles": ["Let It Snow! Let It Snow! Let It Snow!", "Let It Snow!", "Let It Snow! Let It Snow!"],
+    "artists": ["Vaughn Monroe"],
+    "year": 1945,
+    "spotify_id": "1QYtTi0cJa8vrgiPfLkkN6"
+  },
+  {
+    "id": 2981,
+    "titles": ["Santa, Can't You Hear Me", "Santa, Cannot You Hear Me", "Can't You Hear Me", "Cannot You Hear Me"],
+    "artists": ["Kelly Clarkson & Ariana Grande", "Kelly Clarkson", "Ariana Grande"],
+    "year": 2021,
+    "spotify_id": "2O3MQ6H3gjrIWDcpeTrikT"
+  },
+  {
+    "id": 2982,
+    "titles": ["Ich Komm Nach Haus (Wenn Das Jahr Zu Ende Geht)", "Ich Komme Nach Haus (Wenn Das Jahr Zu Ende Geht)",
+               "Ich Komm Nach Hause (Wenn Das Jahr Zu Ende Geht)", "Ich Komme Nach Hause (Wenn Das Jahr Zu Ende Geht)",
+               "Ich Komm Nach Haus", "Ich Komme Nach Haus", "Ich Komm Nach Hause", "Ich Komme Nach Hause", "Wenn Das Jahr Zu Ende Geht"],
+    "artists": ["Johanes Oerding", "Johannes Örding"],
+    "year": 2019,
+    "spotify_id": "18hTUNS5qw3pAFUyceOh5o"
+  },
+  {
+    "id": 2983,
+    "titles": ["A Christmas Song", "Christmas Song"],
+    "artists": ["Shawn Phillips"],
+    "year": 1970,
+    "spotify_id": "5AtfkuG2OZOxeq9PBD9bNV"
+  },
+  {
+    "id": 2984,
+    "titles": ["Fairytale Of New York", "Fairytale Of New York City", "Fairytale Of NY", "Fairytale Of NYC"],
+    "artists": ["The Pogues (feat. Kirsty MacColl)", "The Pogues", "Pogues", "Kirsty MacColl"],
+    "year": 1987,
+    "spotify_id": "3wV9G5BhrJ1ntlCQYko0if"
+  },
+  {
+    "id": 2985,
+    "titles": ["Come Out And Play", "Come Out & Play"],
+    "artists": ["Billie Eilish"],
+    "year": 2018,
+    "spotify_id": "7wC5eZcFS1Q1BsQ35DU6H4"
+  },
+  {
+    "id": 2986,
+    "titles": ["All I Want For Christmas Is You", "All I Want For Christmas"],
+    "artists": ["Mariah Carey", "Maria Carey"],
+    "year": 1994,
+    "spotify_id": "0bYg9bo50gSsH3LtXe2SQn"
+  },
+  {
+    "id": 2987,
+    "titles": ["Like It's Christmas", "Like It Is Christmas"],
+    "artists": ["Jonas Brothers", "The Jonas Brothers", "JB"],
+    "year": 2019,
+    "spotify_id": "1OjmlSFuzYflWjSMTCyTJv"
+  },
+  {
+    "id": 2988,
+    "titles": ["The Little Drummer Boy", "Little Drummer Boy"],
+    "artists": ["Harry Simeone Chorale", "Harry Simeone", "Harry Chorale"],
+    "year": 1958,
+    "spotify_id": "5WoYLgoJekr3ZL9uJcHXgJ"
+  },
+  {
+    "id": 2989,
+    "titles": ["The More You Give (The More You'll Have)", "The More You Give (The More You Will Have)",
+               "The More You Give", "More You Give", "The More You'll Have", "More You'll Have",
+                "The More You Will Have", "More You Will Have"],
+    "artists": ["Michael Bublé"],
+    "year": 2015,
+    "spotify_id": "7f4zVC7NpraLjXjFx9DNDt"
+  },
+  {
+    "id": 2990,
+    "titles": ["Last Christmas"],
+    "artists": ["Wham!"],
+    "year": 1984,
+    "spotify_id": "2FRnf9qhLbvw8fu4IBXx78"
+  },
+  {
+    "id": 2991,
+    "titles": ["Underneath The Tree"],
+    "artists": ["Kelly Clarkson"],
+    "year": 2013,
+    "spotify_id": "47pNnxBCldnanuusnicSuA"
+  },
+  {
+    "id": 2992,
+    "titles": ["Wenn's Weihnachten Ist", "Wenn Es Weihnachten Ist"],
+    "artists": ["Costa Cordalis"],
+    "year": 1977,
+    "spotify_id": "2RVsqGyGtFgnZw5jHCA65U"
+  },
+  {
+    "id": 2993,
+    "titles": ["Driving Home For Christmas"],
+    "artists": ["Chris Rea"],
+    "year": 1986,
+    "spotify_id": "27qAMKrDdKEs8HDXcvR24R"
+  },
+  {
+    "id": 2994,
+    "titles": ["Dear Santa"],
+    "artists": ["OneRepublic", "1 Republic"],
+    "year": 2023,
+    "spotify_id": "5zqzV32ifPJ9XhqfyjYrBy"
+  },
+  {
+    "id": 2995,
+    "titles": ["Macarena Christmas", "Macarena"],
+    "artists": ["Los Del Río", "The Del Ríos", "Del Ríos"],
+    "year": 1996,
+    "spotify_id": "5gC7cwZNKqaNLlvHlLjjqE"
+  },
+  {
+    "id": 2996,
+    "titles": ["Christmas Time"],
+    "artists": ["Bryan Adams"],
+    "year": 1985,
+    "spotify_id": "7LoFMtL7hxP9tr5HYyyUrJ"
+  },
+  {
+    "id": 2997,
+    "titles": ["Silberglocken Läuten", "Silberglocken Laeuten"],
+    "artists": ["Rex Gildo"],
+    "year": 1965,
+    "spotify_id": "26dkCH5FhtNUT5FK667wZl"
+  },
+  {
+    "id": 2998,
+    "titles": ["2000 Miles", "Two Thousand Miles"],
+    "artists": ["Pretenders", "The Pretenders"],
+    "year": 1983,
+    "spotify_id": "6yAFbVqLLB4CHLMr73Nq2n"
+  },
+  {
+    "id": 2999,
+    "titles": ["All Alone on Christmas", "Alone on Christmas"],
+    "artists": ["Darlene Love", "Darlene Wright"],
+    "year": 1992,
+    "spotify_id": "5LcXgvFrPx26X8ZexNMT0s"
+  },
+  {
+    "id": 3000,
+    "titles": ["Stop The Cavalry"],
+    "artists": ["Jona Lewie"],
+    "year": 1980,
+    "spotify_id": "0OT0cgd702jNs5N8ejqQQB"
+  },
+  {
+    "id": 3001,
+    "titles": ["I Saw Mommy Kissing Santa Claus", "I Saw Mama Kissing Santa Claus", "I Saw Mother Kissing Santa Claus",
+               "Saw Mommy Kissing Santa Claus", "Saw Mama Kissing Santa Claus", "Saw Mother Kissing Santa Claus"],
+    "artists": ["Jimmy Boyd"],
+    "year": 1952,
+    "spotify_id": "4GX4BuYcFiLw75vJjOIWQG"
+  },
+  {
+    "id": 3002,
+    "titles": ["The Prayer", "Prayer"],
+    "artists": ["Céline Dion & Andrea Bocelli", "Céline Dion", "Celine Dion", "Andrea Bocelli"],
+    "year": 1998,
+    "spotify_id": "6zlY4xmlgqvn4LxjzoS2mz"
+  },
+  {
+    "id": 3003,
+    "titles": ["Rockin' Around The Christmas Tree", "Rocking Around The Christmas Tree"],
+    "artists": ["Brenda Lee"],
+    "year": 1958,
+    "spotify_id": "69ozbSmiU02mwqhxaqymNC"
+  },
+  {
+    "id": 3004,
+    "titles": ["Have Yourself A Merry Little Christmas", "Have Yourself A Merry Christmas"],
+    "artists": ["Judy Garland"],
+    "year": 1944,
+    "spotify_id": "030mot3ZKR3oskfMsqDB2R"
+  },
+  {
+    "id": 3005,
+    "titles": ["Please Come Home For Christmas", "Come Home For Christmas"],
+    "artists": ["Charles Brown"],
+    "year": 1960,
+    "spotify_id": "0cwealcvftIKDBFJh1X014"
+  },
+  {
+    "id": 3006,
+    "titles": ["Jingle Bells"],
+    "artists": ["Frank Sinatra"],
+    "year": 1946,
+    "spotify_id": "4KV9bM7a1KDc7b7OakFZic"
+  },
+  {
+    "id": 3007,
+    "titles": ["Christmas In Hollis"],
+    "artists": ["Run-DMC", "DMC"],
+    "year": 1987,
+    "spotify_id": "41onDks2UPbyjer5fMeUWf"
+  },
+  {
+    "id": 3008,
+    "titles": ["Weihnachtsmann vom Dach"],
+    "artists": ["Die Roten Rosen", "Roten Rosen", "Rote Rosen", "DRR",
+                "Die Toten Hosen", "Toten Hosen", "Tote Hosen", "DTH"],
+    "year": 1998,
+    "spotify_id": "3PwusS1GnhbxnsXe7Gfo9a"
+  },
+  {
+    "id": 3009,
+    "titles": ["A Holly Jolly Christmas", "Holly Jolly Christmas"],
+    "artists": ["Burl Ives"],
+    "year": 1964,
+    "spotify_id": "77khP2fIVhSW23NwxrRluh"
+  },
+  {
+    "id": 3010,
+    "titles": ["I Wish It Could Be Christmas Everyday", "Wish It Could Be Christmas Everyday"],
+    "artists": ["Wizzard"],
+    "year": 1973,
+    "spotify_id": "1mH6tZC6iXIHPI6EixCwxw"
+  },
+  {
+    "id": 3011,
+    "titles": ["Das Muss Wohl Der Winter Sein", "Muss Wohl Der Winter Sein", "Giraffenaffensong"],
+    "artists": ["Glasperlenspiel & Giraffenaffen", "Glasperlenspiel", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "4bkc4Gesl2A3ffbFMvtFcH"
+  },
+  {
+    "id": 3012,
+    "titles": ["Weihnachten Zu Zweit"],
+    "artists": ["Linda Hesse"],
+    "year": 2021,
+    "spotify_id": "3K0MQfDwHaG0bXemTfx070"
+  },
+  {
+    "id": 3013,
+    "titles": ["Honky Tonk Christmas"],
+    "artists": ["Alan Jackson"],
+    "year": 1993,
+    "spotify_id": "6sSzHqqEYj3iHbCckchnxi"
+  },
+  {
+    "id": 3014,
+    "titles": ["Ich Steh' An Deiner Krippe Hier", "Ich Stehe An Deiner Krippe Hier"],
+    "artists": ["Nana Mouskouri"],
+    "year": 1976,
+    "spotify_id": "6iqWeJHeQtSnE8yrnE9dYI"
+  },
+  {
+    "id": 3015,
+    "titles": ["One Wish (For Christmas)", "One Wish", "For Christmas"],
+    "artists": ["Whitney Houston"],
+    "year": 2003,
+    "spotify_id": "1ikChqDqJkqCW2rHpSvqTA"
+  },
+  {
+    "id": 3016,
+    "titles": ["This Christmas"],
+    "artists": ["Donny Hathaway"],
+    "year": 1970,
+    "spotify_id": "38xhBO2AKrJnjdjVnhJES6"
+  },
+  {
+    "id": 3017,
+    "titles": ["Turaluraluralu - Ich Mach BuBu Was Machst Du", "Turaluralu - Ich Mach BuBu Was Machst Du",
+               "Turaluraluralu", "Turaluralu", "Ich Mach BuBu Was Machst Du"],
+    "artists": ["Trio"],
+    "year": 1983,
+    "spotify_id": "6Wa6g0YxkwywB6uv5AMbxk"
+  },
+  {
+    "id": 3018,
+    "titles": ["Ach, Bittrer Winter", "Ach, Bitterer Winter", "Bittrer Winter", "Bitterer Winter"],
+    "artists": ["Noah-Levi & Giraffenaffen", "Noah-Levi", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "1plYeFYVYoz2QuuAPwHThB"
+  },
+  {
+    "id": 3019,
+    "titles": ["God Only Knows"],
+    "artists": ["The Beach Boys", "Beach Boys"],
+    "year": 1966,
+    "spotify_id": "1Umw3vhysHBodpBFpFsVgK"
+  },
+  {
+    "id": 3020,
+    "titles": ["It May Be Winter Outside (But In My Heart It's Spring)", "It May Be Winter Outside (But In My Heart It Is Spring)",
+               "It May Be Winter Outside", "May Be Winter Outsid", "But In My Heart It's Spring",
+               "But In My Heart It Is Spring", "In My Heart It's Spring", "In My Heart It Is Spring"],
+    "artists": ["Felice Taylor"],
+    "year": 1966,
+    "spotify_id": "1nQfnLRh4MZv8rfhOdIrFb"
+  },
+  {
+    "id": 3021,
+    "titles": ["This One's For The Children", "This One Is For The Children"],
+    "artists": ["New Kids On The Block", "NKotB"],
+    "year": 1989,
+    "spotify_id": "78bDGxqn2KF2VU1G3Kz6J0"
+  },
+  {
+    "id": 3022,
+    "titles": ["Wünsche und Gedanken", "Wuensche und Gedanken", "Wünsche & Gedanken", "Wuensche & Gedanken"],
+    "artists": ["Roy Black"],
+    "year": 1968,
+    "spotify_id": "7w9WJsnxRQiTMua8jSO0Sk"
+  },
+  {
+    "id": 3023,
+    "titles": ["Gedanken zur Weihnacht"],
+    "artists": ["Tommy Steiner"],
+    "year": 1984,
+    "spotify_id": "09jfgMC3lGeAEheOLrI8IW"
+  },
+  {
+    "id": 3024,
+    "titles": ["Wonderland"],
+    "artists": ["Heidi Klum"],
+    "year": 2006,
+    "spotify_id": "4uiATJ7kvp79R30tsOfTX5"
+  },
+  {
+    "id": 3025,
+    "titles": ["Still Still Still", "Still Still", "Still"],
+    "artists": ["Unheilig"],
+    "year": 2002,
+    "spotify_id": "6o72aNDAiWoFkPbwLk4fX6"
+  },
+  {
+    "id": 3026,
+    "titles": ["It's The Most Wonderful Time Of The Year", "It Is The Most Wonderful Time Of The Year",
+               "The Most Wonderful Time Of The Year", "Most Wonderful Time Of The Year"],
+    "artists": ["Andy Williams"],
+    "year": 1963,
+    "spotify_id": "5hslUAKq9I9CG2bAulFkHN"
+  },
+  {
+    "id": 3027,
+    "titles": ["Herr Winter Stammt Vom Kaukasus", "Winter Stammt Vom Kaukasus"],
+    "artists": ["In Extremo & Giraffenaffen", "In Extremo", "Extremo", "IE", "Giraffenaffen"],
+    "year": 2013,
+    "spotify_id": "3bjpN2zqBZ6Dfc67pHlhUu"
+  },
+  {
+    "id": 3028,
+    "titles": ["Wo Bitte Gibt's Denn Hier Noch Einen Weihnachtsbaum", "Wo Bitte Gibt Es Denn Hier Noch Einen Weihnachtsbaum",
+               "Wo Gibt's Denn Hier Noch Einen Weihnachtsbaum", "Wo Gibt Es Denn Hier Noch Einen Weihnachtsbaum",
+               "Wo Gibt's Hier Noch Einen Weihnachtsbaum", "Wo Gibt Es Hier Noch Einen Weihnachtsbaum",
+               "Wo Gibt's Noch Einen Weihnachtsbaum", "Wo Gibt Es Noch Einen Weihnachtsbaum"],
+    "artists": ["Howard Carpendale"],
+    "year": 2001,
+    "spotify_id": "7yLtkML6wtYab0r73CiPTZ"
+  },
+  {
+    "id": 3029,
+    "titles": ["All I Need Is Love"],
+    "artists": ["CeeLo Green (feat. Disney's The Muppets)", "CeeLo Green", "CeeLo", "Disney's The Muppets", "The Muppets", "Muppets"],
+    "year": 2012,
+    "spotify_id": "4NsAGsVJO2oLZgDhZUKX6E"
+  },
+  {
+    "id": 3030,
+    "titles": ["It's Gonna Be A Cold Cold Christmas", "It's Gonna Be A Cold Christmas",
+               "It Is Gonna Be A Cold Cold Christmas", "It Is Gonna Be A Cold Christmas",
+               "It's Going To Be A Cold Cold Christmas", "It's Going To Be A Cold Christmas",
+               "It Is Going To Be A Cold Cold Christmas", "It Is Going To Be A Cold Christmas",
+               "Going To Be A Cold Cold Christmas", "Going To Be A Cold Christmas",
+               "Gonna Be A Cold Cold Christmas", "Gonna Be A Cold Christmas"],
+    "artists": ["Dana"],
+    "year": 1975,
+    "spotify_id": "2GLXv5Z7hEGMLByhnySNH2"
+  },
+  {
+    "id": 3031,
+    "titles": ["Why Couldn't It Be Christmas Every Day?", "Why Could Not It Be Christmas Every Day?",
+               "Why Could It Not Be Christmas Every Day?"],
+    "artists": ["Bianca Ryan"],
+    "year": 2006,
+    "spotify_id": "3NGOcEDHZiM7vgh0JAdznY"
+  },
+  {
+    "id": 3032,
+    "titles": ["I'll Be Home", "I Will Be Home", "Will Be Home"],
+    "artists": ["Meghan Trainor"],
+    "year": 2014,
+    "spotify_id": "7H36edyR2mNd1Fr6tDDMUg"
+  },
+  {
+    "id": 3033,
+    "titles": ["One More Happy Christmas"],
+    "artists": ["The Kelly Family", "Kelly Family", "KF"],
+    "year": 1995,
+    "spotify_id": "0lwC1lUuA1LJ38JkdHPCO7"
+  },
+  {
+    "id": 3034,
+    "titles": ["Der Kleine Trommler", "Kleine Trommler", "Kleiner Trommler"],
+    "artists": ["Wincent Weiss & Giraffenaffen", "Wincent Weiss", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "0LXTNutQUlPhrFkdVu5BR4"
+  },
+  {
+    "id": 3035,
+    "titles": ["Santa Claus Is Comin' To Town", "Santa Claus Is Coming To Town"],
+    "artists": ["The Jackson 5", "Jackson 5", "The Jackson Five", "Jackson Five"],
+    "year": 1970,
+    "spotify_id": "2QpN1ZVw8eJO5f7WcvUA1k"
+  },
+  {
+    "id": 3036,
+    "titles": ["Christmas Time (Don't Let The Bells End)", "Christmas Time (Do Not Let The Bells End)",
+               "Christmas Time", "Don't Let The Bells End", "Do Not Let The Bells End"],
+    "artists": ["The Darkness", "Darkness"],
+    "year": 2003,
+    "spotify_id": "46w8k81V0eSBx64XuVHxT2"
+  },
+  {
+    "id": 3037,
+    "titles": ["Ich Glaub' An Den Weihnachtsmann", "Ich Glaube An Den Weihnachtsmann",
+               "Ich Glou' An Den Weihnachtsmann", "Glaub' An Den Weihnachtsmann",
+               "Glaube An Den Weihnachtsmann", "Glou' An Den Weihnachtsmann"],
+    "artists": ["Wencke Myhre & Gunter Gabriel", "Wencke Myhre", "Gunter Gabriel"],
+    "year": 1996,
+    "spotify_id": "7IUOb29JVmvqYzIp12li1f"
+  },
+  {
+    "id": 3038,
+    "titles": ["Winter Wonderland"],
+    "artists": ["Tony Bennett"],
+    "year": 1968,
+    "spotify_id": "1yxcKrEcxt4O03IIC25yHk"
+  },
+  {
+    "id": 3039,
+    "titles": ["Do They Know It's Christmas?", "Do They Know It Is Christmas?"],
+    "artists": ["Band Aid", "BA"],
+    "year": 1984,
+    "spotify_id": "4Yg2w0P29BBBMixyeNjDtj"
+  },
+  {
+    "id": 3040,
+    "titles": ["Thank God It's Christmas", "Thank God It Is Christmas"],
+    "artists": ["Queen"],
+    "year": 1984,
+    "spotify_id": "0QtJZpyfZF67QF32p41NXa"
+  },
+  {
+    "id": 3041,
+    "titles": ["Frosty The Snowman", "Frosty"],
+    "artists": ["Gene Autry & The Cass County Boys", "Gene Autry", "The Cass County Boys", "Cass County Boys", "CCB"],
+    "year": 1950,
+    "spotify_id": "3i8j2dKXChkErfi8jsDDuH"
+  },
+  {
+    "id": 3042,
+    "titles": ["Weihnachten Bin Ich Daheim", "An Weihnachten Bin Ich Daheim"],
+    "artists": ["Patrick Lindner"],
+    "year": 2000,
+    "spotify_id": "5HTy0Zc43mrnqDmf3LsJe4"
+  },
+  {
+    "id": 3043,
+    "titles": ["Santa Looked a Lot Like Daddy", "Santa Looked a Lot Like Dad", "Santa Looked a Lot Like Father"],
+    "artists": ["Buck Owens"],
+    "year": 1965,
+    "spotify_id": "3Bvzxos6OqXt2ysKD2RQeB"
+  },
+  {
+    "id": 3044,
+    "titles": ["Christmas Tn Jamaica"],
+    "artists": ["Toni Braxton (feat. Shaggy)", "Toni Braxton", "Shaggy"],
+    "year": 2001,
+    "spotify_id": "0LXwJFtBFYnglsSNxxI4up"
+  },
+  {
+    "id": 3045,
+    "titles": ["Christmas Without You"],
+    "artists": ["Ava Max"],
+    "year": 2020,
+    "spotify_id": "1QLZKzC2pjP4ySf4ALrNhm"
+  },
+  {
+    "id": 3046,
+    "titles": ["The Christmas Song (Merry Christmas To You)", "The Christmas Song", "Christmas Song",
+               "Merry Christmas To You"],
+    "artists": ["Nat King Cole", "The Nat King Cole Trio", "Nat King Cole Trio", "NKC"],
+    "year": 1946,
+    "spotify_id": "5tyUybCkA2M0YHBe5ajIxM"
+  },
+  {
+    "id": 3047,
+    "titles": ["Santa Tell Me"],
+    "artists": ["Ariana Grande"],
+    "year": 2013,
+    "spotify_id": "0lizgQ7Qw35od7CYaoMBZb"
+  },
+  {
+    "id": 3048,
+    "titles": ["Erwin, Der Dicke Schneemann", "Dicke Schneemann", "Dicker Schneemann"],
+    "artists": ["Truck Stop", "TS"],
+    "year": 1991,
+    "spotify_id": "7HRp95YrK5tFWNN1Cz1L0a"
+  },
+  {
+    "id": 3049,
+    "titles": ["Christmas Tree Farm"],
+    "artists": ["Taylor Swift"],
+    "year": 2019,
+    "spotify_id": "2mvabkN1i2gLnGAPUVdwek"
+  },
+  {
+    "id": 3050,
+    "titles": ["Mistletoe"],
+    "artists": ["Justin Bieber"],
+    "year": 2011,
+    "spotify_id": "7xapw9Oy21WpfEcib2ErSA"
+  },
+  {
+    "id": 3051,
+    "titles": ["8 Days of Christmas", "Eight Days of Christmas"],
+    "artists": ["Destiny's Child", "Destiny Its Child", "DC"],
+    "year": 2000,
+    "spotify_id": "7o4HtESXicUqk3oRqngIsS"
+  },
+  {
+    "id": 3052,
+    "titles": ["My Christmas Card To You", "Christmas Card To You"],
+    "artists": ["The Partridge Family", "Partridge Family", "PF"],
+    "year": 1971,
+    "spotify_id": "5xGgJRgmqE8YaWZ548Gat4"
+  },
+  {
+    "id": 3053,
+    "titles": ["One I've Been Missing", "One I Have Been Missing", "1 I've Been Missing", "1 I Have Been Missing"],
+    "artists": ["Little Mix"],
+    "year": 2019,
+    "spotify_id": "632gXr9GJAsy7UBd7Dg7G4"
+  },
+  {
+    "id": 3054,
+    "titles": ["Merry Xmas Everybody", "Merry Christmas Everybody"],
+    "artists": ["Slade"],
+    "year": 1973,
+    "spotify_id": "0z5jr9YE1siursT3dJUwDV"
+  },
+  {
+    "id": 3055,
+    "titles": ["All I Want for Christmas Is a Real Good Tan", "All I Want for Christmas Is a Really Good Tan"],
+    "artists": ["Kenny Chesney"],
+    "year": 2003,
+    "spotify_id": "3kfMNt37CYyct1ql9txmNI"
+  },
+  {
+    "id": 3056,
+    "titles": ["Weihnachtszeit"],
+    "artists": ["Bürger Lars Dietrich", "Buerger Lars Dietrich", "Lars Dietrich"],
+    "year": 2019,
+    "spotify_id": "2PNSZeYNGQmC2A3URucvXk"
+  },
+  {
+    "id": 3057,
+    "titles": ["Shake Up Christmas"],
+    "artists": ["Train"],
+    "year": 2009,
+    "spotify_id": "1NghHeg0wE32eBYrQBVQXL"
+  },
+  {
+    "id": 3058,
+    "titles": ["Christmas Through Your Eyes"],
+    "artists": ["Gloria Estefan"],
+    "year": 1993,
+    "spotify_id": "6YH4GanBHEi4oRsqvKFMwv"
+  },
+  {
+    "id": 3059,
+    "titles": ["Hard Candy Christmas"],
+    "artists": ["Dolly Parton"],
+    "year": 1982,
+    "spotify_id": "0uTVChzibEWKrXojPaJ9y1"
+  },
+  {
+    "id": 3060,
+    "titles": ["I Met an Angel (on Christmas Day)", "I Met an Angel"],
+    "artists": ["Céline Dion", "Celine Dion"],
+    "year": 1998,
+    "spotify_id": "6PiOlFSX06npr0YXexWkrg"
+  },
+  {
+    "id": 3061,
+    "titles": ["Christmas Lights"],
+    "artists": ["Coldplay"],
+    "year": 2010,
+    "spotify_id": "4fzyvSu73BhGvi96p2zwjL"
+  },
+  {
+    "id": 3062,
+    "titles": ["I Wish Everyday Could Be Like Christmas", "Wish Everyday Could Be Like Christmas"],
+    "artists": ["Jon Bon Jovi", "Bon Jovi", "KnightsBridge"],
+    "year": 1992,
+    "spotify_id": "4v8uXWtFns5JciNfdtIcs6"
+  },
+  {
+    "id": 3063,
+    "titles": ["Here Comes Santa Claus (Right Down Santa Claus Lane)", "Here Comes Santa Claus", "Right Down Santa Claus Lane"],
+    "artists": ["Gene Autry"],
+    "year": 1947,
+    "spotify_id": "25leEEaz1gIpp7o21Fqyjo"
+  },
+  {
+    "id": 3064,
+    "titles": ["Petersburger Schlittenfahrt"],
+    "artists": ["James Last"],
+    "year": 1966,
+    "spotify_id": "2ri6o1buha3kIb5SFoDCcP"
+  },
+  {
+    "id": 3065,
+    "titles": ["Sleigh Ride", "Sledge Ride", "Sled Ride"],
+    "artists": ["The Ronettes", "Ronettes"],
+    "year": 1963,
+    "spotify_id": "5ASM6Qjiav2xPe7gRkQMsQ"
+  },
+  {
+    "id": 3066,
+    "titles": ["Letzte Weihnacht", "Letzte Weihnachten", "Letztes Weihnachten"],
+    "artists": ["Vanessa Mai"],
+    "year": 2017,
+    "spotify_id": "4oHjHMjP2Rf6DArbFQxDBN"
+  },
+  {
+    "id": 3067,
+    "titles": ["Step Into Christmas"],
+    "artists": ["Elton John"],
+    "year": 1973,
+    "spotify_id": "0LJeYKW6TA2Om5ZBZ9wG7e"
+  },
+  {
+    "id": 3068,
+    "titles": ["Süßer Die Glocken Nie Klingen", "Süsser Die Glocken Nie Klingen", "Suesser Die Glocken Nie Klingen"],
+    "artists":["Alexa Feser & Giraffenaffen", "Alexa Feser", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "3QQuRIW0s88lpjy3g5lCtE"
+  },
+  {
+    "id": 3069,
+    "titles": ["Christmas (Baby, Please Come Home)", "Christmas", "Baby, Please Come Home", "Please Come Home"],
+    "artists": ["Darlene Love", "Darlene Wright"],
+    "year": 1963,
+    "spotify_id": "5pkZIlms2sef2ek4G7bapm"
+  },
+  {
+    "id": 3070,
+    "titles": ["Ich Hab' Den Weihnachtsmann Geseh'n", "Ich Habe Den Weihnachtsmann Geseh'n",
+               "Ich Hab' Den Weihnachtsmann Gesehen", "Ich Habe Den Weihnachtsmann Gesehen"],
+    "artists": ["Stefanie Hertel"],
+    "year": 1992,
+    "spotify_id": "09j8EfKOk2hxEcqAworSbO"
+  },
+  {
+    "id": 3071,
+    "titles": ["Mistletoe and Wine", "Mistletoe & Wine"],
+    "artists": ["Cliff Richard"],
+    "year": 1988,
+    "spotify_id": "3AgiRs3oxc2dFh0CPUHXJs"
+  },
+  {
+    "id": 3072,
+    "titles": ["We Need a Little Christmas"],
+    "artists": ["Johnny Mathis"],
+    "year": 1986,
+    "spotify_id": "7uyIOiGyIpOR6OGz8UHBuq"
+  },
+  {
+    "id": 3073,
+    "titles": ["Einsam Unter Weißen Zweigen", "Einsam Unter Weissen Zweigen"],
+    "artists": ["Heino"],
+    "year": 1969,
+    "spotify_id": "54B3B3LdO4wdX3VfZdS7lH"
+  },
+  {
+    "id": 3074,
+    "titles": ["Christmas Nite"],
+    "artists": ["RuPaul & Latasha Spencer", "RuPaul", "Latasha Spencer"],
+    "year": 1997,
+    "spotify_id": "3CPbJHMcmZQRhkvkj3kmRZ"
+  },
+  {
+    "id": 3075,
+    "titles": ["A Winter's Tale", "A Winter Its Tale", "Winter's Tale", "Winter Its Tale"],
+    "artists": ["David Essex"],
+    "year": 1982,
+    "spotify_id": "2MZg8AD2iw6XR2BsIZqOvf"
+  },
+  {
+    "id": 3076,
+    "titles": ["Lonely This Christmas"],
+    "artists": ["Mud"],
+    "year": 1974,
+    "spotify_id": "5DMItYJluCFc7YtFdP4aXo"
+  },
+  {
+    "id": 3077,
+    "titles": ["Christmas Is Just Around The Corner"],
+    "artists": ["Barry Manilow"],
+    "year": 2008,
+    "spotify_id": "49l7BvSo6MeWBEUEmHPT5Y"
+  },
+  {
+    "id": 3078,
+    "titles": ["Santa Claus Lane"],
+    "artists": ["Hilary Duff"],
+    "year": 2002,
+    "spotify_id": "5DlR0BZUWHZ07U84UJ8hjs"
+  },
+  {
+    "id": 3079,
+    "titles": ["Mary, Did You Know?", "Mary", "Did You Know?"],
+    "artists": ["Michael English"],
+    "year": 1991,
+    "spotify_id": "5pDiT08BvoTLf6ukdoWN6j"
+  },
+  {
+    "id": 3080,
+    "titles": ["It's Beginning To Look A Lot Like Christmas", "It Is Beginning To Look A Lot Like Christmas"],
+    "artists": ["Perry Como & The Fontane Sisters", "Perry Como", "The Fontane Sisters", "Fontane Sisters", "FS"],
+    "year": 1951,
+    "spotify_id": "3VXnZxQ2dGhxwIxiMGxIj9"
+  },
+  {
+    "id": 3081,
+    "titles": ["Blue Christmas"],
+    "artists": ["Elvis Presley"],
+    "year": 1957,
+    "spotify_id": "3QiAAp20rPC3dcAtKtMaqQ"
+  },
+  {
+    "id": 3082,
+    "titles": ["Every Day's Like Christmas", "Every Day Is Like Christmas"],
+    "artists": ["Kylie Minogue"],
+    "year": 2015,
+    "spotify_id": "5xjj2WjQVC4Ar8UNIvSUiL"
+  },
+  {
+    "id": 3083,
+    "titles": ["A Spaceman Came Travelling", "Spaceman Came Travelling"],
+    "artists": ["Chris de Burgh"],
+    "year": 1975,
+    "spotify_id": "6JRVgGubYFxk9zHPSlZtrL"
+  },
+  {
+    "id": 3084,
+    "titles": ["My Only Wish (This Year)", "My Only Wish", "Only Wish", "This Year"],
+    "artists": ["Britney Spears"],
+    "year": 2000,
+    "spotify_id": "0wDKteaNLe3xkaFtj6tH5h"
+  },
+  {
+    "id": 3085,
+    "titles": ["Santa Baby"],
+    "artists": ["Eartha Kitt & Henri René and His Orchestra", "Eartha Kitt", "Henri René and His Orchestra", "Henri René"],
+    "year": 1953,
+    "spotify_id": "3BCm3udamUhdr48vTGjZWE"
+  },
+  {
+    "id": 3086,
+    "titles": ["Snowman"],
+    "artists": ["Sia"],
+    "year": 2017,
+    "spotify_id": "7uoFMmxln0GPXQ0AcCBXRq"
+  },
+  {
+    "id": 3087,
+    "titles": ["... Denn Es Ist Weihnachtszeit"],
+    "artists": ["Margot Eskens"],
+    "year": 1963,
+    "spotify_id": "4ay2Ui5EIx5p8rknCpAZci"
+  },
+  {
+    "id": 3088,
+    "titles": ["Run Rudolph Run", "Run Rudolph", "Rudolph Run", "Rudolph"],
+    "artists": ["Chuck Berry"],
+    "year": 1958,
+    "spotify_id": "2pnPe4pJtq7689i5ydzvJJ"
+  },
+  {
+    "id": 3089,
+    "titles": ["Jingle Bells, Schlittenfahrt im Schnee", "Jingle Bells", "Schlittenfahrt im Schnee"],
+    "artists": ["Mark Forster & Giraffenaffen", "Mark Forster", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "3kOrUgcXj6kg7biLCocVPR"
+  },
+  {
+    "id": 3090,
+    "titles": ["Weihnacht zu Hause", "Weihnachten zu Hause"],
+    "artists": ["Nicole"],
+    "year": 1984,
+    "spotify_id": "2vCD0vDoc4IvPhfPh3xhIS"
+  },
+  {
+    "id": 3091,
+    "titles": ["Mary's Boy Child / Oh My Lord", "Mary's Boy Child", "Mary Hers Boy Child", "Oh My Lord", "My Lord"],
+    "artists": ["Boney M.", "Boney"],
+    "year": 1978,
+    "spotify_id": "2qqZ5fOGuNvYVzgPFDLQ4l"
+  },
+  {
+    "id": 3092,
+    "titles": ["Ach Papi, Geh' Doch Heuer Nicht Auf Die Weihnachtsfeier", "Ach Papi, Geh' Doch Heute Nicht Auf Die Weihnachtsfeier",
+               "Ach Papi, Gehe Doch Heuer Nicht Auf Die Weihnachtsfeier", "Ach Papi, Gehe Doch Heute Nicht Auf Die Weihnachtsfeier",
+               "Papi, Geh' Doch Heuer Nicht Auf Die Weihnachtsfeier", "Papi, Geh' Doch Heute Nicht Auf Die Weihnachtsfeier",
+               "Papi, Gehe Doch Heuer Nicht Auf Die Weihnachtsfeier", "Papi, Gehe Doch Heute Nicht Auf Die Weihnachtsfeier",
+               "Geh' Doch Heuer Nicht Auf Die Weihnachtsfeier", "Geh' Doch Heute Nicht Auf Die Weihnachtsfeier",
+               "Gehe Doch Heuer Nicht Auf Die Weihnachtsfeier", "Gehe Doch Heute Nicht Auf Die Weihnachtsfeier"],
+    "artists": ["Udo Jürgens", "Udo Juergens"],
+    "year": 1974,
+    "spotify_id": "4bQCmScaBAtI8yWRiEGPdG"
+  },
+  {
+    "id": 3093,
+    "titles": ["Weihnachtswunderhaus"],
+    "artists": ["Ross Antony"],
+    "year": 2016,
+    "spotify_id": "5WNe2HkAlXy5wzmR0G3njy"
+  },
+  {
+    "id": 3094,
+    "titles": ["A Nonsense Christmas", "Nonsense Christmas"],
+    "artists": ["Sabrina Carpenter"],
+    "year": 2022,
+    "spotify_id": "73ye7F9Ub51dQ3CrnCHFhr"
+  },
+  {
+    "id": 3095,
+    "titles": ["What Christmas Means To Me"],
+    "artists": ["Stevie Wonder"],
+    "year": 1967,
+    "spotify_id": "7xZsOJBebpV9lsX3XUV7x3"
+  },
+  {
+    "id": 3096,
+    "titles": ["Rudolf, Das Kleine Rentier", "Rudolf", "Das Kleine Rentier", "Kleine Rentier", "Kleines Rentier"],
+    "artists": ["Namika & Giraffenaffen", "Namika", "Giraffenaffen"],
+    "year": 2015,
+    "spotify_id": "6KOT5wByCmM7y9Y7r5PNwJ"
+  },
+  {
+    "id": 3097,
+    "titles": ["O Tannenbaum", "Oh Tannenbaum", "Tannenbaum"],
+    "artists": ["Heintje"],
+    "year": 1969,
+    "spotify_id": "7s7y1KzCIODuiowFyjOnJo"
+  },
+  {
+    "id": 3098,
+    "titles": ["Sankt Niklas War Ein Seemann"],
+    "artists": ["Freddy Quinn"],
+    "year": 1971,
+    "spotify_id": "6Dq4XDkcOzGnqvQyhBeMQI"
+  },
+  {
+    "id": 3099,
+    "titles": ["Weihnachtssong"],
+    "artists": ["Sido"],
+    "year": 2006,
+    "spotify_id": "3CKiD8GHg9HtZiRBwO0tzW"
+  },
+  {
+    "id": 3100,
+    "titles": ["Wonderful Christmastime"],
+    "artists": ["Paul McCartney"],
+    "year": 1979,
+    "spotify_id": "1pztMwju9F3oI9vdmCcd2t"
+  },
+  {
+    "id": 3101,
+    "titles": ["I'll Be Home For Christmas", "I Will Be Home For Christmas", "Will Be Home For Christmas"],
+    "artists": ["Bing Crosby"],
+    "year": 1943,
+    "spotify_id": "4lftz0V8DZhWSVtL4GrzMH"
+  },
+  {
+    "id": 3102,
+    "titles": ["All You Need Is Love"],
+    "artists": ["The Beatles", "Beatles"],
+    "year": 1967,
+    "spotify_id": "5zqJlEJcn0EfnvAScH8swK"
+  },
+  {
+    "id": 3103,
+    "titles": ["Jingle Bell Rock", "Jingle Bells Rock"],
+    "artists": ["Bobby Helms"],
+    "year": 1957,
+    "spotify_id": "7vQbuQcyTflfCIOu3Uzzya"
+  },
+  {
+    "id": 3104,
+    "titles": ["Merry Christmas Everyone"],
+    "artists": ["Shakin' Stevens", "Shaking Stevens", "Shakin' Steven", "Shaking Steven"],
+    "year": 1985,
+    "spotify_id": "3OOVf70oWhCKTGTDNLfcXL"
+  },
+  {
+    "id": 3105,
+    "titles": ["Christmas Wrapping"],
+    "artists": ["The Waitresses", "Waitresses"],
+    "year": 1981,
+    "spotify_id": "3nhzTOc939C4v4ecTEZTPl"
+  },
+  {
+    "id": 3106,
+    "titles": ["Mistletoe"],
+    "artists": ["Colbie Caillat"],
+    "year": 2007,
+    "spotify_id": "2ZFHIBeuhi0zpB43k6ZcGn"
+  },
+  {
+    "id": 3107,
+    "titles": ["One More Sleep", "1 More Sleep"],
+    "artists": ["Leona Lewis"],
+    "year": 2013,
+    "spotify_id": "1kCMRwtyaXZRWhe2scYcBL"
   }
 ]

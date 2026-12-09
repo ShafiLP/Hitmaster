@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.0] - 2026-12-09
+
+### Added
+- Song Set 'Christmas (DE)'
+
 ## [0.0.9] - 2026-11-29
 
 ### Added
