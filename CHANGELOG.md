@@ -5,6 +5,9 @@
 ### Added
 - Song Set 'Christmas (DE)'
 
+### Fixed
+- Current player in info bar now set in thread.
+
 ## [0.0.9] - 2026-11-29
 
 ### Added

@@ -567,7 +567,7 @@ public class GameView extends BorderPane {
     }
 
     public void setCurrentPlayer(Player player) {
-        CURRENT_PLAYER.setText(player.username + " is taking their guess!");
+        Platform.runLater(() -> CURRENT_PLAYER.setText(player.username + " is taking their guess!"));
     }
 
     public void setRemainingTime(int seconds) {
