@@ -3,7 +3,8 @@
 ## [0.1.0] - 2026-12-09
 
 ### Added
-- Song Set 'Christmas (DE)'
+- Song Set 'Christmas (DE)'.
+- Input for exact year in game mode 'Expert'.
 
 ### Fixed
 - Current player in info bar now set in thread.

@@ -447,7 +447,7 @@ public final class GameLogic {
      * @param titleInput Title user entered.
      * @return true if user can keep card; false if not.
      */
-    public boolean confirmInput(List<Song> songList, List<Integer> colorIdxs, String artistInput, String titleInput) {
+    public boolean confirmInput(List<Song> songList, List<Integer> colorIdxs, String artistInput, String titleInput, int yearInput) {
         // Check artist input
         boolean artistCorrect = checkArtistInformation(artistInput);
         if (artistCorrect) {
@@ -462,6 +462,14 @@ public final class GameLogic {
             VIEW.setTitleInputCorrect(true);
         } else {
             VIEW.setTitleInputCorrect(false);
+        }
+
+        // Check year input
+        boolean yearCorrect = yearInput == currentSong.year;
+        if (yearCorrect) {
+            VIEW.setYearInputCorrect(true);
+        } else {
+            VIEW.setYearInputCorrect(false);
         }
 
         // Check song order
@@ -505,9 +513,7 @@ public final class GameLogic {
 
             // Expert: Add song if order, artist, title and exact year input are correct; No chips added
             case GameMode.EXPERT -> {
-                // TODO: Advanced as placeholder
-
-                playerCorrect = orderCorrect && artistCorrect && titleCorrect;
+                playerCorrect = orderCorrect && artistCorrect && titleCorrect && yearCorrect;
                 if (playerCorrect) {
                     addSongToPlayer(getCurrentPlayer());
                 }

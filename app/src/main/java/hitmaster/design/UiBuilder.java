@@ -1,7 +1,11 @@
 package hitmaster.design;
 
+import java.util.function.UnaryOperator;
+import java.util.regex.Pattern;
+
 import javafx.geometry.Orientation;
 import javafx.scene.control.Separator;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -33,5 +37,20 @@ public class UiBuilder {
         Region spacer = new Region();
         VBox.setVgrow(spacer, Priority.ALWAYS);
         return spacer;
+    }
+
+    public static TextFormatter<String> getNumberFormatter(int maxDigits) {
+        Pattern pattern = Pattern.compile("\\d{0," + maxDigits + "}");
+
+        UnaryOperator<TextFormatter.Change> filter = change -> {
+            String newText = change.getControlNewText();
+
+            if (pattern.matcher(newText).matches()) {
+                return change;
+            }
+            return null;
+        };
+
+        return new TextFormatter<>(filter);
     }
 }

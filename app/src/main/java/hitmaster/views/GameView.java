@@ -16,7 +16,9 @@ import hitmaster.design.PlayerPane;
 import hitmaster.design.SongCard;
 import hitmaster.design.StealOverlayPane;
 import hitmaster.design.StyleDialog;
+import hitmaster.design.UiBuilder;
 import hitmaster.design.WinnerPane;
+import hitmaster.models.GameMode;
 import hitmaster.models.Player;
 import hitmaster.models.Song;
 import hitmaster.services.CardColor;
@@ -72,6 +74,7 @@ public class GameView extends BorderPane {
     private final ChipPane CHIP_PANE;
     private final TextField ARTIST;
     private final TextField TITLE;
+    private final TextField YEAR;
 
     private final Button SUBMIT;
     private final Button PLAYPAUSE;
@@ -153,12 +156,16 @@ public class GameView extends BorderPane {
 
         // ===== INPUTS =====
         ARTIST = new TextField();
-        ARTIST.getStyleClass().add("modern-textbox");
         ARTIST.setPromptText("Artist...");
 
         TITLE = new TextField();
-        TITLE.getStyleClass().add("modern-textbox");
         TITLE.setPromptText("Title...");
+
+        YEAR = new TextField();
+        YEAR.setPromptText("Year...");
+        YEAR.setTextFormatter(UiBuilder.getNumberFormatter(4));
+        YEAR.setVisible(GAME.getGameOptions().gameMode == GameMode.EXPERT);
+        YEAR.setManaged(GAME.getGameOptions().gameMode == GameMode.EXPERT);
 
         SUBMIT = new Button("Submit");
         SUBMIT.getStyleClass().add("primary-button");
@@ -172,7 +179,7 @@ public class GameView extends BorderPane {
             }
         });
 
-        VBox inputs = new VBox(8, ARTIST, TITLE, SUBMIT);
+        VBox inputs = new VBox(8, ARTIST, TITLE, YEAR, SUBMIT);
 
         // ===== MEDIA CONTROL =====
         BACKWARD = new Button("⏮");
@@ -181,13 +188,6 @@ public class GameView extends BorderPane {
         RESTART = new Button("↺");
         SKIP = new Button("Skip");
         INSERT = new Button("Insert");
-
-        BACKWARD.getStyleClass().add("modern-button");
-        PLAYPAUSE.getStyleClass().add("modern-button");
-        FORWARD.getStyleClass().add("modern-button");
-        RESTART.getStyleClass().add("modern-button");
-        SKIP.getStyleClass().add("modern-button");
-        INSERT.getStyleClass().add("modern-button");
 
         BACKWARD.setOnAction(e -> { GAME.seek5secBackward(); GAME.sendObject("SONG:BACKWARD"); } );
         PLAYPAUSE.setOnAction(e -> { playPause(); });
@@ -370,6 +370,7 @@ public class GameView extends BorderPane {
     private void setInputsEnabled(boolean enabled) {
         ARTIST.setDisable(!enabled);
         TITLE.setDisable(!enabled);
+        YEAR.setDisable(!enabled);
 
         SUBMIT.setDisable(!enabled);
         PLAYPAUSE.setDisable(!enabled);
@@ -776,6 +777,23 @@ public class GameView extends BorderPane {
         }
     }
 
+    public void setYearInputCorrect(Boolean isCorrect) {
+        if (!YEAR.isManaged()) return;
+
+        if (isCorrect == null) {
+            YEAR.setStyle("");
+            YEAR.clear();
+            YEAR.setEditable(true);
+        }
+        else if (isCorrect == true) {
+            YEAR.setStyle("-fx-border-color: -green;");
+            
+        }
+        else {
+            YEAR.setStyle("-fx-border-color: -red;");
+        }
+    }
+
     public void setCardPlacementCorrect(Boolean isCorrect) {
         if (isCorrect == null) {
             currentCard.resetBorderColor();
@@ -806,12 +824,13 @@ public class GameView extends BorderPane {
             // 2) Color border of artist and title input green if correct and red if incorrect
             String artistInput = ARTIST.getText().trim().isEmpty() ? "X" : ARTIST.getText().trim();
             String titleInput = TITLE.getText().trim().isEmpty() ? "X" : TITLE.getText().trim();
+            int yearInput = YEAR.isManaged() && !YEAR.getText().isEmpty() ? Integer.parseInt(YEAR.getText().trim()) : -1;
 
             GAME.sendObject("CHAT:PLAYER_GUESS:" + artistInput + ":" + titleInput);
             addPlayerMessage(GAME.getLocalPlayer(), "ARTIST: \"" + artistInput + "\"\nTITLE: \"" + titleInput + "\"");
 
             // 3) Send inputs to game logic
-            boolean isGuessCorrect = GAME.confirmInput(songCardsToSongs(STRIP.getSongCards()), STRIP.getCardColors(), artistInput, titleInput);
+            boolean isGuessCorrect = GAME.confirmInput(songCardsToSongs(STRIP.getSongCards()), STRIP.getCardColors(), artistInput, titleInput, yearInput);
             
             // 4) Wait 3 seconds and continue
             if (timerUnit != null) timerUnit.stop();
@@ -836,6 +855,7 @@ public class GameView extends BorderPane {
         // 1) Reset styles
         setArtistInputCorrect(null);
         setTitleInputCorrect(null);
+        setYearInputCorrect(null);
         setCardPlacementCorrect(null);
 
         if (stealCard != null) {
