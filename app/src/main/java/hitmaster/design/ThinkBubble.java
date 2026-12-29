@@ -7,7 +7,6 @@ import javafx.scene.shape.Circle;
 
 /**
  * Eine Gedankenblase, die einen Text anzeigt.
- * 
  * Wird unter anderem verwendet, um den aktuell eingegebenen Guess von Spielern anzuzeigen.
  * @see PlayerPane
  */

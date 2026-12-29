@@ -15,47 +15,68 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
+/**
+ * Ein einblendbarer Bereich für einen gegnerischen Spieler.
+ * Enthält Benutzernamem, Profilbild, Gedankenblase, Chips und Kartenstreifen.
+ */
 public final class PlayerPane extends VBox {
 
+    // Zugehöriger Spieler zum Pane
+    private Player player;
+
+    // UI Elemente
     private StackPane avatarContainer;
     private Label nameLabel;
     private ChipPane chipPane;
     private FlowPane cardRowPane;
-    private ThinkBubble thinkBubble;
 
-    private Player player;
-
+    // Songkarten
     private final List<Song> playerSongs = new ArrayList<>();
     private final List<MiniSongCard> miniSongCards = new ArrayList<>();
+
+    // Gedankenblase
+    private ThinkBubble thinkBubble;
+    private String titleInput;
+    private String artistInput;
+    private String yearInput;
     
+    // Konstanten
     private final double CARD_SIZE = 100.0; 
     private final double CARD_GAP = 10.0;
 
+    // ==============================
+    // #region Konstruktor
+    // ==============================
+
     /**
-     * Constructor for PlayerPane.
-     * Calls super method of HBox with 20px spacing.
+     * Konstruktor für die Klasse {@code PlayerPane}.
+     * Ruft den Konstruktor von {@code VBox} mit dem Parameter {@code 10} auf.
      */
     public PlayerPane() {
         super(10);
     }
 
     /**
-     * Initializes PlayerPane.
-     * Creates layout and sets player name and avatar.
-     * @param player Player object with name and avatar.
+     * Initialisiert das {@code PlayerPane}.
+     * Setzt den Spieler und erstellt das Layout mit Spielername, Avatar, Gedankenblase, Chips und Kartenstreifen.
+     * @param player Spielerobjekt mit Name und Avatar.
      */
     public void initialize(Player player) {
         this.player = player;
-        if (player == null) player = new Player("notSet", "notSet");
+        if (player == null) {
+            player = new Player("null", "null");
+        }
 
         setAlignment(Pos.CENTER_LEFT);
         setPadding(new Insets(10, 20, 10, 20));
         
-        setStyle("-fx-background-color: rgba(255, 255, 255, 0.03);" +
-                 "-fx-border-color: rgba(255, 255, 255, 0.05);" +
-                 "-fx-border-width: 0 0 1 0;");
+        setStyle(
+            "-fx-background-color: rgba(255, 255, 255, 0.03);" +
+            "-fx-border-color: rgba(255, 255, 255, 0.05);" +
+            "-fx-border-width: 0 0 1 0;"
+        );
 
-        // ===== PLAYER INFORMATION =====
+        // ===== SPIELERINFORMATION =====
         avatarContainer = new StackPane();
         avatarContainer.setMinSize(60, 60);
         avatarContainer.setPrefSize(60, 60);
@@ -83,7 +104,7 @@ public final class PlayerPane extends VBox {
         HBox profileSection = new HBox(12, avatarSection, infoContainer);
         profileSection.setAlignment(Pos.CENTER_LEFT);
 
-        // ===== SONGCARDS =====
+        // ===== KARTENSTREIFEN =====
         cardRowPane = new FlowPane();
 
         cardRowPane.setHgap(CARD_GAP);
@@ -96,72 +117,25 @@ public final class PlayerPane extends VBox {
         getChildren().addAll(profileSection, cardRowPane);
     }
 
+    // #endregion
+
+    // ==============================
+    // #region Spieler
+    // ==============================
+
     /**
-     * Replaces the whole list of SongCards and draws them.
+     * Setzt den Benutzernamen für den Spieler.
+     * @param newName Neuer Benutzername.
      */
-    public void setSongs(List<Song> songs, List<Integer> colorIdxs) {
-        if (songs.isEmpty() || colorIdxs.isEmpty()) return;
-        if (colorIdxs.size() < songs.size()) return;
-
-        playerSongs.clear();
-        playerSongs.addAll(songs);
-
-        miniSongCards.clear();
-        cardRowPane.getChildren().clear();
-
-        for (int i = 0; i < songs.size(); i++) {
-            MiniSongCard songCard = createMiniCard(songs.get(i), colorIdxs.get(i), CARD_SIZE);
-            miniSongCards.add(songCard);
-            cardRowPane.getChildren().add(songCard);
-        }
+    public void setName(String newName) {
+        nameLabel.setText(newName);
     }
 
     /**
-     * Gets all songs inside list of songs and returns them.
-     * @return List<Song> All songs assigned to player of this pane.
-     */
-    public List<Song> getSongs() {
-        return playerSongs;
-    }
-
-    /**
-     * Adds a single card to list of SongCards.
-     * Added at end of list if list is not empty.
-     */
-    public void addSong(Song song, int colorIdx) {
-        playerSongs.add(song);
-
-        MiniSongCard card = createMiniCard(song, colorIdx, CARD_SIZE);
-        miniSongCards.add(card);
-        
-        cardRowPane.getChildren().add(card);
-    }
-
-    public void addChip() { chipPane.addChip(); }
-    public void removeChip() { chipPane.removeChip(); }
-    public int getChipsCount() { return chipPane.getActiveChipsCount(); }
-
-    /**
-     * Creates a smaller preview version of SongCard.
-     * Completely static without drag & drop handler.
-     */
-    private MiniSongCard createMiniCard(Song song, int colorIdx, double size) {
-        if (player == null) 
-            return new MiniSongCard(song, colorIdx, size, null, Color.GRAY, "?");
-        
-        return new MiniSongCard(
-            song, colorIdx, size, 
-            player.img, 
-            player.color != null ? player.color : Color.GRAY, 
-            player.initial != null ? player.initial : "?"
-        );
-    }
-
-    /**
-     * Updates avatar image.
-     * If image is null, use username to create a new default avatar image
-     * containing first letter of username and a coloured background.
-     * @param player Player object containing username and image.
+     * Aktualisiert das Profilbild.
+     * Wenn das Bild null ist, wird der Benuztzername verwendet,
+     * um ein neues Standardbild aus Anfangsbuchstabe und einem farbigen Hintergrund zu erstellen.
+     * @param player Spielerobjekt mit dem Avatar.
      */
     public void updateAvatar(Player player) {
         this.player = player;
@@ -173,28 +147,66 @@ public final class PlayerPane extends VBox {
         }
     }
 
+    // #endregion
+
+    // ==============================
+    // #region Songs
+    // ==============================
+
     /**
-     * Sets a new username for this PlayerPane.
-     * @param newName New username.
+     * Ersetzt alle Songs im Kartenstreifen mit einer neuen Liste an Songs.
+     * Wenn zu wenig Farbindizes angegeben werden, wird abgebrochen.
+     * @param songs Liste der Songs, die eingesetzt werden sollen.
+     * @param colorIdxs Indizes der Farben für jede Karte.
      */
-    public void setName(String newName) {
-        nameLabel.setText(newName);
+    public void setSongs(List<Song> songs, List<Integer> colorIdxs) {
+        // 1) Karten leeren
+        playerSongs.clear();
+
+        miniSongCards.clear();
+        cardRowPane.getChildren().clear();
+        
+        // 2) Überprüfe Listen
+        if (songs.isEmpty() || colorIdxs.isEmpty()) return;
+        if (colorIdxs.size() < songs.size()) return;
+
+        // 3) Füge Songs hinzu
+        playerSongs.addAll(songs);
+        for (int i = 0; i < songs.size(); i++) {
+            MiniSongCard songCard = createMiniCard(songs.get(i), colorIdxs.get(i), CARD_SIZE);
+            miniSongCards.add(songCard);
+            cardRowPane.getChildren().add(songCard);
+        }
     }
 
     /**
-     * Removes all chips from chip pane and sets a new count of chips.
-     * @param count New count of chips.
+     * Fügt einen einzigen Song als Karte zur Liste hinzu.
+     * Wird an das Ende der Liste angefügt.
+     * @param song Song, der hinzugefügt werden soll.
+     * @param colorIdx Index der Kartenfarbe für den Song.
      */
-    public void setChipsCount(int count) {
-        while (chipPane.getActiveChipsCount() > 0) {
-            chipPane.removeChip();
-        }
+    public void addSong(Song song, int colorIdx) {
+        playerSongs.add(song);
 
-        for (int i = 0; i < count; i++) {
-            chipPane.addChip();
-        }
+        MiniSongCard card = createMiniCard(song, colorIdx, CARD_SIZE);
+        miniSongCards.add(card);
+        
+        cardRowPane.getChildren().add(card);
     }
 
+    /**
+     * Holt alle Songs in der Liste und gibt sie zurück.
+     * @return Alle Songs die dem Spieler dieses Panes zugewiesen sind.
+     */
+    public List<Song> getSongs() {
+        return playerSongs;
+    }
+
+    /**
+     * Färbt den Rand einer Karte.
+     * @param song Song, dessen Rand der Karte gefärbt werden soll.
+     * @param cssColor Farbe des Randes, kompatibel mit CSS.
+     */
     public void paintPlayerCard(Song song, String cssColor) {
         // 1) Search for song
         for (int i = 0; i < miniSongCards.size(); i++) {
@@ -208,14 +220,80 @@ public final class PlayerPane extends VBox {
         Log.Error("Couldn't find song with ID " + song.id + " in Player Pane. Couldn't paint border.");
     }
 
+    /**
+     * Fäbrt den Rand aller Karten zurück zu schwarz.
+     */
     public void resetPlayerCard() {
         for (int i = 0; i < miniSongCards.size(); i++) {
             miniSongCards.get(i).paintBorder("black");
         }
     }
 
+    /**
+     * Erstellt eine kleine Songkarte für einen Song.
+     * @param song Song für die Karte.
+     * @param colorIdx Index für die Farbe der Karte.
+     * @param size Größe der Karte.
+     */
+    private MiniSongCard createMiniCard(Song song, int colorIdx, double size) {
+        if (player == null) {
+            return new MiniSongCard(song, colorIdx, size, null, Color.GRAY, "?");
+        }
+        
+        return new MiniSongCard(
+            song, colorIdx, size, 
+            player.img, 
+            player.color != null ? player.color : Color.GRAY, 
+            player.initial != null ? player.initial : "?"
+        );
+    }
+
+    // #endregion
+
     // ==============================
-    // #region Think Bubble
+    // #region Chips
+    // ==============================
+
+    /**
+     * Setzt die Anzahl der Chips für das Pane.
+     * @param count Anzahl der Chips.
+     */
+    public void setChipsCount(int count) {
+        while (chipPane.getActiveChipsCount() > 0) {
+            chipPane.removeChip();
+        }
+
+        for (int i = 0; i < count; i++) {
+            chipPane.addChip();
+        }
+    }
+
+    /**
+     * Fügt einen Chip zum Spieler hinzu.
+     */
+    public void addChip() {
+        chipPane.addChip();
+    }
+
+    /**
+     * Entfernt einen Chip vom Spieler.
+     */
+    public void removeChip() {
+        chipPane.removeChip();
+    }
+
+    /**
+     * Holt die Anzahl der Chips und gibt sie zurück.
+     * @return Anzahl der Chips des Spielers.
+     */
+    public int getChipsCount() {
+        return chipPane.getActiveChipsCount();
+    }
+
+    // #endregion
+
+    // ==============================
+    // #region Gedankenblase
     // ==============================
 
     public void setBubbleText(String text) {
