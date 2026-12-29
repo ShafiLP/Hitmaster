@@ -21,6 +21,7 @@ public final class PlayerPane extends VBox {
     private Label nameLabel;
     private ChipPane chipPane;
     private FlowPane cardRowPane;
+    private ThinkBubble thinkBubble;
 
     private Player player;
 
@@ -62,6 +63,13 @@ public final class PlayerPane extends VBox {
 
         updateAvatar(player);
 
+        thinkBubble = new ThinkBubble();
+
+        VBox avatarSection = new VBox(5);
+        avatarSection.setAlignment(Pos.CENTER);
+
+        avatarSection.getChildren().addAll(avatarContainer, thinkBubble);
+
         nameLabel = new Label(player.username);
         nameLabel.getStyleClass().add("subheader");
 
@@ -72,7 +80,7 @@ public final class PlayerPane extends VBox {
         VBox infoContainer = new VBox(4, nameLabel, chipPane);
         infoContainer.setAlignment(Pos.CENTER);
 
-        HBox profileSection = new HBox(12, avatarContainer, infoContainer);
+        HBox profileSection = new HBox(12, avatarSection, infoContainer);
         profileSection.setAlignment(Pos.CENTER_LEFT);
 
         // ===== SONGCARDS =====
@@ -205,4 +213,18 @@ public final class PlayerPane extends VBox {
             miniSongCards.get(i).paintBorder("black");
         }
     }
+
+    // ==============================
+    // #region Think Bubble
+    // ==============================
+
+    public void setBubbleText(String text) {
+        thinkBubble.setMessage(text);
+    }
+
+    public void clearBubble() {
+        thinkBubble.clearMessage();
+    }
+
+    // #endregion
 }

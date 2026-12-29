@@ -5,6 +5,7 @@
 ### Added
 - Song Set 'Christmas (DE)'.
 - Input for exact year in game mode 'Expert'.
+- Think bubble.
 
 ### Fixed
 - Current player in info bar now set in thread.
