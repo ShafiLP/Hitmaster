@@ -36,8 +36,8 @@ public final class PlayerPane extends VBox {
 
     // Gedankenblase
     private ThinkBubble thinkBubble;
-    private String titleInput;
     private String artistInput;
+    private String titleInput;
     private String yearInput;
     
     // Konstanten
@@ -296,10 +296,51 @@ public final class PlayerPane extends VBox {
     // #region Gedankenblase
     // ==============================
 
+    /**
+     * Setzt den Text innerhalb der Gedankenblase.
+     * @param text Neuer Text in der Blase.
+     */
     public void setBubbleText(String text) {
         thinkBubble.setMessage(text);
     }
 
+    /**
+     * Setzt den Text innerhalb der Gedankenblase mit Interpret, Titel und Jahr.
+     * Wenn einer der Werte {@code null} ist, wird dieser ignoriert.
+     * @param artist Interpret für den Text.
+     * @param title Songtitel für den Text.
+     * @param year Jahr für den Text.
+     */
+    public void setBubbleText(String artist, String title, String year) {
+        // 1) Setzte neue globale Variabeln
+        if (!artist.equals(artistInput)) artistInput = artist.replaceAll("/", "");
+        if (!title.equals(titleInput)) titleInput = title.replaceAll("/", "");
+        if (!year.equals(yearInput)) yearInput = year.replaceAll("/", "");
+
+        // 2) Prüfe ob Eingabe leer ist
+        if (artistInput.isBlank() && titleInput.isBlank() && yearInput.isBlank()) {
+            thinkBubble.clearMessage();
+            return;
+        }
+
+        // 3) Generiere den anzuzeigenden String
+        String inputText = (titleInput == null || titleInput.isBlank() ? "…" : "\"" + titleInput + "\"");
+        
+        if (artistInput != null && !artistInput.isBlank()) {
+            inputText += " by " + "\"" + artistInput + "\"";
+        }
+
+        if (yearInput != null && !yearInput.isBlank()) {
+            inputText += " from the year " + yearInput;
+        }
+
+        // 4) Zeige den Text an
+        setBubbleText(inputText);
+    }
+
+    /**
+     * Leert den Text innerhalb der Blase und blendet sie aus.
+     */
     public void clearBubble() {
         thinkBubble.clearMessage();
     }

@@ -1,5 +1,6 @@
 package hitmaster.design;
 
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -61,7 +62,7 @@ public final class ThinkBubble extends VBox {
             return;
         }
 
-        messageLabel.setText(message);
+        Platform.runLater(() -> messageLabel.setText(message));
         setVisible(true);
         setManaged(true);
     }

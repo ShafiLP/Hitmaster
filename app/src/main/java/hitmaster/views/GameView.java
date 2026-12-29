@@ -167,6 +167,15 @@ public class GameView extends BorderPane {
         YEAR.setVisible(GAME.getGameOptions().gameMode == GameMode.EXPERT);
         YEAR.setManaged(GAME.getGameOptions().gameMode == GameMode.EXPERT);
 
+        TextField[] textFields = {ARTIST, TITLE, YEAR};
+        if (GAME.isLAN()) {
+            for (TextField textField : textFields) {
+                textField.setOnKeyTyped(e -> {
+                    inputTyped();
+                });
+            }
+        }
+
         SUBMIT = new Button("Submit");
         SUBMIT.getStyleClass().add("primary-button");
         SUBMIT.setMaxWidth(Double.MAX_VALUE);
@@ -981,6 +990,18 @@ public class GameView extends BorderPane {
             PLAYER_PANE.setSongs(GAME.getPreviousPlayer().songs, GAME.getPreviousPlayer().colorIdxs);
             PLAYER_PANE.setChipsCount(GAME.getPreviousPlayer().hitmasterPoints);
         });
+    }
+
+    private void inputTyped() {
+        String artist = !ARTIST.getText().isBlank() ? ARTIST.getText() : "/";
+        String title = !TITLE.getText().isBlank() ? TITLE.getText() : "/";
+        String year = !YEAR.getText().isBlank() ? YEAR.getText() : "/";
+
+        GAME.sendObject("INPUT:" + artist + ":" + title + ":" + year);
+    }
+
+    public void inputReceived(String artist, String title, String year) {
+        PLAYER_PANE.setBubbleText(artist, title, year);
     }
 
     /**

@@ -946,6 +946,10 @@ public final class GameLogic {
                 Platform.runLater(() -> WinnerPane.winnerDialog(VIEW, getCurrentPlayer()));
             break;
 
+            case "INPUT":
+                VIEW.inputReceived(parts[1], parts[2], parts[3]);
+            break;
+
             case "OPPONENT":
                 switch (parts[1]) {
                     // Skips the current song and places a new card on UI

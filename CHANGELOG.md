@@ -5,7 +5,7 @@
 ### Added
 - Song Set 'Christmas (DE)'.
 - Input for exact year in game mode 'Expert'.
-- Think bubble.
+- Think bubble to display current inputs of opponent players.
 
 ### Fixed
 - Current player in info bar now set in thread.
