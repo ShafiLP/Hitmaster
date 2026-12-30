@@ -7,6 +7,9 @@
 - Input for exact year in game mode 'Expert'.
 - Think bubble to display current inputs of opponent players.
 
+### Changed
+- More compact layout for the opponents pane.
+
 ### Fixed
 - Current player in info bar now set in thread.
 

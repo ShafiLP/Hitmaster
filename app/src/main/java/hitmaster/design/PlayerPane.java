@@ -11,9 +11,11 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 
 /**
  * Ein einblendbarer Bereich für einen gegnerischen Spieler.
@@ -27,7 +29,7 @@ public final class PlayerPane extends VBox {
     // UI Elemente
     private StackPane avatarContainer;
     private Label nameLabel;
-    private ChipPane chipPane;
+    private VBox chipDisplay;
     private FlowPane cardRowPane;
 
     // Songkarten
@@ -39,10 +41,17 @@ public final class PlayerPane extends VBox {
     private String artistInput;
     private String titleInput;
     private String yearInput;
+
+    // Chips
+    private int currentChips = 0;
+    private int maxChips = 0;
     
     // Konstanten
     private final double CARD_SIZE = 100.0; 
     private final double CARD_GAP = 10.0;
+
+    private final double CHIP_SIZE = 9;
+    private final double CHIP_GAP = 3;
 
     // ==============================
     // #region Konstruktor
@@ -60,12 +69,16 @@ public final class PlayerPane extends VBox {
      * Initialisiert das {@code PlayerPane}.
      * Setzt den Spieler und erstellt das Layout mit Spielername, Avatar, Gedankenblase, Chips und Kartenstreifen.
      * @param player Spielerobjekt mit Name und Avatar.
+     * @param maxChips Maximale Anzahl an Chips, die der Spieler besitzen kann.
      */
-    public void initialize(Player player) {
+    public void initialize(Player player, int maxChips) {
         this.player = player;
         if (player == null) {
             player = new Player("null", "null");
         }
+
+        this.maxChips = Math.max(0, Math.min(10, maxChips));
+        this.currentChips = player.hitmasterPoints;
 
         setAlignment(Pos.CENTER_LEFT);
         setPadding(new Insets(10, 20, 10, 20));
@@ -86,22 +99,18 @@ public final class PlayerPane extends VBox {
 
         thinkBubble = new ThinkBubble();
 
-        VBox avatarSection = new VBox(5);
-        avatarSection.setAlignment(Pos.CENTER);
-
-        avatarSection.getChildren().addAll(avatarContainer, thinkBubble);
-
         nameLabel = new Label(player.username);
         nameLabel.getStyleClass().add("subheader");
 
-        chipPane = new ChipPane();
-        chipPane.setScaleX(0.85);
-        chipPane.setScaleY(0.85);
+        chipDisplay = new VBox(CHIP_GAP);
+        chipDisplay.setAlignment(Pos.CENTER);
+        updateChipDisplay(player.hitmasterPoints, this.maxChips);
 
-        VBox infoContainer = new VBox(4, nameLabel, chipPane);
-        infoContainer.setAlignment(Pos.CENTER);
+        VBox avatarSection = new VBox(4);
+        avatarSection.setAlignment(Pos.CENTER);
+        avatarSection.getChildren().addAll(nameLabel, avatarContainer, chipDisplay, thinkBubble);
 
-        HBox profileSection = new HBox(12, avatarSection, infoContainer);
+        HBox profileSection = new HBox(12, avatarSection);
         profileSection.setAlignment(Pos.CENTER_LEFT);
 
         // ===== KARTENSTREIFEN =====
@@ -114,7 +123,12 @@ public final class PlayerPane extends VBox {
         cardRowPane.setMinWidth(0);
         cardRowPane.setMaxWidth(Double.MAX_VALUE);
 
-        getChildren().addAll(profileSection, cardRowPane);
+        // ===== GESAMTLAYOUT =====
+        HBox contentPane = new HBox(15, profileSection, cardRowPane);
+        contentPane.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(cardRowPane, Priority.ALWAYS);
+
+        getChildren().add(contentPane);
     }
 
     // #endregion
@@ -255,31 +269,82 @@ public final class PlayerPane extends VBox {
     // ==============================
 
     /**
-     * Setzt die Anzahl der Chips für das Pane.
-     * @param count Anzahl der Chips.
+     * Ändert die Anzahl der gefüllten und nicht gefüllten Chips im Pane.
+     * Wenn {@code maxChips} 5 oder mehr beträgt, werden zwei Zeilen angelegt.
+     * Die Anzahl von {@code currentChips} wird direkt übernommen.
+     * @param currentChips Aktuelle Anzahl der Chips, die der Spieler dieses Panes aktuell besitzt.
+     * @param maxChips Maximale Anzahl an Chips, die ein Spieler besitzen darf.
      */
-    public void setChipsCount(int count) {
-        while (chipPane.getActiveChipsCount() > 0) {
-            chipPane.removeChip();
+    public void updateChipDisplay(int currentChips, int maxChips) {
+        chipDisplay.getChildren().clear();
+        if (maxChips == 0) return;
+
+        this.currentChips = currentChips;
+
+        HBox topRow = new HBox(CHIP_GAP);
+        HBox bottomRow = new HBox(CHIP_GAP);
+
+        topRow.setAlignment(Pos.CENTER);
+        bottomRow.setAlignment(Pos.CENTER);
+
+        int topCount = maxChips <= 4 ? maxChips : (maxChips + 1) / 2;
+        int bottomCount = maxChips <= 4 ? 0 : maxChips / 2;
+
+        for (int i = 0; i < maxChips; i++) {
+            Circle chip = createChip(i < currentChips);
+
+            if (i < topCount) {
+                topRow.getChildren().add(chip);
+            }
+            else {
+                bottomRow.getChildren().add(chip);
+            }
         }
 
-        for (int i = 0; i < count; i++) {
-            chipPane.addChip();
+        chipDisplay.getChildren().add(topRow);
+
+        if (bottomCount > 0) {
+            chipDisplay.getChildren().add(bottomRow);
         }
+    }
+
+    /**
+     * Erstellt einen neuen Mini-Chip für das Pane.
+     * Anders als bei {@code ChipPane} wird hier nur eine kleine Variante ohne Text angezeigt.
+     * @see ChipPane
+     * @param filled Wenn true, wird das innere des Chips gefüllt; sonst nur der Umriss.
+     * @return Erstellter Chip.
+     */
+    private Circle createChip(boolean filled) {
+        Circle chip = new Circle(CHIP_SIZE / 2);
+
+        chip.setStyle(
+            "-fx-stroke: -primary-brush;" +
+            "-fx-stroke-width: 1;" +
+            "-fx-fill: " + (filled ? "-secondary-accent-brush" : "transparent")  + ";"
+        );
+
+        return chip;
     }
 
     /**
      * Fügt einen Chip zum Spieler hinzu.
      */
     public void addChip() {
-        chipPane.addChip();
+        if (currentChips < maxChips) {
+            currentChips ++;
+            updateChipDisplay(currentChips, maxChips);
+        }
     }
 
     /**
      * Entfernt einen Chip vom Spieler.
      */
     public void removeChip() {
-        chipPane.removeChip();
+        if (currentChips > 0) {
+            currentChips--;
+            updateChipDisplay(currentChips, maxChips);
+        }
     }
 
     /**
@@ -287,7 +352,7 @@ public final class PlayerPane extends VBox {
      * @return Anzahl der Chips des Spielers.
      */
     public int getChipsCount() {
-        return chipPane.getActiveChipsCount();
+        return currentChips;
     }
 
     // #endregion

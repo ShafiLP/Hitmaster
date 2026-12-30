@@ -172,7 +172,7 @@ public class GameView extends BorderPane {
 
         TextField[] textFields = {ARTIST, TITLE, YEAR};
         if (GAME.isLAN()) {
-            
+
             inputDebounce = new PauseTransition(Duration.millis(500));
             inputDebounce.setOnFinished(e -> inputTyped());
 
@@ -963,10 +963,11 @@ public class GameView extends BorderPane {
      * @param opponent Player object of opponent.
      */
     public void initializeOpponentPane(Player opponent) {
-        PLAYER_PANE.initialize(opponent);
+        PLAYER_PANE.initialize(opponent, GAME.getGameOptions().chipAmount);
         PLAYER_PANE.setVisible(true);
         PLAYER_PANE.setManaged(true);
-        PLAYER_PANE.setChipsCount(GAME.getGameOptions().startChips);
+        PLAYER_PANE.updateChipDisplay(CONTROLS_HEIGHT, CONTROLS_HEIGHT);
+        PLAYER_PANE.updateChipDisplay(opponent.hitmasterPoints, GAME.getGameOptions().chipAmount);
     }
 
     /**
@@ -997,7 +998,7 @@ public class GameView extends BorderPane {
             PLAYER_PANE.updateAvatar(GAME.getPreviousPlayer());
             PLAYER_PANE.setName(GAME.getPreviousPlayer().username);
             PLAYER_PANE.setSongs(GAME.getPreviousPlayer().songs, GAME.getPreviousPlayer().colorIdxs);
-            PLAYER_PANE.setChipsCount(GAME.getPreviousPlayer().hitmasterPoints);
+            PLAYER_PANE.updateChipDisplay(GAME.getPreviousPlayer().hitmasterPoints, GAME.getGameOptions().chipAmount);
         });
     }
 
