@@ -1,6 +1,7 @@
 package hitmaster.services;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -50,6 +51,7 @@ public class Database {
     }
 
     private static Connection connect() throws SQLException {
+        new File(APP_PATH).getParentFile().mkdirs();
         return DriverManager.getConnection(URL);
     }
 

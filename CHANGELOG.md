@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.0] - 2026-12-09
+
+### Added
+- Song Set 'Christmas (DE)'.
+- Input for exact year in game mode 'Expert'.
+- Think bubble to display current inputs of opponent players.
+
+### Changed
+- More compact layout for the opponents pane.
+
+### Fixed
+- Current player in info bar now set in thread.
+
 ## [0.0.9] - 2026-11-29
 
 ### Added
