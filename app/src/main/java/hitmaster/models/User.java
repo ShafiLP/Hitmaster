@@ -12,7 +12,7 @@ public class User {
     public String username;
     public String picture;
     public String provider;
-    public ThemeManager.Theme theme;
+    public ThemeManager.Theme theme = ThemeManager.Theme.LIGHT;
     public boolean autoCheckUpdate;
 
     public Image getImage() {
