@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] - 2026-12-30
+
+### Fixed
+- Three chips get taken away from UI when claiming a card instead of all.
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

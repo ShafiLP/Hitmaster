@@ -411,7 +411,7 @@ public final class GameLogic {
 
         sendObject("OPPONENT:CHIPS:REMOVE:" + 3);
 
-        VIEW.removeAllHitmasterChips();
+        VIEW.removeHitmasterChips(3);
         VIEW.insertCardIntoStrip(false);
     }
 

@@ -670,6 +670,12 @@ public class GameView extends BorderPane {
         Platform.runLater(() -> CHIP_PANE.removeChip());
     }
 
+    public void removeHitmasterChips(int toRemove) {
+        for (int i = toRemove; i > 0; i--) {
+            Platform.runLater(() -> CHIP_PANE.removeChip());
+        }
+    }
+
     /**
      * Removes ALL Hitmaster chips from chip pane of the current player.
      */
