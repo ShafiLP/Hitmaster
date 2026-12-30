@@ -27,6 +27,7 @@ import hitmaster.services.SvgParser;
 import hitmaster.services.Timer;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
+import javafx.animation.PauseTransition;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.geometry.Insets;
@@ -58,6 +59,8 @@ public class GameView extends BorderPane {
 
     private Timer timerUnit;
     private boolean isStealing = false;
+
+    private PauseTransition inputDebounce;
 
     // ===== UI Elements =====
 
@@ -169,10 +172,16 @@ public class GameView extends BorderPane {
 
         TextField[] textFields = {ARTIST, TITLE, YEAR};
         if (GAME.isLAN()) {
+            
+            inputDebounce = new PauseTransition(Duration.millis(500));
+            inputDebounce.setOnFinished(e -> inputTyped());
+
             for (TextField textField : textFields) {
-                textField.setOnKeyTyped(e -> {
-                    inputTyped();
-                });
+                textField.textProperty().addListener(
+                    (observable, oldValue, newValue) -> {
+                        inputDebounce.playFromStart();
+                    }
+                );
             }
         }
 
