@@ -2,6 +2,9 @@
 
 ## [0.1.1] - 2026-12-30
 
+### Added
+- Label above opponent's card strip now displays current amount of cards they got right and how many are required to win the game.
+
 ### Fixed
 - Three chips get taken away from UI when claiming a card instead of all.
 

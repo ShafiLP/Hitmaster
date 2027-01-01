@@ -31,10 +31,12 @@ public final class PlayerPane extends VBox {
     private Label nameLabel;
     private VBox chipDisplay;
     private FlowPane cardRowPane;
+    private Label cardCountLabel;
 
     // Songkarten
     private final List<Song> playerSongs = new ArrayList<>();
     private final List<MiniSongCard> miniSongCards = new ArrayList<>();
+    private int maxCards = 10;
 
     // Gedankenblase
     private ThinkBubble thinkBubble;
@@ -71,11 +73,13 @@ public final class PlayerPane extends VBox {
      * @param player Spielerobjekt mit Name und Avatar.
      * @param maxChips Maximale Anzahl an Chips, die der Spieler besitzen kann.
      */
-    public void initialize(Player player, int maxChips) {
+    public void initialize(Player player, int maxCards, int maxChips) {
         this.player = player;
         if (player == null) {
             player = new Player("null", "null");
         }
+
+        this.maxCards = maxCards;
 
         this.maxChips = Math.max(0, Math.min(10, maxChips));
         this.currentChips = player.hitmasterPoints;
@@ -123,8 +127,14 @@ public final class PlayerPane extends VBox {
         cardRowPane.setMinWidth(0);
         cardRowPane.setMaxWidth(Double.MAX_VALUE);
 
+        cardCountLabel = new Label();
+        cardCountLabel.getStyleClass().add("description");
+        setCurrentCards();
+
+        VBox cardsBox = new VBox(2, cardCountLabel, cardRowPane);
+
         // ===== GESAMTLAYOUT =====
-        HBox contentPane = new HBox(15, profileSection, cardRowPane);
+        HBox contentPane = new HBox(15, profileSection, cardsBox);
         contentPane.setAlignment(Pos.CENTER_LEFT);
         HBox.setHgrow(cardRowPane, Priority.ALWAYS);
 
@@ -191,6 +201,9 @@ public final class PlayerPane extends VBox {
             miniSongCards.add(songCard);
             cardRowPane.getChildren().add(songCard);
         }
+        
+        // 4) Aktualisiere Count Label
+        setCurrentCards();
     }
 
     /**
@@ -206,6 +219,8 @@ public final class PlayerPane extends VBox {
         miniSongCards.add(card);
         
         cardRowPane.getChildren().add(card);
+
+        setCurrentCards();
     }
 
     /**
@@ -260,6 +275,15 @@ public final class PlayerPane extends VBox {
             player.color != null ? player.color : Color.GRAY, 
             player.initial != null ? player.initial : "?"
         );
+    }
+
+    /**
+     * Aktualisiert das Label für die Aktuelle Anzahl an Karten,
+     * die der Spieler besitzt.
+     */
+    private void setCurrentCards() {
+        int currentCards = player.songs.size();
+        cardCountLabel.setText(currentCards + " / " + maxCards);
     }
 
     // #endregion

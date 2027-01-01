@@ -969,7 +969,7 @@ public class GameView extends BorderPane {
      * @param opponent Player object of opponent.
      */
     public void initializeOpponentPane(Player opponent) {
-        PLAYER_PANE.initialize(opponent, GAME.getGameOptions().chipAmount);
+        PLAYER_PANE.initialize(opponent, GAME.getGameOptions().cardAmount, GAME.getGameOptions().chipAmount);
         PLAYER_PANE.setVisible(true);
         PLAYER_PANE.setManaged(true);
         PLAYER_PANE.updateChipDisplay(CONTROLS_HEIGHT, CONTROLS_HEIGHT);
